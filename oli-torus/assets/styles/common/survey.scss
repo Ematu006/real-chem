@@ -1,0 +1,35 @@
+.survey {
+  margin-bottom: 1rem;
+  border: 1px solid #222439;
+
+  .survey-label {
+    text-transform: uppercase;
+    background: var(--color-delivery-purpose-label-bg);
+    padding: 4px 0;
+    color: var(--color-gray-900);
+
+    /** icon */
+    &::before {
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      margin-left: 8px;
+      margin-right: 8px;
+      content: '\f681';
+    }
+  }
+
+  .survey-content {
+    padding: 20px;
+  }
+}
+
+html.dark {
+  .survey {
+    border-color: var(--color-delivery-purpose-label-bg-dark);
+
+    & > .survey-label {
+      background: var(--color-delivery-purpose-label-bg-dark);
+      color: var(--color-white);
+    }
+  }
+}

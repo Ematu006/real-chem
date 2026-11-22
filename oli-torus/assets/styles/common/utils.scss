@@ -1,0 +1,16 @@
+.cursor-pointer,
+.selectable {
+  cursor: pointer;
+}
+
+.dropdown-select {
+  width: 15rem !important;
+
+  &:hover {
+    cursor: pointer;
+  }
+}
+
+.fs-button-download {
+  font-size: 0.6em !important;
+}

@@ -1,0 +1,23 @@
+{
+  "id": "oli_check_all_that_apply",
+  "friendlyName": "Check All That Apply",
+  "petiteLabel": "CATA",
+  "description": "Choice-based question that allows multiple selections",
+  "icon": "list-alt",
+  "delivery": {
+    "element": "oli-check-all-that-apply-delivery",
+    "entry": "./delivery-entry.ts"
+  },
+  "authoring": {
+    "element": "oli-check-all-that-apply-authoring",
+    "entry": "./authoring-entry.ts"
+  },
+  "preview": {
+    "element": "oli-check-all-that-apply-preview",
+    "entry": "./preview-entry.ts"
+  },
+  "schemaPruning": {
+    "type": "keys",
+    "keys": ["feedback"]
+  }
+}

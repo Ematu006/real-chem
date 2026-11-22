@@ -1,0 +1,153 @@
+<main role="main" class="relative flex flex-col">
+  <div class="sticky top-0 z-50">
+    <Components.Delivery.Layouts.header
+      ctx={@ctx}
+      is_admin={@is_admin}
+      active_workspace={assigns[:active_workspace] || :student}
+      preview_mode={@preview_mode}
+      sidebar_expanded={@sidebar_expanded}
+      sidebar_enabled={!@disable_sidebar?}
+      resource_title={assigns[:resource_title]}
+      include_logo
+    />
+    <div class={"top-0 #{if @disable_sidebar?, do: "w-full", else: "absolute"}"}>
+      <Components.Delivery.Layouts.workspace_sidebar_nav
+        :if={!@disable_sidebar?}
+        ctx={@ctx}
+        is_admin={@is_admin}
+        active_workspace={assigns[:active_workspace] || :student}
+        active_view={assigns[:active_view]}
+        project={assigns[:project]}
+        preview_mode={@preview_mode}
+        sidebar_expanded={@sidebar_expanded}
+        resource_title={assigns[:resource_title]}
+        resource_slug={assigns[:resource_slug]}
+        active_tab={assigns[:active_tab]}
+        notification_badges={assigns[:notification_badges] || %{}}
+        uri={assigns[:uri] || ""}
+      />
+    </div>
+  </div>
+  <div
+    id="content"
+    class={[
+      "transition-all duration-100  min-h-screen bg-Background-bg-primary",
+      if(@sidebar_expanded,
+        do: "md:w-[calc(100%-200px)] md:ml-[200px]",
+        else: "md:w-[calc(100%-60px)] md:ml-[60px]"
+      ),
+      if(@disable_sidebar?, do: "md:!w-full md:!ml-0")
+    ]}
+  >
+    <div
+      id="flash_container"
+      class="overview sticky top-14 z-40 mb-0"
+    >
+      <%= if Phoenix.Flash.get(@flash, :info) do %>
+        <div class="alert alert-info flex flex-row" role="alert">
+          <div class="flex-1">
+            {Phoenix.Flash.get(@flash, :info)}
+          </div>
+
+          <button
+            type="button"
+            class="close"
+            data-bs-dismiss="alert"
+            aria-label="Close"
+            phx-click="lv:clear-flash"
+            phx-value-key="info"
+          >
+            <i class="fa-solid fa-xmark fa-lg"></i>
+          </button>
+        </div>
+      <% end %>
+      <%= if Phoenix.Flash.get(@flash, :error) do %>
+        <div class="alert alert-danger flex flex-row" role="alert">
+          <div class="flex-1">
+            {Phoenix.Flash.get(@flash, :error)}
+          </div>
+
+          <button
+            type="button"
+            class="close"
+            data-bs-dismiss="alert"
+            aria-label="Close"
+            phx-click="lv:clear-flash"
+            phx-value-key="error"
+          >
+            <i class="fa-solid fa-xmark fa-lg"></i>
+          </button>
+        </div>
+      <% end %>
+
+      <%= if assigns[:is_advanced_authoring] && assigns[:breadcrumbs] do %>
+        <Components.Delivery.Layouts.breadcrumb_trail
+          breadcrumbs={assigns[:breadcrumbs]}
+          socket={@socket}
+        />
+      <% end %>
+    </div>
+    <OliWeb.Workspaces.CourseAuthor.Curriculum.EditorLive.authoring_header
+      :if={
+        assigns[:show_authoring_header] && assigns[:page_title] && assigns[:is_advanced_authoring]
+      }
+      title={assigns[:page_title]}
+      title_input={assigns[:title_input]}
+      title_editing={assigns[:title_editing]}
+      title_editable={assigns[:title_editable]}
+      adaptive_read_only={assigns[:adaptive_read_only]}
+      is_advanced_authoring={true}
+      preview_enabled={assigns[:preview_enabled]}
+      lock_controls_enabled={assigns[:lock_controls_enabled]}
+      authoring_notice={assigns[:authoring_notice]}
+      graded={assigns[:context] && assigns[:context].graded}
+      show_page_options={false}
+    />
+    <div class={OliWeb.Workspaces.Utils.maybe_add_padding(assigns[:uri])}>
+      <div class="-mt-[28px]">
+        <Components.Delivery.Layouts.breadcrumb_trail
+          :if={assigns[:breadcrumbs] && !assigns[:is_advanced_authoring]}
+          breadcrumbs={assigns[:breadcrumbs]}
+          socket={@socket}
+        />
+      </div>
+      <OliWeb.Workspaces.CourseAuthor.Curriculum.EditorLive.authoring_header
+        :if={
+          assigns[:show_authoring_header] && assigns[:page_title] &&
+            !assigns[:is_advanced_authoring]
+        }
+        title={assigns[:page_title]}
+        title_input={assigns[:title_input]}
+        title_editing={assigns[:title_editing]}
+        title_editable={assigns[:title_editable]}
+        adaptive_read_only={false}
+        is_advanced_authoring={false}
+        preview_enabled={assigns[:preview_enabled]}
+        lock_controls_enabled={false}
+        authoring_notice={assigns[:authoring_notice]}
+        graded={assigns[:context] && assigns[:context].graded}
+        show_page_options={true}
+        page_options_enabled={assigns[:title_editable] && !assigns[:title_editing]}
+        pending_options_modal?={assigns[:pending_options_modal?] || false}
+      />
+
+      {@inner_content}
+    </div>
+  </div>
+  <div
+    :if={assigns[:footer_enabled?] && true}
+    id="footer_contaner"
+    class={[
+      "relative transition-all duration-100 mt-14",
+      if(@sidebar_expanded,
+        do: "md:w-[calc(100%-200px)] md:ml-[200px]",
+        else: "md:w-[calc(100%-60px)] md:ml-[60px]"
+      ),
+      if(@disable_sidebar?, do: "md:!w-full md:!ml-0")
+    ]}
+  >
+    <OliWeb.Components.Footer.delivery_footer license={
+      Map.get(assigns, :has_license) && assigns[:license]
+    } />
+  </div>
+</main>

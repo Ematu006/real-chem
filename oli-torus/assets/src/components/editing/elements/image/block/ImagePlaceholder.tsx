@@ -1,0 +1,38 @@
+import React from 'react';
+import { Maybe } from 'tsmonad';
+import { Placeholder } from 'components/editing/elements/common/Placeholder';
+import { selectImage } from 'components/editing/elements/image/imageActions';
+import { EditorProps } from 'components/editing/elements/interfaces';
+import { useEditModelCallback } from 'components/editing/elements/utils';
+import * as ContentModel from 'data/content/model/elements/types';
+
+interface Props extends EditorProps<ContentModel.ImageBlock> {}
+export function ImagePlaceholder(props: Props) {
+  const onEdit = useEditModelCallback(props.model);
+
+  return (
+    <Placeholder
+      heading={
+        <h3 className="d-flex align-items-center">
+          <i className="fa-solid fa-image mr-2"></i>Image
+        </h3>
+      }
+      attributes={props.attributes}
+    >
+      <div className="mb-2">Upload an image from your media library or add one with a URL.</div>
+      <div>
+        <button
+          className="btn btn-primary mr-2"
+          onClick={(_e) =>
+            selectImage(props.commandContext.projectSlug, props.model.src).then((selection) =>
+              Maybe.maybe(selection).map((src) => onEdit({ src })),
+            )
+          }
+        >
+          Choose image
+        </button>
+        {props.children}
+      </div>
+    </Placeholder>
+  );
+}

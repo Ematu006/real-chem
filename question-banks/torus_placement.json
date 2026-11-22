@@ -1,0 +1,799 @@
+{
+ "_about": "Where questions appear in Torus. Practice questions: \"section\" = the section page that shows them as Did I Get This?. Exam questions: \"unit\" = the Unit Checkpoint that draws them. \"why\" is a note for review. First pass by Claude (2026-10-27); edit freely, then rebuild the bank and re-run torus_push.py.",
+ "qb:bank_aa_mechanism:the-mechanism-of-fmoc-deprotection": {
+  "section": "26.7",
+  "why": "Fmoc deprotection mechanism"
+ },
+ "qb:bank_aa_mechanism:the-role-of-nadph": {
+  "section": "26.3",
+  "why": "Reductive amination: imine reduction step"
+ },
+ "qb:bank_aa_mechanism:the-second-step-forming-the-imine": {
+  "section": "26.3",
+  "why": "Reductive amination: imine formation step"
+ },
+ "qb:bank_aa_mechanism:which-amino-group-reacts-in-lysine-degradation": {
+  "section": "26.3",
+  "why": "Reductive amination of an alpha-keto acid"
+ },
+ "qb:bank_aa_mechanism:why-no-aldehyde-or-ketone-side-chains": {
+  "section": "26.1",
+  "why": "Side-chain functional groups of amino acids"
+ },
+ "qb:bank_aa_mechanism:why-the-fmoc-proton-is-acidic": {
+  "section": "26.7",
+  "why": "Fmoc protecting group removal by base"
+ },
+ "qb:bank_aa_synthesis:amidomalonate-synthesis-of-an-aromatic-amino-acid": {
+  "section": "26.3",
+  "why": "Amidomalonate synthesis alkyl halide choice"
+ },
+ "qb:bank_aa_synthesis:choosing-the-alkyl-halide-for-an-amidomalonate-synthesis": {
+  "section": "26.3",
+  "why": "Amidomalonate synthesis alkyl halide choice"
+ },
+ "qb:bank_aa_synthesis:protecting-an-amino-group-with-boc": {
+  "section": "26.7",
+  "why": "Boc protection in peptide synthesis"
+ },
+ "qb:bank_aa_synthesis:reductive-amination-choosing-the-keto-acid": {
+  "section": "26.3",
+  "why": "Reductive amination of alpha-keto acids"
+ },
+ "qb:bank_aa_synthesis:reductive-amination-with-a-branched-side-chain": {
+  "section": "26.3",
+  "why": "Reductive amination of alpha-keto acids"
+ },
+ "qb:bank_aa_synthesis:the-final-step-of-an-amidomalonate-synthesis": {
+  "section": "26.3",
+  "why": "Amidomalonate hydrolysis and decarboxylation"
+ },
+ "qb:bank_aldol:a-mixed-aldol-synthesis-of-cinnamaldehyde": {
+  "section": "23.5",
+  "why": "Mixed aldol with non-enolizable benzaldehyde"
+ },
+ "qb:bank_aldol:ring-size-in-an-intramolecular-aldol": {
+  "section": "23.6",
+  "why": "Intramolecular aldol favors five-membered ring"
+ },
+ "qb:bank_aldol:the-major-product-of-an-intramolecular-aldol-cyclization": {
+  "section": "23.6",
+  "why": "Competing intramolecular aldol ring closures"
+ },
+ "qb:bank_aldol:the-nucleophile-in-an-acid-catalyzed-aldol": {
+  "section": "23.1",
+  "why": "Aldol mechanism: enol vs enolate nucleophile"
+ },
+ "qb:bank_aldol:which-carbonyl-compound-self-condenses": {
+  "section": "23.1",
+  "why": "Aldol needs an enolizable alpha hydrogen"
+ },
+ "qb:bank_amine_mechanism:building-a-ring-by-double-alkylation": {
+  "section": "24.6",
+  "why": "SN2 alkylation of amines, intramolecular"
+ },
+ "qb:bank_amine_mechanism:hofmann-rearrangement-what-migrates": {
+  "section": "24.6",
+  "why": "Hofmann rearrangement mechanism"
+ },
+ "qb:bank_amine_mechanism:recognizing-rearrangements-by-carbon-count": {
+  "section": "24.6",
+  "why": "Curtius rearrangement isocyanate intermediate"
+ },
+ "qb:bank_amine_mechanism:reductive-amination-with-a-secondary-amine": {
+  "section": "24.6",
+  "why": "Reductive amination via iminium ion"
+ },
+ "qb:bank_amine_mechanism:regiochemistry-of-hofmann-elimination": {
+  "section": "24.7",
+  "why": "Hofmann elimination gives less substituted alkene"
+ },
+ "qb:bank_amine_mechanism:tandem-conjugate-addition-and-cyclization": {
+  "section": "24.7",
+  "why": "Amine conjugate addition then acylation"
+ },
+ "qb:bank_amine_mechanism:the-curtius-rearrangement": {
+  "section": "24.6",
+  "why": "Curtius rearrangement loses one carbon"
+ },
+ "qb:bank_amine_mechanism:the-electrophile-in-diazotization": {
+  "section": "24.8",
+  "why": "Diazotization of arylamines via nitrosonium"
+ },
+ "qb:bank_amine_mechanism:the-gabriel-synthesis": {
+  "section": "24.6",
+  "why": "Gabriel synthesis of primary amines"
+ },
+ "qb:bank_amine_mechanism:why-the-gabriel-synthesis-avoids-over-alkylation": {
+  "section": "24.6",
+  "why": "Gabriel vs direct alkylation of ammonia"
+ },
+ "qb:bank_amine_synthesis:a-secondary-amine-without-over-alkylation": {
+  "section": "24.6",
+  "why": "Amide reduction avoids over-alkylation"
+ },
+ "qb:bank_amine_synthesis:carboxylic-acid-to-primary-amide": {
+  "section": "24.7",
+  "why": "Acylation of ammonia by acid chloride"
+ },
+ "qb:bank_amine_synthesis:hofmann-rearrangement-of-an-amide": {
+  "section": "24.6",
+  "why": "Hofmann rearrangement of a primary amide"
+ },
+ "qb:bank_amine_synthesis:making-a-tertiary-amine-cleanly": {
+  "section": "24.6",
+  "why": "Reductive amination makes tertiary amines"
+ },
+ "qb:bank_amine_synthesis:primary-amine-from-an-alcohol-same-carbon-count": {
+  "section": "24.6",
+  "why": "Azide synthesis of primary amines"
+ },
+ "qb:bank_amine_synthesis:primary-amine-one-carbon-longer": {
+  "section": "24.6",
+  "why": "Nitrile reduction adds one carbon"
+ },
+ "qb:bank_amine_synthesis:reduction-of-an-amide": {
+  "section": "24.6",
+  "why": "LiAlH4 amide reduction to amine"
+ },
+ "qb:bank_amine_synthesis:reductive-amination-in-a-drug-synthesis": {
+  "section": "24.6",
+  "why": "Planning a reductive amination"
+ },
+ "qb:bank_amine_synthesis:shortening-a-chain-by-one-carbon": {
+  "section": "24.6",
+  "why": "Hofmann rearrangement shortens the chain"
+ },
+ "qb:bank_amine_synthesis:two-carbon-bookkeeping-acid-to-a-longer-amine": {
+  "section": "24.6",
+  "why": "Nitrile reduction route to longer amine"
+ },
+ "qb:bank_amino_acids:charge-state-at-the-isoelectric-point": {
+  "section": "26.2",
+  "why": "Charge state at isoelectric point"
+ },
+ "qb:bank_amino_acids:identifying-an-amino-acid-from-its-side-chain": {
+  "section": "26.1",
+  "why": "Recognizing amino acid side chains"
+ },
+ "qb:bank_amino_acids:restricted-rotation-about-an-amide-bond": {
+  "section": "26.4",
+  "why": "Planar amide bond, restricted rotation"
+ },
+ "qb:bank_amino_acids:the-zwitterionic-form-of-an-amino-acid": {
+  "section": "26.1",
+  "why": "Amino acids exist as zwitterions"
+ },
+ "qb:bank_amino_acids:which-carboxyl-of-aspartame-is-esterified": {
+  "section": "26.4",
+  "why": "Peptide written N- to C-terminus"
+ },
+ "qb:bank_amino_acids:why-cysteine-is-l-but-r": {
+  "section": "26.1",
+  "why": "L configuration vs CIP R/S of amino acids"
+ },
+ "qb:bank_carbohydrates:assigning-d-or-l-to-a-natural-product": {
+  "section": "25.3",
+  "why": "D/L set by lowest chirality center"
+ },
+ "qb:bank_carbohydrates:classifying-a-monosaccharide": {
+  "section": "25.1",
+  "why": "Aldose/ketose and chain-length classification"
+ },
+ "qb:bank_carbohydrates:counting-stereoisomers-after-chain-extension": {
+  "section": "25.4",
+  "why": "Counting stereoisomers, 2^n rule"
+ },
+ "qb:bank_carbohydrates:deducing-the-structure-of-a-nonreducing-disaccharide": {
+  "section": "25.8",
+  "why": "Nonreducing disaccharide 1,1' linkage"
+ },
+ "qb:bank_carbohydrates:how-many-d-2-ketohexoses": {
+  "section": "25.4",
+  "why": "Counting stereoisomers with D fixed"
+ },
+ "qb:bank_carbohydrates:locating-a-glycosidic-link-by-methylation": {
+  "section": "25.8",
+  "why": "Disaccharide glycosidic linkage determination"
+ },
+ "qb:bank_carbohydrates:mutarotation-and-anomer-percentages": {
+  "section": "25.5",
+  "why": "Mutarotation and anomer equilibrium"
+ },
+ "qb:bank_carbohydrates:recognizing-a-ketopentose": {
+  "section": "25.1",
+  "why": "Aldose/ketose and chain-length classification"
+ },
+ "qb:bank_carbohydrates:stereochemical-relationship-between-two-different-sugars": {
+  "section": "25.4",
+  "why": "Distinct aldose names are diastereomers"
+ },
+ "qb:bank_carbohydrates:why-a-protected-sugar-is-still-reducing": {
+  "section": "25.6",
+  "why": "Reducing sugars need a free hemiacetal"
+ },
+ "qb:bank_carboxylic_acids:carboxylic-acid-plus-a-grignard-reagent": {
+  "section": "20.6",
+  "why": "Acidic O–H: Grignard just deprotonates the acid"
+ },
+ "qb:bank_carboxylic_acids:chain-extension-butanoic-acid-to-pentanoic-acid": {
+  "section": "20.5",
+  "why": "Nitrile or Grignard route adds one carbon"
+ },
+ "qb:bank_carboxylic_acids:choosing-between-nitrile-hydrolysis-and-grignard-carboxylati": {
+  "section": "20.5",
+  "why": "Limits of nitrile vs Grignard acid syntheses"
+ },
+ "qb:bank_carboxylic_acids:directing-effects-in-a-substituted-benzoic-acid-synthesis": {
+  "section": "20.5",
+  "why": "KMnO4 side-chain oxidation makes benzoic acids"
+ },
+ "qb:bank_carboxylic_acids:grignard-carboxylation-of-a-secondary-alkyl-halide": {
+  "section": "20.5",
+  "why": "Grignard carboxylation prepares a carboxylic acid"
+ },
+ "qb:bank_claisen:a-clean-mixed-claisen-with-diethyl-carbonate": {
+  "section": "23.8",
+  "why": "Ketone plus non-enolizable ester mixed Claisen"
+ },
+ "qb:bank_claisen:an-ester-enolate-meeting-an-aldehyde": {
+  "section": "23.5",
+  "why": "Mixed aldol with benzaldehyde beats Claisen"
+ },
+ "qb:bank_claisen:retro-claisen-cleavage": {
+  "section": "23.7",
+  "why": "Claisen reversibility and final deprotonation"
+ },
+ "qb:bank_claisen:why-some-mixed-claisen-reactions-are-useless": {
+  "section": "23.8",
+  "why": "Mixed Claisen needs a non-enolizable partner"
+ },
+ "qb:bank_claisen:why-the-order-of-addition-matters": {
+  "section": "23.8",
+  "why": "Mixed Claisen with ethyl formate; side reactions"
+ },
+ "qb:bank_condensation_mech:aldol-condensation-after-dehydration": {
+  "section": "23.3",
+  "why": "Aldol dehydration gives the enone"
+ },
+ "qb:bank_condensation_mech:intramolecular-aldol-addition": {
+  "section": "23.6",
+  "why": "Intramolecular aldol of a 1,4-diketone"
+ },
+ "qb:bank_condensation_mech:stork-enamine-alkylation": {
+  "section": "23.11",
+  "why": "Stork enamine alpha-alkylation"
+ },
+ "qb:bank_condensation_mech:the-electrophile-in-a-mannich-reaction": {
+  "section": "23.1",
+  "why": "Aldol-like enol addition to an iminium"
+ },
+ "qb:bank_condensation_mech:the-knoevenagel-condensation": {
+  "section": "23.5",
+  "why": "Mixed aldol with acidic 1,3-dicarbonyl donor"
+ },
+ "qb:bank_cope_claisen_practice:practice-aliphatic-claisen-rearrangement": {
+  "section": "30.8",
+  "why": "Allyl vinyl ether Claisen gives enal"
+ },
+ "qb:bank_cope_claisen_practice:practice-allyl-inversion-in-a-claisen": {
+  "section": "30.8",
+  "why": "Claisen inverts the allyl unit"
+ },
+ "qb:bank_cope_claisen_practice:practice-aryl-claisen-rearrangement": {
+  "section": "30.8",
+  "why": "Aryl Claisen gives ortho-allylphenol"
+ },
+ "qb:bank_cope_claisen_practice:practice-classifying-a-sigmatropic-shift": {
+  "section": "30.8",
+  "why": "[3,3] all-carbon shift is a Cope"
+ },
+ "qb:bank_cope_claisen_practice:practice-cope-versus-claisen": {
+  "section": "30.8",
+  "why": "Cope vs Claisen [3,3] rearrangements"
+ },
+ "qb:bank_cope_claisen_practice:practice-electron-count-and-transition-state": {
+  "section": "30.7",
+  "why": "Sigmatropic electron count and suprafacial TS"
+ },
+ "qb:bank_cope_claisen_practice:practice-predicting-a-cope-product": {
+  "section": "30.8",
+  "why": "Predicting a Cope rearrangement product"
+ },
+ "qb:bank_cope_claisen_practice:practice-propargyl-claisen-rearrangement": {
+  "section": "30.8",
+  "why": "Propargyl Claisen gives an allene"
+ },
+ "qb:bank_cope_claisen_practice:practice-the-para-claisen-rearrangement": {
+  "section": "30.8",
+  "why": "Blocked ortho: Claisen then Cope to para"
+ },
+ "qb:bank_cope_claisen_practice:practice-why-the-aryl-claisen-product-tautomerizes": {
+  "section": "30.8",
+  "why": "Aryl Claisen tautomerization restores aromaticity"
+ },
+ "qb:bank_derivative_reactions:acid-chloride-plus-a-diorganocopper-reagent": {
+  "section": "21.4",
+  "why": "Gilman reagents convert acid chlorides to ketones"
+ },
+ "qb:bank_derivative_reactions:excess-grignard-reagent-with-a-carbonate-diester": {
+  "section": "21.6",
+  "why": "Grignard reaction of esters, repeated substitution"
+ },
+ "qb:bank_derivative_reactions:grignard-addition-to-a-strained-lactone": {
+  "section": "21.6",
+  "why": "Esters/lactones add two Grignard equivalents"
+ },
+ "qb:bank_derivative_reactions:partial-reduction-of-an-ester-with-dibah": {
+  "section": "21.6",
+  "why": "DIBAH reduces esters to aldehydes"
+ },
+ "qb:bank_derivative_reactions:reduction-of-an-amide": {
+  "section": "21.7",
+  "why": "LiAlH4 reduces amides to amines"
+ },
+ "qb:bank_electrocyclic_practice:practice-4-pi-thermal-closure-of-an-e-e-diene": {
+  "section": "30.3",
+  "why": "Thermal 4π closure is conrotatory"
+ },
+ "qb:bank_electrocyclic_practice:practice-4-pi-thermal-closure-of-an-e-z-diene": {
+  "section": "30.3",
+  "why": "Thermal 4π conrotatory; E,Z gives cis"
+ },
+ "qb:bank_electrocyclic_practice:practice-6-pi-thermal-ring-closure": {
+  "section": "30.3",
+  "why": "Thermal 6π closure is disrotatory"
+ },
+ "qb:bank_electrocyclic_practice:practice-8-pi-photochemical-closure": {
+  "section": "30.4",
+  "why": "Photochemical 8π closure is disrotatory"
+ },
+ "qb:bank_electrocyclic_practice:practice-an-8-pi-thermal-closure": {
+  "section": "30.3",
+  "why": "Thermal 4n systems are conrotatory"
+ },
+ "qb:bank_electrocyclic_practice:practice-choosing-conditions-for-a-target-isomer": {
+  "section": "30.4",
+  "why": "Light switches 4π mode to disrotatory"
+ },
+ "qb:bank_electrocyclic_practice:practice-electrocyclic-ring-opening": {
+  "section": "30.3",
+  "why": "Thermal conrotatory cyclobutene ring opening"
+ },
+ "qb:bank_electrocyclic_practice:practice-same-triene-photochemical-conditions": {
+  "section": "30.4",
+  "why": "Photochemical 6π closure is conrotatory"
+ },
+ "qb:bank_electrocyclic_practice:practice-selection-rule-lookup": {
+  "section": "30.4",
+  "why": "Photochemical 4π closure is disrotatory"
+ },
+ "qb:bank_electrocyclic_practice:practice-which-orbital-controls-the-outcome": {
+  "section": "30.3",
+  "why": "Ground-state HOMO symmetry controls thermal mode"
+ },
+ "qb:bank_enols_tautomers:a-bulky-grignard-reagent-acting-as-a-base": {
+  "section": "22.5",
+  "why": "Strong bulky base forms the enolate"
+ },
+ "qb:bank_enols_tautomers:a-carbonyl-compound-that-will-not-enolize": {
+  "section": "22.5",
+  "why": "Enolate needs p-orbital overlap with C=O"
+ },
+ "qb:bank_enols_tautomers:base-catalyzed-isomerization-of-a-cyclopentenone": {
+  "section": "22.5",
+  "why": "Extended enolate formation and reprotonation"
+ },
+ "qb:bank_enols_tautomers:conjugation-drives-an-alkene-into-conjugation": {
+  "section": "22.1",
+  "why": "Acid-catalyzed enolization moves the C=C"
+ },
+ "qb:bank_enols_tautomers:counting-acidic-hydrogens-by-deuterium-exchange": {
+  "section": "22.5",
+  "why": "Only alpha hydrogens are acidic"
+ },
+ "qb:bank_enols_tautomers:enol-to-keto-tautomerization": {
+  "section": "22.1",
+  "why": "Acid-catalyzed enol-to-keto tautomerization"
+ },
+ "qb:bank_enols_tautomers:the-most-acidic-hydrogens-in-a-1-3-diketone": {
+  "section": "22.5",
+  "why": "Doubly stabilized enolate; alpha-H acidity"
+ },
+ "qb:bank_enols_tautomers:which-enol-can-form": {
+  "section": "22.1",
+  "why": "Enolization requires an alpha hydrogen"
+ },
+ "qb:bank_enols_tautomers:which-ketone-racemizes-in-base": {
+  "section": "22.1",
+  "why": "Planar enol/enolate erases alpha stereocenter"
+ },
+ "qb:bank_enols_tautomers:why-gamma-hydrogens-are-acidic": {
+  "section": "22.5",
+  "why": "Resonance-stabilized (vinylogous) enolate acidity"
+ },
+ "qb:bank_exam1_general:converting-a-carboxylic-acid-to-an-acid-chloride": {
+  "unit": 1,
+  "why": "SOCl2 converts carboxylic acid to acid chloride"
+ },
+ "qb:bank_exam1_general:frontier-molecular-orbital-analysis-of-a-polar-reaction": {
+  "unit": 7,
+  "why": "FMO HOMO/LUMO theory, taught with pericyclic FMO"
+ },
+ "qb:bank_exam1_general:ranking-relative-acidity": {
+  "unit": 2,
+  "why": "Alpha C-H acidity of ketone and 1,3-dicarbonyl"
+ },
+ "qb:bank_exam1_general:transesterification": {
+  "unit": 1,
+  "why": "Acid-catalyzed transesterification, acyl substitution"
+ },
+ "qb:bank_exam_2:exam-2-curtius-rearrangement-to-a-primary-amine": {
+  "unit": 3,
+  "why": "Curtius rearrangement amine synthesis"
+ },
+ "qb:bank_exam_2:exam-2-diazonium-salt-plus-a-thiol": {
+  "unit": 3,
+  "why": "Arenediazonium substitution by thiol"
+ },
+ "qb:bank_exam_2:exam-2-hofmann-elimination-of-2-aminobutane": {
+  "unit": 3,
+  "why": "Hofmann elimination of amine"
+ },
+ "qb:bank_exam_2:exam-2-isoelectric-point-of-a-tetrapeptide": {
+  "unit": 4,
+  "why": "Peptide isoelectric point from pKa values"
+ },
+ "qb:bank_exam_2:exam-2-levels-of-protein-structure-in-hemoglobin": {
+  "unit": 4,
+  "why": "Levels of protein structure"
+ },
+ "qb:bank_exam_2:exam-2-reading-a-glycine-titration-curve": {
+  "unit": 4,
+  "why": "Amino acid titration curve and pI"
+ },
+ "qb:bank_exam_2:exam-2-sandmeyer-reaction-with-cucn": {
+  "unit": 3,
+  "why": "Arenediazonium Sandmeyer with CuCN"
+ },
+ "qb:bank_fatty_acids_soap:fatty-acids-identify-the-omega-3": {
+  "section": "27.1",
+  "why": "Fatty acid structure and omega numbering"
+ },
+ "qb:bank_fatty_acids_soap:melting-point-cis-versus-trans-geometry": {
+  "section": "27.1",
+  "why": "Cis kinks lower melting point; trans packs"
+ },
+ "qb:bank_fatty_acids_soap:melting-point-effect-of-the-number-of-double-bonds-highest": {
+  "section": "27.1",
+  "why": "Unsaturation lowers fatty acid melting point"
+ },
+ "qb:bank_fatty_acids_soap:melting-point-effect-of-the-number-of-double-bonds-lowest": {
+  "section": "27.1",
+  "why": "Unsaturation lowers fatty acid melting point"
+ },
+ "qb:bank_fatty_acids_soap:melting-point-ranking-saturated-trans-and-cis": {
+  "section": "27.1",
+  "why": "Chain shape controls fatty acid melting point"
+ },
+ "qb:bank_fatty_acids_soap:soap-how-micelles-dissolve-grease": {
+  "section": "27.2",
+  "why": "Soap micelles dissolve grease"
+ },
+ "qb:bank_final_exam:final-exam-q01": {
+  "unit": 2,
+  "why": "Malonic ester synthesis, monoalkylation"
+ },
+ "qb:bank_final_exam:final-exam-q02": {
+  "unit": 2,
+  "why": "Hell-Volhard-Zelinskii alpha bromination"
+ },
+ "qb:bank_final_exam:final-exam-q03": {
+  "unit": 2,
+  "why": "Stork enamine alkylation"
+ },
+ "qb:bank_final_exam:final-exam-q04": {
+  "unit": 2,
+  "why": "Stork enamine alkylation"
+ },
+ "qb:bank_final_exam:final-exam-q05": {
+  "unit": 2,
+  "why": "Malonic ester synthesis, dialkylation"
+ },
+ "qb:bank_final_exam:final-exam-q06": {
+  "unit": 2,
+  "why": "Keto-enol tautomers of 1,3-diketone"
+ },
+ "qb:bank_final_exam:final-exam-q07": {
+  "unit": 2,
+  "why": "Keto-enol tautomers"
+ },
+ "qb:bank_final_exam:final-exam-q08": {
+  "unit": 2,
+  "why": "Base-promoted alpha halogenation"
+ },
+ "qb:bank_final_exam:final-exam-q09": {
+  "unit": 2,
+  "why": "LDA enolate alkylation"
+ },
+ "qb:bank_final_exam:final-exam-q10": {
+  "unit": 2,
+  "why": "Crossed aldol reaction"
+ },
+ "qb:bank_final_exam:final-exam-q11": {
+  "unit": 2,
+  "why": "Ketone aldol condensation"
+ },
+ "qb:bank_final_exam:final-exam-q12": {
+  "unit": 2,
+  "why": "Aldehyde self-aldol"
+ },
+ "qb:bank_final_exam:final-exam-q13": {
+  "unit": 2,
+  "why": "Acetaldehyde aldol"
+ },
+ "qb:bank_final_exam:final-exam-q14": {
+  "unit": 2,
+  "why": "Claisen fails without two alpha H; saponification"
+ },
+ "qb:bank_final_exam:final-exam-q15": {
+  "unit": 2,
+  "why": "Claisen condensation then hydrolysis"
+ },
+ "qb:bank_final_exam:final-exam-q16": {
+  "unit": 2,
+  "why": "Claisen condensation product"
+ },
+ "qb:bank_final_exam:final-exam-q17": {
+  "unit": 2,
+  "why": "Dieckmann cyclization, alkylation, decarboxylation"
+ },
+ "qb:bank_final_exam:final-exam-q18": {
+  "unit": 2,
+  "why": "Aldol self-condensation of cyclohexanone"
+ },
+ "qb:bank_final_exam:final-exam-q19": {
+  "unit": 2,
+  "why": "Intramolecular aldol condensation"
+ },
+ "qb:bank_final_exam:final-exam-q20": {
+  "unit": 2,
+  "why": "Conjugate (Michael-type) addition of cyanide"
+ },
+ "qb:bank_final_exam:final-exam-q21": {
+  "unit": 1,
+  "why": "Carboxylic acid plus amine: salt vs amide"
+ },
+ "qb:bank_final_exam:final-exam-q22": {
+  "unit": 3,
+  "why": "Sandmeyer reaction with CuCl"
+ },
+ "qb:bank_final_exam:final-exam-q23": {
+  "unit": 3,
+  "why": "Amine classification"
+ },
+ "qb:bank_final_exam:final-exam-q24": {
+  "unit": 3,
+  "why": "Hofmann rearrangement intermediates"
+ },
+ "qb:bank_final_exam:final-exam-q25": {
+  "unit": 3,
+  "why": "Amine basicity ranking"
+ },
+ "qb:bank_final_exam:final-exam-q26": {
+  "unit": 3,
+  "why": "Amine basicity, conjugate acid pKa"
+ },
+ "qb:bank_final_exam:final-exam-q27": {
+  "unit": 3,
+  "why": "Amine synthesis by reductive amination"
+ },
+ "qb:bank_final_exam:final-exam-q28": {
+  "unit": 3,
+  "why": "Sandmeyer reagent identification"
+ },
+ "qb:bank_final_exam:final-exam-q29": {
+  "unit": 3,
+  "why": "Diazotization of aniline"
+ },
+ "qb:bank_final_exam:final-exam-q30": {
+  "unit": 3,
+  "why": "Amine water solubility"
+ },
+ "qb:bank_final_exam:final-exam-q31": {
+  "unit": 5,
+  "why": "Disaccharide classification"
+ },
+ "qb:bank_final_exam:final-exam-q32": {
+  "unit": 5,
+  "why": "Polysaccharide classification"
+ },
+ "qb:bank_final_exam:final-exam-q33": {
+  "unit": 5,
+  "why": "Monosaccharide cyclization to pyranose"
+ },
+ "qb:bank_final_exam:final-exam-q34": {
+  "unit": 5,
+  "why": "Acetylation of sugar hydroxyls"
+ },
+ "qb:bank_final_exam:final-exam-q35": {
+  "unit": 5,
+  "why": "Benedict reducing sugar test"
+ },
+ "qb:bank_final_exam:final-exam-q36": {
+  "unit": 5,
+  "why": "Bromine water oxidation to aldonic acid"
+ },
+ "qb:bank_final_exam:final-exam-q37": {
+  "unit": 5,
+  "why": "Nitric acid oxidation to aldaric acid"
+ },
+ "qb:bank_final_exam:final-exam-q38": {
+  "unit": 5,
+  "why": "Periodic acid cleavage of glucose"
+ },
+ "qb:bank_final_exam:final-exam-q39": {
+  "unit": 5,
+  "why": "Kiliani-Fischer chain extension"
+ },
+ "qb:bank_final_exam:final-exam-q40": {
+  "unit": 5,
+  "why": "Ruff degradation"
+ },
+ "qb:bank_final_exam:final-exam-q41": {
+  "unit": 5,
+  "why": "Fischer proof, aldaric acid optical activity"
+ },
+ "qb:bank_final_exam:final-exam-q42": {
+  "unit": 5,
+  "why": "End-group interchange of hexoses"
+ },
+ "qb:bank_final_exam:final-exam-q43": {
+  "unit": 5,
+  "why": "Starch as plant storage carbohydrate"
+ },
+ "qb:bank_final_exam:final-exam-q44": {
+  "unit": 5,
+  "why": "Glycogen alpha(1-4) linkage hydrolysis"
+ },
+ "qb:bank_final_exam:final-exam-q45": {
+  "unit": 5,
+  "why": "D/L and aldose/ketose classification"
+ },
+ "qb:bank_final_exam:final-exam-q46": {
+  "unit": 5,
+  "why": "NaBH4 reduction to alditol"
+ },
+ "qb:bank_final_exam:final-exam-q47": {
+  "unit": 5,
+  "why": "Mutarotation of anomers"
+ },
+ "qb:bank_final_exam:final-exam-q48": {
+  "unit": 5,
+  "why": "Glycoside hydrolysis and anomer equilibrium"
+ },
+ "qb:bank_final_exam:final-exam-q49": {
+  "unit": 6,
+  "why": "Triacylglycerol hydrolysis"
+ },
+ "qb:bank_final_exam:final-exam-q50": {
+  "unit": 6,
+  "why": "Fat saturation and packing"
+ },
+ "qb:bank_halogenation_alkylation:a-malonic-ester-synthesis-that-cannot-work": {
+  "section": "22.7",
+  "why": "Enolate alkylation is SN2; aryl halides fail"
+ },
+ "qb:bank_halogenation_alkylation:acid-catalyzed-alpha-bromination": {
+  "section": "22.3",
+  "why": "Acid-catalyzed alpha bromination via enol"
+ },
+ "qb:bank_halogenation_alkylation:alkylation-of-a-1-3-diketone": {
+  "section": "22.7",
+  "why": "Alkylation of a stabilized enolate"
+ },
+ "qb:bank_halogenation_alkylation:lda-mediated-ester-alkylation": {
+  "section": "22.7",
+  "why": "LDA enolate alkylation of an ester"
+ },
+ "qb:bank_halogenation_alkylation:limits-of-the-malonic-ester-synthesis": {
+  "section": "22.7",
+  "why": "Malonic ester synthesis allows two alkylations"
+ },
+ "qb:bank_halogenation_alkylation:making-the-second-alkylation-go-where-you-want": {
+  "section": "22.7",
+  "why": "LDA kinetic enolate directs ketone alkylation"
+ },
+ "qb:bank_halogenation_alkylation:planning-an-acetoacetic-ester-synthesis": {
+  "section": "22.7",
+  "why": "Acetoacetic ester synthesis planning"
+ },
+ "qb:bank_halogenation_alkylation:stereochemistry-of-beta-keto-acid-decarboxylation": {
+  "section": "22.7",
+  "why": "Decarboxylation via enol in acetoacetic synthesis"
+ },
+ "qb:bank_halogenation_alkylation:which-compound-gives-a-positive-haloform-test": {
+  "section": "22.6",
+  "why": "Haloform reaction of methyl ketones"
+ },
+ "qb:bank_halogenation_alkylation:why-monohalogenation-needs-acid-not-base": {
+  "section": "22.6",
+  "why": "Base-promoted polyhalogenation of enolates"
+ },
+ "qb:bank_lipid_classes:lipid-classes-identify-the-phosphatide": {
+  "section": "27.3",
+  "why": "Phosphatide (phospholipid) structure"
+ },
+ "qb:bank_lipid_classes:lipid-classes-identify-the-steroid": {
+  "section": "27.6",
+  "why": "Steroid four-fused-ring skeleton"
+ },
+ "qb:bank_lipid_classes:lipid-classes-identify-the-terpenoid": {
+  "section": "27.5",
+  "why": "Terpenoids built from isoprene units"
+ },
+ "qb:bank_lipid_classes:lipid-classes-identify-the-triacylglycerol": {
+  "section": "27.1",
+  "why": "Triacylglycerol structure"
+ },
+ "qb:bank_michael:choosing-the-acceptor-for-a-substituted-annulation": {
+  "section": "23.12",
+  "why": "Tracing carbons in a Robinson annulation"
+ },
+ "qb:bank_michael:conjugate-versus-direct-addition": {
+  "section": "23.10",
+  "why": "Michael 1,4-addition at the beta carbon"
+ },
+ "qb:bank_michael:identifying-the-michael-donor-and-acceptor": {
+  "section": "23.10",
+  "why": "Choosing Michael donor and acceptor"
+ },
+ "qb:bank_michael:the-robinson-annulation": {
+  "section": "23.12",
+  "why": "Robinson annulation acceptor choice"
+ },
+ "qb:bank_michael:why-use-an-enamine-instead-of-an-enolate": {
+  "section": "23.11",
+  "why": "Enamines as mild neutral Michael donors"
+ },
+ "qb:bank_nas_mechanism:acid-catalyzed-transesterification": {
+  "section": "21.6",
+  "why": "Acid-catalyzed acyl substitution of an ester"
+ },
+ "qb:bank_nas_mechanism:an-unusual-leaving-group-in-the-iodoform-reaction": {
+  "section": "21.2",
+  "why": "Addition–elimination; leaving-group ability"
+ },
+ "qb:bank_nas_mechanism:anhydride-plus-ammonia-cyclic-imide-formation": {
+  "section": "21.5",
+  "why": "Aminolysis of an acid anhydride"
+ },
+ "qb:bank_nas_mechanism:steric-effects-on-saponification-rate": {
+  "section": "21.6",
+  "why": "Saponification via crowded tetrahedral intermediate"
+ },
+ "qb:bank_nas_mechanism:why-fischer-esterification-fails-on-a-hindered-acid": {
+  "section": "21.3",
+  "why": "Fischer esterification mechanism and steric hindrance"
+ },
+ "qb:bank_nitriles:converting-butanenitrile-into-a-ketone": {
+  "section": "20.7",
+  "why": "Grignard addition to nitrile gives ketone"
+ },
+ "qb:bank_nitriles:dehydration-of-a-primary-amide": {
+  "section": "20.7",
+  "why": "SOCl2 dehydrates amides to nitriles"
+ },
+ "qb:bank_nitriles:first-step-of-acid-catalyzed-nitrile-hydrolysis": {
+  "section": "20.7",
+  "why": "Mechanism of acid-catalyzed nitrile hydrolysis"
+ },
+ "qb:bank_nitriles:nitrile-plus-grignard-reagent": {
+  "section": "20.7",
+  "why": "Grignard addition to nitrile gives ketone"
+ },
+ "qb:bank_nitriles:the-ritter-reaction": {
+  "section": "20.7",
+  "why": "Nitrile nitrogen as nucleophile; amide formation"
+ }
+}

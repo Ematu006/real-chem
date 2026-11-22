@@ -1,0 +1,323 @@
+.content-purpose {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--color-delivery-purpose-label-bg);
+  .dark & {
+    border-color: var(--color-delivery-purpose-label-bg-dark);
+  }
+  border-radius: 8px;
+  overflow: hidden;
+
+  & > .content-purpose-label {
+    text-transform: uppercase;
+    background: var(--color-delivery-purpose-label-bg);
+    color: var(--color-gray-900);
+    line-height: 1em;
+    .dark & {
+      background: var(--color-delivery-purpose-label-bg-dark);
+      color: var(--color-gray-50);
+    }
+    padding: 16px 32px;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  & > .content-purpose-content {
+    padding: 32px;
+    /* MER-2961 - Some wide content (specifically formulas) were getting cut off in groups, adding a scrollbar */
+    overflow-x: auto;
+  }
+
+  &.none {
+    & > .content-purpose-label {
+      display: none;
+    }
+
+    .content-purpose-content {
+      padding: 0px;
+    }
+
+    &.has-activity-reference > .content-purpose-content {
+      padding-left: 32px;
+      padding-right: 32px;
+    }
+  }
+
+  &.checkpoint {
+    & > .content-purpose-label {
+      /** icon */
+      &::before {
+        font-family: 'Font Awesome 6 Free';
+        font-size: 22px;
+        font-weight: 900;
+        margin-right: 12px;
+        content: '\f14a';
+      }
+    }
+  }
+
+  &.didigetthis {
+    & > .content-purpose-label {
+      /** icon */
+      &::before {
+        font-family: 'Font Awesome 6 Free';
+        font-size: 22px;
+        font-weight: 900;
+        margin-right: 12px;
+        content: '\3f';
+      }
+    }
+  }
+
+  &.example {
+    & > .content-purpose-label {
+      background: transparent;
+      border-bottom: 1px solid var(--color-delivery-purpose-label-bg);
+      .dark & {
+        border-color: var(--color-delivery-purpose-label-bg-dark);
+      }
+
+      /** icon */
+      &::before {
+        font-family: 'Font Awesome 6 Free';
+        font-size: 22px;
+        font-weight: 900;
+        margin-right: 12px;
+        content: '\f06e';
+      }
+    }
+  }
+
+  &.labactivity {
+    & > .content-purpose-label {
+      /** icon */
+      &::before {
+        font-family: 'Font Awesome 6 Free';
+        font-size: 22px;
+        font-weight: 900;
+        margin-right: 12px;
+        content: '\f0c3';
+      }
+    }
+  }
+
+  &.learnbydoing {
+    & > .content-purpose-label {
+      /** icon */
+      &::before {
+        font-family: 'Font Awesome 6 Free';
+        font-size: 22px;
+        font-weight: 900;
+        margin-right: 12px;
+        content: '\f304';
+      }
+    }
+  }
+
+  &.learnmore {
+    & > .content-purpose-label {
+      /** icon */
+      &::before {
+        font-family: 'Font Awesome 6 Free';
+        font-size: 22px;
+        font-weight: 900;
+        margin-right: 12px;
+        content: '\f109';
+      }
+    }
+  }
+
+  &.manystudentswonder {
+    & > .content-purpose-label {
+      /** icon */
+      &::before {
+        font-family: 'Font Awesome 6 Free';
+        font-size: 22px;
+        font-weight: 900;
+        margin-right: 12px;
+        content: '\f5da';
+      }
+    }
+  }
+
+  &.quiz {
+    & > .content-purpose-label {
+      /** icon */
+      &::before {
+        font-family: 'Font Awesome 6 Free';
+        font-size: 22px;
+        font-weight: 900;
+        margin-right: 12px;
+        content: '\f46c';
+      }
+    }
+  }
+
+  &.myresponse {
+    & > .content-purpose-label {
+      /** icon */
+      &::before {
+        font-family: 'Font Awesome 6 Free';
+        font-size: 22px;
+        font-weight: 900;
+        margin-right: 12px;
+        content: '\f681';
+      }
+    }
+  }
+
+  &.simulation {
+    & > .content-purpose-label {
+      /** icon */
+      &::before {
+        font-family: 'Font Awesome 6 Free';
+        font-size: 22px;
+        font-weight: 900;
+        margin-right: 12px;
+        content: '\f1b2';
+      }
+    }
+  }
+
+  &.walkthrough {
+    & > .content-purpose-label {
+      /** icon */
+      &::before {
+        font-family: 'Font Awesome 6 Free';
+        font-size: 22px;
+        font-weight: 900;
+        margin-right: 12px;
+        content: '\f14e';
+      }
+    }
+  }
+}
+
+.resource-editor .content-purpose {
+  overflow: visible; // During authoring, let content overflow
+}
+
+.content-page-link {
+  $color: #3d81f6;
+  $bg: rgba(#64748b, 0.2);
+
+  border: 1px solid #64748b;
+
+  .content-purpose-label {
+    margin-bottom: 0;
+  }
+
+  .content-purpose-content {
+    background-color: rgba($bg, 0.2);
+    padding: 1em;
+  }
+
+  &.content-purpose.none {
+    .content-purpose-content {
+      padding: 1em;
+    }
+  }
+
+  a.internal-link,
+  a.internal-link:link,
+  a.internal-link:visited {
+    text-decoration: none;
+
+    .content-purpose-content {
+      .title {
+        font-size: 1.3em;
+        color: var(--color-body-color);
+      }
+
+      i {
+        color: darken($color, 15%);
+      }
+    }
+  }
+
+  a.internal-link:hover,
+  a.internal-link:active {
+    .content-purpose-content {
+      background-color: rgba($bg, 0.3);
+
+      i {
+        color: darken($color, 25%);
+      }
+    }
+  }
+}
+
+// NOTICE: activity-purpose class is deprecated but is left here to support existing content
+.activity-purpose {
+  padding: 4px 8px;
+  font-weight: 200;
+  text-transform: uppercase;
+  color: white;
+  border-radius: 4px;
+
+  // Only display purpose type decorations for the first elem of that type
+  // in a series.
+  // HTML looks like:
+  // <h4 class="{purpose-type}" />
+  // <activity class="activity-container" />
+  // <h4 class="{purpose-type}" />
+  // <activity class="activity-container" />
+  // So, we use the sibling selector to hide duplicate purpose types
+  // that occur after an activity element.
+  &.checkpoint + .activity-container + .checkpoint,
+  &.didigetthis + .activity-container + .didigetthis,
+  &.learnbydoing + .activity-container + .learnbydoing {
+    display: none;
+  }
+
+  &.checkpoint {
+    background-color: rgba(#0984e3, 0.75);
+
+    &::before {
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      margin-right: 8px;
+      content: '\f46c';
+    }
+  }
+
+  &.didigetthis {
+    background-color: rgba(#8e44ad, 0.75);
+
+    &::before {
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      margin-right: 8px;
+      content: '\f256';
+    }
+  }
+
+  &.learnbydoing {
+    background-color: rgba(#00b894, 0.75);
+
+    &::before {
+      font-family: 'Font Awesome 6 Free';
+      font-weight: 900;
+      margin-right: 8px;
+      content: '\f51c';
+    }
+  }
+}
+
+html.dark {
+  .content-purpose {
+    & > .content-purpose-label {
+      background: var(--color-delivery-purpose-label-bg-dark);
+    }
+
+    &.example {
+      & > .content-purpose-label {
+        background: transparent;
+      }
+    }
+
+    .title {
+      color: var(--color-delivery-body-color-dark) !important;
+    }
+  }
+}

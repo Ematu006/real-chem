@@ -1,0 +1,23 @@
+{
+  "id": "oli_ordering",
+  "friendlyName": "Ordering",
+  "petiteLabel": "Order",
+  "description": "A question type that expects students to place options in a correct order",
+  "icon": "sort-numeric-down",
+  "delivery": {
+    "element": "oli-ordering-delivery",
+    "entry": "./delivery-entry.ts"
+  },
+  "authoring": {
+    "element": "oli-ordering-authoring",
+    "entry": "./authoring-entry.ts"
+  },
+  "preview": {
+    "element": "oli-ordering-preview",
+    "entry": "./preview-entry.ts"
+  },
+  "schemaPruning": {
+    "type": "keys",
+    "keys": ["feedback"]
+  }
+}

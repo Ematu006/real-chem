@@ -1,0 +1,16 @@
+{
+  "id": "janus_video",
+  "friendlyName": "Video",
+  "description": "Displays an video from a url.",
+  "icon": "icon-part-video.svg",
+  "author": "Project Janus Team",
+  "global": true,
+  "delivery": {
+    "element": "janus-video",
+    "entry": "./delivery-entry.ts"
+  },
+  "authoring": {
+    "element": "janus-video",
+    "entry": "./authoring-entry.ts"
+  }
+}

@@ -1,0 +1,22 @@
+<script type="text/javascript" src="<%= Routes.static_path(@conn, "/js/authoring.js") %>"></script>
+
+<!-- ACTIVITIES -->
+<%= for %{slug: slug, authoring_script: script} <- @activity_types do %>
+  <%= if slug == "oli_adaptive" do %>
+    <!-- <%= slug %> -->
+    <script type="text/javascript" src="<%= Routes.static_path(@conn, "/js/" <> script) %>"></script>
+  <% end %>
+<% end %>
+
+<!-- PARTS -->
+<%= for script <- @part_scripts do %>
+  <script type="text/javascript" src="<%= Routes.static_path(@conn, "/js/" <> script) %>"></script>
+<% end %>
+
+<div id="editor" class="container">
+  <%= react_component("Components.Authoring", @app_params) %>
+</div>
+
+
+
+<%= render OliWeb.ResourceView, "_preview_previous_next_nav.html", conn: @conn, context: @raw_context, action: :edit %>

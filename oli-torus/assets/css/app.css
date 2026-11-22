@@ -1,0 +1,376 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'bootstrap-shims';
+@import 'tailwindcss/utilities';
+@import 'transitions';
+@import 'input';
+@import 'text';
+@import 'button';
+@import 'table';
+@import 'markdown-editor';
+
+/**
+ * Automatically style all links with blue text and underline on hover.
+ * External links will automatically get an arrow icon appended.
+ *
+ * We may want to consider removing this as it might cause more
+ * styling issues than it is worth. For links that require
+ * different styles, these will have to be explicity overriden.
+ */
+a,
+a.btn.btn-link {
+  /* prettier-ignore */
+  @apply text-blue-500 hover:text-blue-600 hover:underline;
+}
+
+a.btn {
+  /* prettier-ignore */
+  @apply hover:no-underline;
+}
+
+a.external::after,
+a.external-link::after {
+  @apply mx-1 text-sm;
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 600;
+  content: '\f08e';
+}
+
+a.download::after {
+  @apply mx-1 text-sm;
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 600;
+  content: '\f019';
+}
+
+.search-highlight {
+  background-color: #fde68a;
+  color: inherit;
+  border-radius: 0.25rem;
+  padding: 0 0.15rem;
+  font-style: normal;
+}
+
+.dark .search-highlight {
+  background-color: #2563eb;
+  color: #0f172a;
+}
+
+.slate-editor p:last-child {
+  @apply mb-0;
+}
+
+#one_at_a_time_questions .caption-wrapper,
+#one_at_a_time_questions .figure,
+#one_at_a_time_questions .figure-caption,
+#one_at_a_time_questions .figure-img,
+#one_at_a_time_questions .img-fluid {
+  max-width: 100%;
+}
+
+#one_at_a_time_questions .caption-wrapper,
+#one_at_a_time_questions .figure {
+  width: 100% !important;
+}
+
+#one_at_a_time_questions .figure-img,
+#one_at_a_time_questions .img-fluid {
+  height: auto;
+}
+
+.text-muted {
+  @apply text-gray-500;
+}
+
+#delivery_container a:hover {
+  text-decoration: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  width: 0px;
+  background: transparent;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+body {
+  scrollbar-color: transparent;
+}
+
+.bg-colorful {
+  background-image: url('/images/gradients/colorful-light-opacity-25.png');
+}
+
+.bg-index {
+  background-image: url('/images/gradients/index-bg.png');
+}
+
+.dark .bg-index {
+  background-image: url('/images/gradients/index-bg-dark.png');
+}
+
+.bg-schedule {
+  background-image: url('/images/gradients/schedule-bg.png');
+}
+.dark .bg-schedule {
+  background-image: url('/images/gradients/schedule-bg-dark.png');
+}
+
+.bg-explorations {
+  background-image: url('/images/gradients/explorations-bg.png');
+}
+
+.dark .bg-explorations {
+  background-image: url('/images/gradients/explorations-bg-dark.png');
+}
+
+.bg-practice {
+  background-image: url('/images/gradients/practice-bg.png');
+}
+
+.dark .bg-practice {
+  background-image: url('/images/gradients/practice-bg-dark.png');
+}
+
+.bg-discussions {
+  background-image: url('/images/gradients/discussions-bg.png');
+}
+
+.dark .bg-discussions {
+  background-image: url('/images/gradients/discussions-bg-dark.png');
+}
+
+/*
+The following classes are used to style the html rendered with Oli.Rendering.Content.render/3
+We should try to avoid defining classes in this way.
+The prefered way is to do it directly in the HTML with TailwindCSS, as explained:
+
+https://tailwindcss.com/docs/utility-first
+*/
+
+.truncate-form-control p {
+  @apply truncate;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* For IE, Edge and Firefox */
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.search-result em {
+  @apply not-italic bg-yellow-100 dark:bg-yellow-800;
+}
+
+.progress-options {
+  @apply flex;
+
+  input[type='radio'] {
+    @apply opacity-0 fixed w-0;
+  }
+
+  input[type='radio']:checked + label {
+    background-color: rgba(59, 118, 211, 0.07); /* Background color with opacity */
+    border-color: #3b76d3; /* Border color */
+    color: #3b76d3; /* Text color */
+  }
+
+  label {
+    @apply inline-block border-t border-b py-3 text-xs leading-5 h-[21px] w-[53px] flex items-center justify-center;
+  }
+
+  label:hover {
+    @apply cursor-pointer;
+  }
+
+  label:first-of-type {
+    @apply border-l border-r rounded-l-lg;
+  }
+
+  label:last-of-type {
+    @apply border-l border-r rounded-r-lg;
+  }
+
+  label:not(:first-of-type):not(:last-of-type) {
+    @apply border-l border-r; /* Apply your desired border styles here */
+  }
+}
+
+/* Customize website's scrollbar to look like Mac OS
+Not supports in Firefox and IE */
+
+.scrollbar {
+  overflow: auto;
+}
+
+/* total width */
+.scrollbar::-webkit-scrollbar {
+  background-color: rgba(0, 0, 0, 0);
+  width: 6px;
+  height: 16px;
+}
+
+/* background of the scrollbar except button or resizer */
+.scrollbar::-webkit-scrollbar-track {
+  background-color: #e6e9f2;
+}
+
+.dark .scrollbar::-webkit-scrollbar-track {
+  background-color: #2f2c33;
+}
+
+/* scrollbar itself */
+.scrollbar::-webkit-scrollbar-thumb {
+  background-color: #757682;
+  border-radius: 16px;
+  border: 0px solid #fff;
+}
+
+.dark .scrollbar::-webkit-scrollbar-thumb {
+  background-color: #524d59;
+  border-radius: 16px;
+  border: 0px solid #fff;
+}
+
+/* set button(top and bottom of the scrollbar) */
+.scrollbar::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Firefox customized styles */
+
+@-moz-document url-prefix() {
+  .scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #757682 #e6e9f2;
+  }
+
+  .dark .scrollbar {
+    scrollbar-color: #524d59 #2f2c33;
+  }
+}
+
+/* File Uploads */
+
+#tech-support-modal form .hint {
+  @apply my-4 text-black/70 text-sm dark:text-gray-400 dark:stroke-[#B8B4BF];
+}
+#tech-support-modal form .drop {
+  @apply flex items-baseline justify-around space-x-1 my-2 p-4 border-2 border-dashed border-slate-300 rounded-md text-center text-black/70 text-sm dark:text-gray-400 dark:stroke-[#B8B4BF] flex flex-col md:flex-row;
+}
+#tech-support-modal form .drop label {
+  @apply cursor-pointer font-medium text-indigo-600 hover:text-indigo-500 focus-within:outline-none focus-within:ring-2 focus-within:ring-offset-2 focus-within:ring-indigo-500;
+}
+#tech-support-modal form .drop p {
+  @apply text-sm text-slate-500 flex justify-start items-center w-full h-[40px] md:h-full;
+}
+#tech-support-modal form .drop img {
+  @apply mx-auto h-12 w-12;
+}
+#tech-support-modal form .entry {
+  @apply my-6 flex items-center justify-start space-x-6;
+}
+#tech-support-modal form .entry img {
+  @apply w-32;
+}
+#tech-support-modal form .entry .progress {
+  @apply w-full;
+}
+#tech-support-modal form .entry .progress .value {
+  @apply text-left mb-2 text-xs font-semibold inline-block text-indigo-600;
+}
+#tech-support-modal form .entry .progress .bar {
+  @apply flex h-2 overflow-hidden text-base bg-indigo-200 rounded-lg mb-4;
+}
+#tech-support-modal form .entry .progress .bar > span {
+  @apply shadow-md bg-indigo-500;
+  transition: width 1s ease;
+}
+#tech-support-modal form .entry a {
+  @apply text-3xl font-bold text-slate-700 hover:text-red-700 cursor-pointer;
+}
+#tech-support-modal form .error {
+  @apply block text-rose-600 my-2 text-sm leading-6;
+}
+
+#current_password_for_password:-webkit-autofill,
+#current_password_for_password:-webkit-autofill:hover,
+#current_password_for_password:-webkit-autofill:focus,
+#current_password_for_password:autofill,
+#current_password_for_password:autofill:hover,
+#current_password_for_password:autofill:focus {
+  -webkit-text-fill-color: currentColor !important;
+  box-shadow: 0 0 0 1000px #f3f4f8 inset !important;
+  caret-color: currentColor !important;
+  transition: background-color 9999s ease-out;
+}
+
+#current_password_for_password {
+  color: #353740;
+}
+
+.dark #current_password_for_password {
+  color: #eeebf5 !important;
+  -webkit-text-fill-color: #eeebf5 !important;
+}
+
+.dark #current_password_for_password:-webkit-autofill,
+.dark #current_password_for_password:-webkit-autofill:hover,
+.dark #current_password_for_password:-webkit-autofill:focus,
+.dark #current_password_for_password:autofill,
+.dark #current_password_for_password:autofill:hover,
+.dark #current_password_for_password:autofill:focus {
+  -webkit-text-fill-color: #eeebf5 !important;
+  box-shadow: 0 0 0 1000px #0d0c0f inset !important;
+}
+
+/* react-tiny-popover renders portals to document.body — needs higher
+   z-index than modals (z-[2000]) so inline editor popovers stay visible. */
+.react-tiny-popover-container {
+  z-index: 3000;
+}
+
+/* Draft Email modal: restrict the body RichTextEditor toolbar to the Link
+   tool only. The RichTextEditor React component is shared, so this is done
+   purely in CSS via the .email-link-only-rte wrapper. The fixed toolbar is
+   the first child div of .rich-text-editor.fixed-toolbar; the Link button is
+   identified by its .fa-link icon. Inline link editing uses a portaled
+   react-tiny-popover, which lives outside this scope and is unaffected. */
+.email-link-only-rte .rich-text-editor.fixed-toolbar > div:first-child > *:not(:has(.fa-link)) {
+  display: none !important;
+}
+.email-link-only-rte .rich-text-editor.fixed-toolbar > div:first-child button:not(:has(.fa-link)) {
+  display: none !important;
+}
+
+/* Make the body editable fill the fixed-height wrapper so the whole box is the click/focus
+   target (not just a single line). The fixed toolbar keeps its own height; the editable
+   flexes to fill the remaining area. */
+.email-link-only-rte .rich-text-editor.fixed-toolbar {
+  display: flex;
+  flex-direction: column;
+}
+.email-link-only-rte .slate-editor.fixed-toolbar {
+  flex: 1;
+  min-height: 0;
+}
+
+/* Align the empty-body placeholder with the caret: slate-react's absolute placeholder has no
+   `left` and resolves against the editable root, not the text block. Make the block the
+   containing block + pin `left: 0`. Email-scoped; global rollout tracked separately. */
+.email-link-only-rte .slate-editor > [data-slate-node='element'] {
+  position: relative;
+}
+.email-link-only-rte [data-slate-placeholder] {
+  left: 0;
+}

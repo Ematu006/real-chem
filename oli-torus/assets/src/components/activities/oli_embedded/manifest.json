@@ -1,0 +1,20 @@
+{
+  "id": "oli_embedded",
+  "friendlyName": "OLI Embedded",
+  "petiteLabel": "Embed",
+  "description": "OLI Embedded activity",
+  "icon": "question-circle",
+  "allowClientEvaluation": true,
+  "delivery": {
+    "element": "oli-embedded-delivery",
+    "entry": "./delivery-entry.ts"
+  },
+  "authoring": {
+    "element": "oli-embedded-authoring",
+    "entry": "./authoring-entry.ts"
+  },
+  "schemaPruning": {
+    "type": "keys",
+    "keys": ["feedback"]
+  }
+}

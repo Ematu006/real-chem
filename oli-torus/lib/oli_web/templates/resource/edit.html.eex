@@ -1,0 +1,25 @@
+<script type="text/javascript" src="<%= Routes.static_path(@conn, "/js/pageeditor.js") %>"></script>
+
+<%= for script <- @scripts do %>
+  <script type="text/javascript" src="<%= Routes.static_path(@conn, "/js/" <> script) %>"></script>
+<% end %>
+
+<%= render OliWeb.SharedView, "_admin_edit_banner.html", %{is_admin?: @is_admin?, project_slug: @project_slug, revision_slug: @revision_slug} %>
+
+
+<div id="editor" class="container mx-auto">
+  <%= react_component("Components.PageEditor", @raw_context) %>
+</div>
+
+<div class="container mx-auto mt-5">
+  <%=
+    live_render(@conn, OliWeb.CollaborationLive.CollabSpaceConfigView,
+      session: %{
+        "collab_space_config" => @collab_space_config,
+        "project_slug" => @project_slug,
+        "resource_slug" => @revision_slug
+      })
+  %>
+</div>
+
+<%= render OliWeb.ResourceView, "_preview_previous_next_nav.html", conn: @conn, context: @raw_context, action: :edit %>

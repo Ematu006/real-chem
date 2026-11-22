@@ -1,0 +1,32 @@
+# Torus on mojave. Plain HTTP inside the compose network: Cloudflare holds the
+# certificate and ends TLS, and cloudflared hands every request to this.
+
+{
+	auto_https off
+	admin off
+}
+
+:80 {
+	# Cloudflare also accepts plain http:// and says so in X-Forwarded-Proto.
+	# Send those visitors to https:// before anything else: Torus's sign-in
+	# cookie is HTTPS-only, and a password typed on an http:// page would
+	# cross the internet unencrypted. Checks on 127.0.0.1:8509 send no such
+	# header and are served as they are.
+	@plain_http header X-Forwarded-Proto http
+	redir @plain_http https://{host}{uri} 308
+
+	# Course images and other media: the public-read bucket, path kept as is.
+	handle /torus-media/* {
+		reverse_proxy storage:9000 {
+			header_up Host {upstream_hostport}
+		}
+	}
+
+	handle {
+		reverse_proxy app:8080 {
+			# Every visitor arrives over HTTPS at Cloudflare. Torus's
+			# force-SSL plug redirects unless the proxy says so.
+			header_up X-Forwarded-Proto https
+		}
+	}
+}

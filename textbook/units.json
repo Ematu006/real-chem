@@ -1,0 +1,14 @@
+{
+  "chem-8c": {
+    "title": "CHEM 8C (UCR, Summer 2026 syllabus)",
+    "units": [
+      {"slug": "unit-1-carboxylic-acids-and-derivatives", "title": "Unit 1 - Carboxylic Acids and Derivatives", "chapters": [20, 21]},
+      {"slug": "unit-2-alpha-carbon-chemistry", "title": "Unit 2 - Alpha Carbon Chemistry", "chapters": [22, 23]},
+      {"slug": "unit-3-amines", "title": "Unit 3 - Amines", "chapters": [24]},
+      {"slug": "unit-4-amino-acids", "title": "Unit 4 - Amino Acids", "chapters": [26]},
+      {"slug": "unit-5-carbohydrates", "title": "Unit 5 - Carbohydrates", "chapters": [25]},
+      {"slug": "unit-6-lipids-and-nucleic-acids", "title": "Unit 6 - Lipids and Nucleic Acids", "chapters": [27, 28]},
+      {"slug": "unit-7-pericyclic-reactions", "title": "Unit 7 - Pericyclic Reactions", "chapters": [30]}
+    ]
+  }
+}

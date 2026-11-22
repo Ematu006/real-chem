@@ -1,0 +1,34 @@
+{
+  "_about": "Layout of the CHEM 8C Torus course, modelled on REAL Chem. torus_push.py sends this with the banks; torus_layout.exs applies it. Edit titles, intros and problem lists here, then re-run torus_push.py.",
+  "course_title": "CHEM 8C: Organic Chemistry III",
+  "course_intro": [
+    "Welcome to CHEM 8C. This course covers the last third of organic chemistry: carboxylic acids and their derivatives, alpha-carbon chemistry, amines, the biomolecules (amino acids, carbohydrates, lipids and nucleic acids), and pericyclic reactions.",
+    "The course is organized in seven units. Each unit opens with a short introduction, and each module is one chapter of the textbook, Organic Chemistry: A Tenth Edition by John McMurry (OpenStax), which is free online.",
+    "Every textbook section is a page. As you read, Learn by Doing problems let you practice: write your answer, submit it, and compare with the worked solution. Did I Get This? questions at the end of a page check whether you are ready to move on; you get feedback on each answer and nothing is scored.",
+    "Each module ends with a graded Module Checkpoint, and each unit ends with a graded Unit Checkpoint. You have 3 attempts at each checkpoint and your best score counts. A retake gives you only the questions you missed, and hints are not available on checkpoints. You see feedback and the correct answers after you submit.",
+    "The rest of the textbook, including the chapters reviewed from CHEM 8A and 8B, is in the appendices at the end of the course."
+  ],
+  "units": [
+    {"number": 1, "title": "Carboxylic Acids and Derivatives", "chapters": [20, 21],
+     "intro": "Carboxylic acids and their derivatives (acid chlorides, anhydrides, esters, amides and nitriles) are at the center of carbonyl chemistry and of most biological pathways. This unit covers how they are named, why carboxylic acids are acidic, how they are made, and the one mechanism that connects all of their reactions: nucleophilic acyl substitution.",
+     "problems": "Carboxylic acids: 20.21, 20.23, 20.43, 20.44, 20.46, 20.47, 20.49, 21.52. Nitriles: 20.22, 20.24-26, 20.30, 20.45. Acyl substitution: 21.31, 21.33-35, 21.39, 21.44, 21.48-51, 21.53-55, 21.58."},
+    {"number": 2, "title": "Alpha Carbon Chemistry", "chapters": [22, 23],
+     "intro": "The carbon next to a carbonyl group is acidic enough to lose a proton, giving an enol or enolate that reacts as a nucleophile. This unit covers tautomerization, alpha halogenation and alkylation, and the carbonyl condensations (aldol, Claisen and Michael reactions) that build carbon-carbon bonds.",
+     "problems": "Tautomerization and enolates: 22.20, 22.26-27, 22.37, 22.39-41, 22.50-53, 22.59. Halogenation and alkylation: 22.21-23, 22.25, 22.42-47, 22.54, 22.58, 22.60. Addition and condensation mechanisms: 23.27-32, 23.38, 23.41-43, 23.45, 23.47. Aldol synthesis: 23.48-51, 23.54-56. Claisen synthesis: 23.58-60. Michael synthesis: 23.62-65."},
+    {"number": 3, "title": "Amines", "chapters": [24],
+     "intro": "Amines are the organic bases. This unit covers their basicity, the ways to make them, and the reactions of amines and nitrogen heterocycles.",
+     "problems": "Amine synthesis: 24.53-54, 24.57-58. Amine mechanisms: 24.30-34, 24.44, 24.62, 24.64."},
+    {"number": 4, "title": "Amino Acids", "chapters": [26],
+     "intro": "Amino acids combine the chemistry of amines and carboxylic acids. This unit covers their acid-base behavior and isoelectric points, how amino acids are synthesized, and how they are joined into peptides and proteins.",
+     "problems": "Amino acids: 26.30, 26.32, 26.53, 26.58. Amino acid synthesis: 24.41, 26.36-37, 26.40. Amino acid mechanisms: 26.26, 26.35, 26.62."},
+    {"number": 5, "title": "Carbohydrates", "chapters": [25],
+     "intro": "Carbohydrates are polyhydroxy aldehydes and ketones. This unit covers their stereochemistry and Fischer and Haworth projections, the cyclic hemiacetal forms of sugars, and their characteristic reactions.",
+     "problems": "General problems: 25.36-39, 25.43-48, 25.50-51, 25.54-55, 25.61-64."},
+    {"number": 6, "title": "Lipids and Nucleic Acids", "chapters": [27, 28],
+     "intro": "Lipids (fats, oils, phospholipids, terpenoids and steroids) and nucleic acids (DNA and RNA) complete the survey of biomolecules. This unit covers their structures and the organic chemistry behind their biological roles.",
+     "problems": ""},
+    {"number": 7, "title": "Pericyclic Reactions", "chapters": [30],
+     "intro": "Pericyclic reactions happen in one concerted step through a cyclic transition state. This unit uses molecular orbitals to explain electrocyclic reactions, cycloadditions and sigmatropic rearrangements such as the Cope and Claisen rearrangements.",
+     "problems": "Electrocyclizations: 30.19, 30.22, 30.23. Cope and Claisen rearrangements: 30.33, 30.45."}
+  ]
+}

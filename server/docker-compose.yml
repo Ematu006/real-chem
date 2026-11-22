@@ -1,0 +1,93 @@
+# Torus on cloudcoresolutions -- tailnet only.
+#
+# Every port binds to 127.0.0.1. The only way in is `tailscale serve` on
+# https://cloudcoresolutions.tail57db3f.ts.net:10000, which proxies
+#   /             -> app      127.0.0.1:8507
+#   /torus-media  -> storage  127.0.0.1:8508/torus-media
+# Postgres publishes no port at all; only the containers reach it.
+#
+# Secrets come from /etc/torus.env (root:docker, 0640), shared by every
+# service. Data lives under /home/josh/storage/torus, like every app here.
+#
+# mojave runs this same file plus mojave/docker-compose.mojave.yml; its
+# deploy/.env sets COMPOSE_FILE and points TORUS_ENV_FILE at its own secrets.
+# See mojave/README.md.
+#
+# Driven by redeploy.sh; see README.md.
+
+name: torus
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg18-trixie
+    restart: unless-stopped
+    env_file: ${TORUS_ENV_FILE:-/etc/torus.env}
+    shm_size: 256mb
+    volumes:
+      # Postgres 18 images keep PGDATA in a versioned subdirectory of this.
+      - /home/josh/storage/torus/postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  # S3-compatible object store for media uploads, xAPI statements and blobs.
+  # MinIO stopped publishing community images in 2025; RustFS speaks the same
+  # API, including bucket policies, so Torus's S3 settings work unchanged.
+  storage:
+    image: rustfs/rustfs:1.0.4
+    restart: unless-stopped
+    env_file: ${TORUS_ENV_FILE:-/etc/torus.env}
+    environment:
+      RUSTFS_VOLUMES: /data
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ENABLE: "false"
+    ports:
+      - "127.0.0.1:8508:9000"
+    volumes:
+      - /home/josh/storage/torus/s3:/data
+
+  # One-shot: create the buckets and make torus-media publicly readable, which
+  # is what Torus's self-hosting guide asks of its media bucket. Safe to re-run.
+  storage-init:
+    image: amazon/aws-cli:2.37.13
+    env_file: ${TORUS_ENV_FILE:-/etc/torus.env}
+    depends_on:
+      - storage
+    entrypoint: ["/bin/sh", "/init-buckets.sh"]
+    volumes:
+      - ./init-buckets.sh:/init-buckets.sh:ro
+    restart: "no"
+
+  app:
+    build:
+      context: ../oli-torus
+      # Upstream's v0.34.3 Dockerfile no longer builds (Debian 11 is past its
+      # LTS). This copy moves it to Debian 12; its header lists the changes.
+      # Resolved from the context, so this is server/Dockerfile.v0.34.
+      dockerfile: ../server/Dockerfile.v0.34
+      args:
+        SHA: ${TORUS_SHA:-unknown}
+    image: torus-app:local
+    # The release names its node oli@$(hostname) with long names, which need a
+    # dot; Docker's default hostname (the container id) is refused and
+    # `bin/oli remote` / `rpc` cannot connect. Docker puts this in /etc/hosts.
+    hostname: torus.internal
+    restart: unless-stopped
+    env_file: ${TORUS_ENV_FILE:-/etc/torus.env}
+    environment:
+      PHX_SERVER: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      storage-init:
+        condition: service_completed_successfully
+    ports:
+      - "127.0.0.1:8507:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8080/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 8
+      start_period: 60s

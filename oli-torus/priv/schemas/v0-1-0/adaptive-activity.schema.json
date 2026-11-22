@@ -1,0 +1,31 @@
+{
+  "$id": "http://torus.oli.cmu.edu/schemas/v0-1-0/adaptive-activity.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "title": "Adaptive Activity",
+  "description": "An adaptive activity",
+  "type": "object",
+  "properties": {
+    "type": {
+      "const": "Activity"
+    },
+    "subType": {
+      "const": "oli_adaptive"
+    },
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "content": {
+      "$ref": "http://torus.oli.cmu.edu/schemas/v0-1-0/adaptive-activity-content.schema.json"
+    }
+  },
+  "required": [
+    "type",
+    "subType",
+    "id",
+    "title",
+    "content"
+  ]
+}

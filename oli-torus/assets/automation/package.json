@@ -1,0 +1,39 @@
+{
+  "name": "ww-torus-e2e",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "pw": "npx playwright test",
+    "test-config": "npm run pw config.spec.ts",
+    "test-config:headed": "npm run test-config -- --headed",
+    "test-useraccounts": "npm run pw user-accounts.spec",
+    "test-all": "npm run pw user-accounts.spec course-authoring.spec.ts",
+    "show-report": "npx playwright show-report",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "prettier": "prettier --check .",
+    "prettier:fix": "prettier --write .",
+    "format": "npm run prettier:fix && npm run lint:fix"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "@playwright/test": "^1.56.1",
+    "@types/node": "^22.13.10",
+    "eslint": "^9.28.0",
+    "eslint-config-prettier": "^10.1.5",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "typescript-eslint": "^8.33.0",
+    "@trivago/prettier-plugin-sort-imports": "^4.1.1",
+    "prettier": "^3.3.3"
+  },
+  "dependencies": {
+    "csv-parse": "^5.6.0",
+    "eslint": "^9.27.0",
+    "ww-torus-e2e": "file:"
+  }
+}

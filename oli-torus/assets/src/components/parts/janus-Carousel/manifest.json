@@ -1,0 +1,16 @@
+{
+  "id": "janus_image_carousel",
+  "friendlyName": "Carousel",
+  "description": "An image carousel.",
+  "icon": "icon-part-carousel.svg",
+  "author": "Project Janus Team",
+  "global": true,
+  "delivery": {
+    "element": "janus-image-carousel",
+    "entry": "./delivery-entry.ts"
+  },
+  "authoring": {
+    "element": "janus-image-carousel",
+    "entry": "./authoring-entry.ts"
+  }
+}

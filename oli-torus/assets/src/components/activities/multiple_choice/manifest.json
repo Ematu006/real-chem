@@ -1,0 +1,23 @@
+{
+  "id": "oli_multiple_choice",
+  "friendlyName": "Multiple Choice",
+  "petiteLabel": "MCQ",
+  "description": "Choice-based question type with single choice selection",
+  "icon": "list-ul",
+  "delivery": {
+    "element": "oli-multiple-choice-delivery",
+    "entry": "./delivery-entry.ts"
+  },
+  "authoring": {
+    "element": "oli-multiple-choice-authoring",
+    "entry": "./authoring-entry.ts"
+  },
+  "preview": {
+    "element": "oli-multiple-choice-preview",
+    "entry": "./preview-entry.ts"
+  },
+  "schemaPruning": {
+    "type": "keys",
+    "keys": ["feedback"]
+  }
+}

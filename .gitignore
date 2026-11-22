@@ -1,0 +1,22 @@
+# Build output: regenerate it with the build scripts.
+# Every folder in question-banks/ is a bank's output except these two inputs.
+question-banks/*/
+!question-banks/fonts/
+!question-banks/final_exam_figures/
+question-banks/*.zip
+question-banks/PREVIEW_*.html
+
+__pycache__/
+*.pyc
+.DS_Store
+
+# Secrets never belong in this repo (the server keeps its own).
+.env
+*.env
+!*.example.env
+
+# Torus platform build output
+oli-torus/_build/
+oli-torus/deps/
+oli-torus/assets/node_modules/
+oli-torus/priv/static/

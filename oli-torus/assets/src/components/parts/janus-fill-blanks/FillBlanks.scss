@@ -1,0 +1,2313 @@
+@import url(https://fonts.googleapis.com/css?family=Roboto:300,400);
+@import './Quill.scss';
+
+/*** From react-select2-wrapper/css/select2.css ***/
+.select2-container {
+  box-sizing: border-box;
+  display: inline-block;
+  margin: 0;
+  position: relative;
+  vertical-align: middle;
+}
+.select2-container .select2-selection--single {
+  box-sizing: border-box;
+  cursor: pointer;
+  display: block;
+  height: 28px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.select2-container .select2-selection--single .select2-selection__rendered {
+  display: block;
+  padding-left: 8px;
+  padding-right: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select2-container[dir='rtl'] .select2-selection--single .select2-selection__rendered {
+  padding-right: 8px;
+  padding-left: 20px;
+}
+.select2-container .select2-selection--multiple {
+  box-sizing: border-box;
+  cursor: pointer;
+  display: block;
+  min-height: 32px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.select2-container .select2-selection--multiple .select2-selection__rendered {
+  display: inline-block;
+  overflow: hidden;
+  padding-left: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select2-container .select2-search--inline {
+  float: left;
+}
+.select2-container .select2-search--inline .select2-search__field {
+  box-sizing: border-box;
+  border: none;
+  font-size: 100%;
+  margin-top: 5px;
+}
+.select2-container .select2-search--inline .select2-search__field::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.select2-dropdown {
+  background-color: white;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  box-sizing: border-box;
+  display: block;
+  position: absolute;
+  left: -100000px;
+  width: 100%;
+  z-index: 1051;
+}
+
+.select2-results {
+  display: block;
+}
+
+.select2-results__options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.select2-results__option {
+  padding: 6px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.select2-results__option[aria-selected] {
+  cursor: pointer;
+}
+
+.select2-container--open .select2-dropdown {
+  left: 0;
+}
+
+.select2-container--open .select2-dropdown--above {
+  border-bottom: none;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.select2-container--open .select2-dropdown--below {
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.select2-search--dropdown {
+  display: block;
+  padding: 4px;
+}
+.select2-search--dropdown .select2-search__field {
+  padding: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.select2-search--dropdown .select2-search__field::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+.select2-search--dropdown.select2-search--hide {
+  display: none;
+}
+
+.select2-close-mask {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: block;
+  position: fixed;
+  left: 0;
+  top: 0;
+  min-height: 100%;
+  min-width: 100%;
+  height: auto;
+  width: auto;
+  opacity: 0;
+  z-index: 99;
+  background-color: #fff;
+  filter: alpha(opacity=0);
+}
+
+.select2-hidden-accessible {
+  border: 0 !important;
+  clip: rect(0 0 0 0) !important;
+  height: 1px !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  position: absolute !important;
+  width: 1px !important;
+}
+
+.select2-container--default .select2-selection--single {
+  background-color: #fff;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  color: #444;
+  line-height: 28px;
+}
+.select2-container--default .select2-selection--single .select2-selection__clear {
+  cursor: pointer;
+  float: right;
+  font-weight: bold;
+}
+.select2-container--default .select2-selection--single .select2-selection__placeholder {
+  color: #999;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  height: 26px;
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 20px;
+}
+.select2-container--default .select2-selection--single .select2-selection__arrow b {
+  border-color: #888 transparent transparent transparent;
+  border-style: solid;
+  border-width: 5px 4px 0 4px;
+  height: 0;
+  left: 50%;
+  margin-left: -4px;
+  margin-top: -2px;
+  position: absolute;
+  top: 50%;
+  width: 0;
+}
+
+.select2-container--default[dir='rtl'] .select2-selection--single .select2-selection__clear {
+  float: left;
+}
+
+.select2-container--default[dir='rtl'] .select2-selection--single .select2-selection__arrow {
+  left: 1px;
+  right: auto;
+}
+
+.select2-container--default.select2-container--disabled .select2-selection--single {
+  background-color: #eee;
+  cursor: default;
+}
+.select2-container--default.select2-container--disabled
+  .select2-selection--single
+  .select2-selection__clear {
+  display: none;
+}
+
+.select2-container--default.select2-container--open
+  .select2-selection--single
+  .select2-selection__arrow
+  b {
+  border-color: transparent transparent #888 transparent;
+  border-width: 0 4px 5px 4px;
+}
+
+.select2-container--default .select2-selection--multiple {
+  background-color: white;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  cursor: text;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__rendered {
+  box-sizing: border-box;
+  list-style: none;
+  margin: 0;
+  padding: 0 5px;
+  width: 100%;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__placeholder {
+  color: #999;
+  margin-top: 5px;
+  float: left;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__clear {
+  cursor: pointer;
+  float: right;
+  font-weight: bold;
+  margin-top: 5px;
+  margin-right: 10px;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice {
+  background-color: #e4e4e4;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  cursor: default;
+  float: left;
+  margin-right: 5px;
+  margin-top: 5px;
+  padding: 0 5px;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove {
+  color: #999;
+  cursor: pointer;
+  display: inline-block;
+  font-weight: bold;
+  margin-right: 2px;
+}
+.select2-container--default .select2-selection--multiple .select2-selection__choice__remove:hover {
+  color: #333;
+}
+
+.select2-container--default[dir='rtl'] .select2-selection--multiple .select2-selection__choice,
+.select2-container--default[dir='rtl'] .select2-selection--multiple .select2-selection__placeholder,
+.select2-container--default[dir='rtl'] .select2-selection--multiple .select2-search--inline {
+  float: right;
+}
+
+.select2-container--default[dir='rtl'] .select2-selection--multiple .select2-selection__choice {
+  margin-left: 5px;
+  margin-right: auto;
+}
+
+.select2-container--default[dir='rtl']
+  .select2-selection--multiple
+  .select2-selection__choice__remove {
+  margin-left: 2px;
+  margin-right: auto;
+}
+
+.select2-container--default.select2-container--focus .select2-selection--multiple {
+  border: solid black 1px;
+  outline: 0;
+}
+
+.select2-container--default.select2-container--disabled .select2-selection--multiple {
+  background-color: #eee;
+  cursor: default;
+}
+
+.select2-container--default.select2-container--disabled .select2-selection__choice__remove {
+  display: none;
+}
+
+.select2-container--default.select2-container--open.select2-container--above
+  .select2-selection--single,
+.select2-container--default.select2-container--open.select2-container--above
+  .select2-selection--multiple {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.select2-container--default.select2-container--open.select2-container--below
+  .select2-selection--single,
+.select2-container--default.select2-container--open.select2-container--below
+  .select2-selection--multiple {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.select2-container--default .select2-search--dropdown .select2-search__field {
+  border: 1px solid #aaa;
+}
+
+.select2-container--default .select2-search--inline .select2-search__field {
+  background: transparent;
+  border: none;
+  outline: 0;
+  box-shadow: none;
+}
+
+.select2-container--default .select2-results > .select2-results__options {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.select2-container--default .select2-results__option[role='group'] {
+  padding: 0;
+}
+
+.select2-container--default .select2-results__option[aria-disabled='true'] {
+  color: #999;
+}
+
+.select2-container--default .select2-results__option[aria-selected='true'] {
+  background-color: #ddd;
+}
+
+.select2-container--default .select2-results__option .select2-results__option {
+  padding-left: 1em;
+}
+.select2-container--default
+  .select2-results__option
+  .select2-results__option
+  .select2-results__group {
+  padding-left: 0;
+}
+.select2-container--default
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option {
+  margin-left: -1em;
+  padding-left: 2em;
+}
+.select2-container--default
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option {
+  margin-left: -2em;
+  padding-left: 3em;
+}
+.select2-container--default
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option {
+  margin-left: -3em;
+  padding-left: 4em;
+}
+.select2-container--default
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option {
+  margin-left: -4em;
+  padding-left: 5em;
+}
+.select2-container--default
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option
+  .select2-results__option {
+  margin-left: -5em;
+  padding-left: 6em;
+}
+
+.select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background-color: #5897fb;
+  color: white;
+}
+
+.select2-container--default .select2-results__group {
+  cursor: default;
+  display: block;
+  padding: 6px;
+}
+
+.select2-container--classic .select2-selection--single {
+  background-color: #f7f7f7;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  outline: 0;
+  background-image: -webkit-linear-gradient(top, white 50%, #eeeeee 100%);
+  background-image: -o-linear-gradient(top, white 50%, #eeeeee 100%);
+  background-image: linear-gradient(to bottom, white 50%, #eeeeee 100%);
+  background-repeat: repeat-x;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFFFFFFF', endColorstr='#FFEEEEEE', GradientType=0);
+}
+.select2-container--classic .select2-selection--single:focus {
+  border: 1px solid #5897fb;
+}
+.select2-container--classic .select2-selection--single .select2-selection__rendered {
+  color: #444;
+  line-height: 28px;
+}
+.select2-container--classic .select2-selection--single .select2-selection__clear {
+  cursor: pointer;
+  float: right;
+  font-weight: bold;
+  margin-right: 10px;
+}
+.select2-container--classic .select2-selection--single .select2-selection__placeholder {
+  color: #999;
+}
+.select2-container--classic .select2-selection--single .select2-selection__arrow {
+  background-color: #ddd;
+  border: none;
+  border-left: 1px solid #aaa;
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  height: 26px;
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 20px;
+  background-image: -webkit-linear-gradient(top, #eeeeee 50%, #cccccc 100%);
+  background-image: -o-linear-gradient(top, #eeeeee 50%, #cccccc 100%);
+  background-image: linear-gradient(to bottom, #eeeeee 50%, #cccccc 100%);
+  background-repeat: repeat-x;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFEEEEEE', endColorstr='#FFCCCCCC', GradientType=0);
+}
+.select2-container--classic .select2-selection--single .select2-selection__arrow b {
+  border-color: #888 transparent transparent transparent;
+  border-style: solid;
+  border-width: 5px 4px 0 4px;
+  height: 0;
+  left: 50%;
+  margin-left: -4px;
+  margin-top: -2px;
+  position: absolute;
+  top: 50%;
+  width: 0;
+}
+
+.select2-container--classic[dir='rtl'] .select2-selection--single .select2-selection__clear {
+  float: left;
+}
+
+.select2-container--classic[dir='rtl'] .select2-selection--single .select2-selection__arrow {
+  border: none;
+  border-right: 1px solid #aaa;
+  border-radius: 0;
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+  left: 1px;
+  right: auto;
+}
+
+.select2-container--classic.select2-container--open .select2-selection--single {
+  border: 1px solid #5897fb;
+}
+.select2-container--classic.select2-container--open
+  .select2-selection--single
+  .select2-selection__arrow {
+  background: transparent;
+  border: none;
+}
+.select2-container--classic.select2-container--open
+  .select2-selection--single
+  .select2-selection__arrow
+  b {
+  border-color: transparent transparent #888 transparent;
+  border-width: 0 4px 5px 4px;
+}
+
+.select2-container--classic.select2-container--open.select2-container--above
+  .select2-selection--single {
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  background-image: -webkit-linear-gradient(top, white 0%, #eeeeee 50%);
+  background-image: -o-linear-gradient(top, white 0%, #eeeeee 50%);
+  background-image: linear-gradient(to bottom, white 0%, #eeeeee 50%);
+  background-repeat: repeat-x;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFFFFFFF', endColorstr='#FFEEEEEE', GradientType=0);
+}
+
+.select2-container--classic.select2-container--open.select2-container--below
+  .select2-selection--single {
+  border-bottom: none;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+  background-image: -webkit-linear-gradient(top, #eeeeee 50%, white 100%);
+  background-image: -o-linear-gradient(top, #eeeeee 50%, white 100%);
+  background-image: linear-gradient(to bottom, #eeeeee 50%, white 100%);
+  background-repeat: repeat-x;
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FFEEEEEE', endColorstr='#FFFFFFFF', GradientType=0);
+}
+
+.select2-container--classic .select2-selection--multiple {
+  background-color: white;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  cursor: text;
+  outline: 0;
+}
+.select2-container--classic .select2-selection--multiple:focus {
+  border: 1px solid #5897fb;
+}
+.select2-container--classic .select2-selection--multiple .select2-selection__rendered {
+  list-style: none;
+  margin: 0;
+  padding: 0 5px;
+}
+.select2-container--classic .select2-selection--multiple .select2-selection__clear {
+  display: none;
+}
+.select2-container--classic .select2-selection--multiple .select2-selection__choice {
+  background-color: #e4e4e4;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  cursor: default;
+  float: left;
+  margin-right: 5px;
+  margin-top: 5px;
+  padding: 0 5px;
+}
+.select2-container--classic .select2-selection--multiple .select2-selection__choice__remove {
+  color: #888;
+  cursor: pointer;
+  display: inline-block;
+  font-weight: bold;
+  margin-right: 2px;
+}
+.select2-container--classic .select2-selection--multiple .select2-selection__choice__remove:hover {
+  color: #555;
+}
+
+.select2-container--classic[dir='rtl'] .select2-selection--multiple .select2-selection__choice {
+  float: right;
+}
+
+.select2-container--classic[dir='rtl'] .select2-selection--multiple .select2-selection__choice {
+  margin-left: 5px;
+  margin-right: auto;
+}
+
+.select2-container--classic[dir='rtl']
+  .select2-selection--multiple
+  .select2-selection__choice__remove {
+  margin-left: 2px;
+  margin-right: auto;
+}
+
+.select2-container--classic.select2-container--open .select2-selection--multiple {
+  border: 1px solid #5897fb;
+}
+
+.select2-container--classic.select2-container--open.select2-container--above
+  .select2-selection--multiple {
+  border-top: none;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.select2-container--classic.select2-container--open.select2-container--below
+  .select2-selection--multiple {
+  border-bottom: none;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.select2-container--classic .select2-search--dropdown .select2-search__field {
+  border: 1px solid #aaa;
+  outline: 0;
+}
+
+.select2-container--classic .select2-search--inline .select2-search__field {
+  outline: 0;
+  box-shadow: none;
+}
+
+.select2-container--classic .select2-dropdown {
+  background-color: white;
+  border: 1px solid transparent;
+}
+
+.select2-container--classic .select2-dropdown--above {
+  border-bottom: none;
+}
+
+.select2-container--classic .select2-dropdown--below {
+  border-top: none;
+}
+
+.select2-container--classic .select2-results > .select2-results__options {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.select2-container--classic .select2-results__option[role='group'] {
+  padding: 0;
+}
+
+.select2-container--classic .select2-results__option[aria-disabled='true'] {
+  color: grey;
+}
+
+.select2-container--classic .select2-results__option--highlighted[aria-selected] {
+  background-color: #3875d7;
+  color: white;
+}
+
+.select2-container--classic .select2-results__group {
+  cursor: default;
+  display: block;
+  padding: 6px;
+}
+
+.select2-container--classic.select2-container--open .select2-dropdown {
+  border-color: #5897fb;
+}
+
+/*** END From react-select2-wrapper/css/select2.css ***/
+
+/*** Dropdown ***/
+.dropdown-blot {
+  display: inline-block;
+  vertical-align: top;
+  margin: 0 1px;
+}
+
+.dropdown-container {
+  display: inline-block;
+  position: relative;
+  vertical-align: top;
+  /* Ensure touch target area is adequate */
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* ── Custom FIB dropdown ── */
+
+.fib-dropdown {
+  display: inline-block; /* override <span> default inline so position:relative works correctly */
+  position: relative;
+  vertical-align: top;
+}
+
+.fib-dropdown.open {
+  z-index: 9999;
+}
+
+/* Open upward when the panel would overlap the bottom chrome (e.g. fixed footer) */
+.fib-dropdown--menu-above .fib-select-display {
+  border-radius: 0 0 3px 3px;
+}
+
+/* Trigger button — styled identically to .select2-selection__rendered */
+.fib-container .ql-snow .ql-editor {
+  overflow: visible !important;
+}
+.fib-select-display {
+  /* Reset button defaults */
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: none;
+  font-family: inherit;
+  font-size: 1em;
+  text-align: left;
+  outline: none;
+  /* Layout */
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 120px;
+  padding: 8px 28px 8px 8px;
+  /* Visual */
+  background-color: #f8f9fa;
+  border-radius: 3px 3px 0 0;
+  color: #444;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+  user-select: none;
+  width: 100%;
+  position: relative;
+}
+
+.fib-select-display:hover:not(:disabled) {
+  background-color: #d9d9de;
+}
+
+.fib-select-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: normal;
+
+  p {
+    display: inline;
+    margin: 0;
+  }
+}
+
+/* Chevron arrow — matches .select2-selection__arrow b */
+.fib-select-arrow {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-color: #253445 transparent transparent transparent;
+  border-style: solid;
+  border-width: 5px 4px 0 4px;
+  height: 0;
+  width: 0;
+  pointer-events: none;
+}
+
+.fib-select-arrow.open {
+  border-color: transparent transparent #253445 transparent;
+  border-width: 0 4px 5px 4px;
+}
+
+/* Icon base — hidden by default, same SVG as .text-input-container::before */
+.fib-select-display::before {
+  content: '';
+  display: none;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background-color: #4ad3ad;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="6" viewBox="0 0 8 6">  <g fill="none" fill-rule="evenodd" transform="translate(-3 -4)">  <rect width="14" height="14" fill="%23D8D8D8" opacity="0"/>  <polygon fill="%23FFF" points="5.857 10 3 7.121 3.806 6.309 5.857 8.37 10.194 4 11 4.818"/>  </g>  </svg>');
+  background-size: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin-right: 5px;
+}
+
+/* Correct state */
+.fib-select-display.correct {
+  background-color: #daf6ee !important;
+  border-bottom: none;
+}
+
+.fib-select-display.correct::before {
+  display: inline-flex;
+}
+
+.fib-select-display.correct:hover {
+  background-color: #b9eedf !important;
+}
+
+/* Incorrect state */
+.fib-select-display.incorrect {
+  background-color: #fddfdd !important;
+  border-bottom: none;
+}
+
+.fib-select-display.incorrect::before {
+  display: inline-flex;
+  content: '!';
+  background-color: #f96155;
+  background-image: none;
+  color: #fff;
+  padding-left: 6.5px;
+  line-height: 17px;
+  font-size: 11px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.fib-select-display.incorrect:hover {
+  background-color: #fbb7b2 !important;
+}
+
+/* Disabled state */
+.fib-select-display:disabled {
+  background-color: rgba(0, 0, 0, 0.07);
+  cursor: not-allowed;
+  color: rgba(0, 0, 0, 0.8);
+  border-bottom: none;
+}
+
+/* Focus ring */
+.fib-select-display:focus-visible,
+.fib-select-display:focus {
+  outline: 2px solid #2196f3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+}
+
+/* ── Custom dropdown options panel ── */
+.fib-dropdown-options {
+  display: block; /* <span> needs this to behave as a block container */
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 10000;
+  min-width: 130px;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 16px));
+  background-color: #fff;
+  border-radius: 0 0 5px 5px;
+  box-shadow: 0 3px 15px -5px #000;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.fib-dropdown-options--above {
+  top: auto;
+  bottom: 100%;
+  border-radius: 5px 5px 0 0;
+  box-shadow: 0 -3px 15px -5px #000;
+}
+
+.fib-dropdown-option {
+  display: block; /* <span> needs this to stack vertically */
+  font-size: 1rem;
+  padding: 12px 10px;
+  min-height: 44px;
+  cursor: pointer;
+  word-wrap: break-word;
+  color: rgba(0, 0, 0, 0.87);
+  box-sizing: border-box;
+  list-style: none;
+
+  p {
+    display: inline;
+    margin: 0;
+  }
+}
+
+/* Suppress any Quill/editor bullet styles that target elements inside .ql-editor */
+.ql-editor .fib-dropdown-option,
+.fib-dropdown-option {
+  &::before,
+  &::marker {
+    display: none !important;
+    content: none !important;
+  }
+}
+
+.fib-dropdown-option:hover {
+  background-color: #eee;
+}
+
+.fib-dropdown-option.highlighted {
+  background-color: #eee;
+}
+
+.fib-dropdown-option.selected {
+  background-color: rgba(0, 0, 0, 0.12);
+}
+
+/* ── End native select styled overlay ── */
+
+.dropdown-option-wrapper {
+  width: auto;
+  padding: 5px;
+  background: 0 0;
+}
+
+.dropdown-option {
+  width: auto;
+}
+
+.dropdown-option-select {
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 10px;
+  border: 1px solid #979797;
+  background: 0 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 8px 10px 0 0;
+  vertical-align: top;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+}
+
+.dropdown-option-select:focus,
+.dropdown-option-select:hover {
+  background-color: rgba(52, 210, 175, 0.3);
+  outline: 0;
+}
+
+.dropdown-option__correct .dropdown-option-select {
+  background-color: #34d2af;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="6" viewBox="0 0 8 6">  <g fill="none" fill-rule="evenodd" transform="translate(-3 -4)">  <rect width="14" height="14" fill="#D8D8D8" opacity="0"/>  <polygon fill="#FFF" points="5.857 10 3 7.121 3.806 6.309 5.857 8.37 10.194 4 11 4.818"/>  </g>  </svg>');
+  background-size: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+}
+
+.dropdown {
+  display: none !important;
+}
+
+.dropdown-readonly {
+  min-height: 44px;
+  min-width: 120px;
+  width: auto;
+  border: 0;
+  box-shadow: none;
+  border-radius: 3px 3px 0 0;
+  background-color: #f8f9fa;
+  transition: background-color 0.3s ease-in-out;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 28px 8px 8px;
+  font-size: 1rem;
+  font-family: 'Open Sans', sans-serif;
+  margin-top: -1px;
+  position: relative;
+  color: rgba(0, 0, 0, 0.85);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  cursor: default;
+  white-space: normal;
+  gap: 8px;
+}
+
+.dropdown-readonly::after {
+  content: '';
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-color: #888 transparent transparent transparent;
+  border-style: solid;
+  border-width: 5px 4px 0 4px;
+  height: 0;
+  width: 0;
+}
+
+.dropdown-readonly.correct {
+  color: #17633e;
+}
+
+.dropdown-readonly.incorrect {
+  color: #8a2332;
+}
+
+.dropdown-readonly-value {
+  flex: 1 1 auto;
+
+  p {
+    display: inline;
+    margin: 0;
+  }
+}
+
+.dropdown-readonly-status {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.dropdown-readonly-status.correct {
+  color: #17633e;
+}
+
+.dropdown-readonly-status.incorrect {
+  color: #8a2332;
+}
+
+.dropdown-option-input {
+  display: inline-block;
+  word-wrap: normal;
+  margin-right: 3px;
+  pointer-events: auto;
+  min-width: 66px;
+  width: calc(100% - 50px);
+  vertical-align: middle;
+  cursor: text;
+  box-sizing: border-box;
+  min-height: 30px;
+  padding: 0 5px 0 3px;
+}
+
+.dropdown-option-input:focus {
+  outline: 0;
+  border-bottom: 1px solid #333;
+}
+
+.override-top {
+  top: auto !important;
+}
+
+.override-top .select2-dropdown {
+  box-shadow: 0 -1px 12px -5px #000;
+}
+
+.override-left {
+  left: auto !important;
+}
+
+.select2-container {
+  width: auto !important;
+  height: auto;
+  min-height: 26px;
+  /* padding: 2rem 0 0 0; */
+  max-width: calc(100vw - 34px) !important;
+  vertical-align: top;
+  display: initial !important;
+}
+
+.select2-dropdown {
+  min-width: 130px;
+  width: auto !important;
+  position: relative;
+  box-shadow: 0 3px 15px -5px #000;
+  border-bottom-left-radius: 5px !important;
+  border-bottom-right-radius: 5px !important;
+  border: none;
+  overflow: hidden;
+}
+
+.selection:focus {
+  outline: 0;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow {
+  pointer-events: none;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+}
+
+.select2-container--default .select2-selection--single .select2-selection__arrow b {
+  border-color: #253445 transparent transparent transparent;
+}
+
+h3 .select2-container--default .select2-selection--single .select2-selection__arrow {
+  top: -8px;
+}
+
+p .select2-container--default .select2-selection--single .select2-selection__arrow {
+  top: -3px;
+}
+
+code .select2-container--default .select2-selection--single .select2-selection__arrow {
+  top: -5px;
+}
+
+blockquote .select2-container--default .select2-selection--single .select2-selection__arrow {
+  top: -5px;
+}
+
+.select2-container--default.select2-container--open
+  .select2-selection--single
+  .select2-selection__arrow
+  b {
+  border-color: transparent transparent #253445 transparent;
+}
+
+.select2-container--default .select2-selection--single {
+  position: relative;
+  border: none;
+  width: auto;
+  outline: 0;
+  height: 35px !important;
+  /* Ensure minimum touch target size (44x44px) for mobile devices */
+  min-height: 44px;
+  padding: 4px 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Ensure focus styles are applied when element is programmatically focused */
+.select2-container--default .select2-selection--single:focus,
+.select2-container--default.select2-container--focus .select2-selection--single {
+  outline: 2px solid #2196f3 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3) !important;
+}
+
+/* Focus indicators for keyboard navigation - Dropdown triggers */
+.select2-container--default .select2-selection--single:focus-visible,
+.select2-container--default .select2-selection--single:focus {
+  outline: 2px solid #2196f3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+}
+
+.select2-container--default.select2-container--focus .select2-selection--single:focus-visible,
+.select2-container--default.select2-container--focus .select2-selection--single:focus {
+  outline: 2px solid #2196f3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+}
+
+/* Ensure focus indicators work with correct/incorrect states */
+.dropdown.correct + .select2-container .select2-selection--single:focus-visible,
+.dropdown.correct + .select2-container .select2-selection--single:focus {
+  outline: 2px solid #2196f3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+}
+
+.dropdown.incorrect + .select2-container .select2-selection--single:focus-visible,
+.dropdown.incorrect + .select2-container .select2-selection--single:focus {
+  outline: 2px solid #2196f3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+}
+
+.select2-container--default .select2-selection--single .select2-selection__rendered {
+  padding-right: 25px;
+}
+
+.select2-selection__rendered {
+  min-height: 44px;
+  min-width: 120px;
+  width: auto;
+  border: 0;
+  box-shadow: none;
+  border-radius: 3px 3px 0 0;
+  background-color: #f8f9fa;
+  transition: background-color 0.3s ease-in-out;
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 1rem;
+  font-family: 'Open Sans', sans-serif;
+  margin-top: -1px;
+}
+
+.select2-selection__rendered:hover {
+  background-color: #d9d9de;
+}
+
+/* Remove focus styles from rendered element - focus is handled by parent .select2-selection--single */
+/* This prevents double border when parent is focused */
+.select2-selection__rendered:focus-visible,
+.select2-selection__rendered:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.select2-selection__rendered:focus .dropdown-menu {
+  display: block;
+}
+
+/* .select2-container--focus .select2-selection__rendered {
+  border-bottom: 1px solid #2196f3;
+} */
+
+.select2-container--disabled .select2-selection__rendered {
+  background-color: rgba(0, 0, 0, 0.07);
+  cursor: not-allowed;
+  color: rgba(0, 0, 0, 0.8);
+  border-bottom: none;
+}
+
+.select2-container .select2-selection--single .select2-selection__rendered {
+  white-space: normal;
+}
+
+#scene_Configuration .select2-selection__rendered {
+  white-space: nowrap;
+}
+
+.select2-container--default.select2-container--disabled .select2-selection--single {
+  background-color: transparent;
+}
+
+/* Disable focus indicators for disabled elements */
+.select2-container--default.select2-container--disabled .select2-selection--single:focus-visible,
+.select2-container--default.select2-container--disabled .select2-selection--single:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.select2-results {
+  width: auto;
+}
+
+.config .select2-results {
+  padding-bottom: 40px;
+}
+
+.select2-container--default .select2-results > .select2-results__options {
+  width: auto;
+  max-width: 100%;
+  padding: 0;
+  max-height: 160px;
+}
+
+.select2-container--default .select2-results > .select2-results__options::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+  background: 0 0;
+}
+
+.select2-container--default .select2-results > .select2-results__options::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #c1c1c1;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+.select2-container--default .select2-results > .select2-results__options::-webkit-scrollbar-track {
+  background: 0 0;
+  border-radius: 10px;
+}
+
+.select2-results__option {
+  font-size: 1rem;
+  line-height: 1;
+  max-width: 100%;
+  outline: 0;
+  padding: 5px 10px;
+  word-wrap: break-word;
+  /* Ensure minimum touch target size for dropdown options */
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 12px 10px;
+}
+
+.select2-results__option::before {
+  display: none;
+}
+
+.select2-container--default .select2-results__option--highlighted[data-selected],
+.select2-container--default .select2-results__option--highlighted[aria-selected],
+.select2-container--default .select2-results__option--highlighted {
+  background-color: #eee;
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.select2-container--default
+  .select2-dropdown:not(.config)
+  .select2-results__option[aria-selected='true'],
+.select2-container--default
+  .select2-dropdown:not(.config)
+  .select2-results__option[data-selected='true'] {
+  background-color: rgba(0, 0, 0, 0.12);
+  color: rgba(0, 0, 0, 0.87);
+}
+
+.select2-container--default .config .select2-results__option {
+  pointer-events: none;
+}
+
+.select2-container--default .config .select2-results__option:last-child {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+}
+
+.select2-container--default .config .select2-results__option--highlighted[aria-selected],
+.select2-container--default .config .select2-results__option[aria-selected='true'],
+.select2-container--default .config .select2-results__option--highlighted[data-selected],
+.select2-container--default .config .select2-results__option[data-selected='true'] {
+  background-color: transparent;
+}
+
+.select2-selection__rendered .incorrect-icon,
+.select2-selection__rendered::before {
+  content: '';
+  display: none;
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 10px;
+  background-color: #4ad3ad;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="6" viewBox="0 0 8 6">  <g fill="none" fill-rule="evenodd" transform="translate(-3 -4)">  <rect width="14" height="14" fill="%23D8D8D8" opacity="0"/>  <polygon fill="%23FFF" points="5.857 10 3 7.121 3.806 6.309 5.857 8.37 10.194 4 11 4.818"/>  </g>  </svg>');
+  background-size: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+.dropdown.correct + .select2-container .select2-selection__rendered::before {
+  display: inline-block;
+}
+
+.dropdown.incorrect + .select2-container .select2-selection__rendered .incorrect-icon {
+  display: inline-block;
+  background-color: #f96155;
+  background-image: none;
+  color: #fff;
+  padding-left: 6.5px;
+  line-height: 17px;
+  font-size: 11px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.dropdown.correct + .select2-container .select2-selection__rendered {
+  border-bottom: none;
+  background-color: #daf6ee !important;
+}
+
+.dropdown.correct + .select2-container .select2-selection__rendered:hover {
+  background-color: #b9eedf !important;
+}
+
+.dropdown.incorrect + .select2-container .select2-selection__rendered {
+  border-bottom: none;
+  background-color: #fddfdd !important;
+}
+
+.dropdown.incorrect + .select2-container .select2-selection__rendered:hover {
+  background-color: #fbb7b2 !important;
+}
+
+.dropdown.correct + .select2-container .select2-selection--single:focus {
+  outline: -webkit-focus-ring-color auto 5px;
+}
+
+.dropdown.incorrect + .select2-container .select2-selection--single:focus {
+  outline: -webkit-focus-ring-color auto 5px;
+}
+
+p .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.85em;
+  height: 30px !important;
+  margin-top: 1px;
+}
+
+h1 .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.4em;
+  min-height: 69px;
+  margin-top: 16px;
+}
+
+h2 .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.5em;
+  min-height: 49px;
+  margin-top: 4px;
+}
+
+h3 .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.7em;
+  min-height: 36px;
+  margin-top: 3px;
+}
+
+h3
+  .dropdown-blot
+  .select2-container
+  .select2-selection--single
+  .select2-selection__rendered::before {
+  margin-bottom: 2px;
+}
+
+code .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 2em;
+  min-height: 27px;
+  margin-top: 0;
+}
+
+blockquote
+  .dropdown-blot
+  .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 2em;
+  min-height: 30px;
+  margin-top: -4px;
+}
+
+sup .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.6;
+  min-height: 22px;
+  margin-top: 4px;
+}
+
+sub .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.6;
+  min-height: 22px;
+  margin-top: 10px;
+}
+
+s .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  text-decoration: line-through;
+}
+
+p
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.85em;
+  min-height: 31px;
+  margin-top: 1px;
+}
+
+h1
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.4em;
+  min-height: 70px;
+  margin-top: 16px;
+}
+
+h2
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.5em;
+  min-height: 50px;
+  margin-top: 4px;
+}
+
+h3
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.7em;
+  min-height: 37px;
+  margin-top: -3px;
+}
+
+h3
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered::before {
+  margin-bottom: 2px;
+}
+
+code
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 2em;
+  min-height: 28px;
+  margin-top: 0;
+}
+
+blockquote
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 2em;
+  min-height: 31px;
+  margin-top: -5px;
+}
+
+sup
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.6;
+  min-height: 22px;
+  margin-top: 2px;
+}
+
+sub
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.6;
+  min-height: 22px;
+  margin-top: 11px;
+}
+
+s
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  text-decoration: line-through;
+}
+
+h1 sup .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.2;
+  min-height: 49px;
+  margin-top: 16px;
+}
+
+h1 sub .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.2;
+  min-height: 49px;
+  margin-top: 38px;
+}
+
+h1
+  sup
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.2;
+  min-height: 50px;
+  margin-top: 16px;
+}
+
+h1
+  sub
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.2;
+  min-height: 50px;
+  margin-top: 38px;
+}
+
+h2 sup .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.2;
+  min-height: 33px;
+  margin-top: 7px;
+}
+
+h2 sub .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.2;
+  min-height: 33px;
+  margin-top: 21px;
+}
+
+h2
+  sup
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.2;
+  min-height: 34px;
+  margin-top: 7px;
+}
+
+h2
+  sub
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.2;
+  min-height: 34px;
+  margin-top: 21px;
+}
+
+h3 sup .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.2;
+  min-height: 21px;
+  margin-top: 8px;
+}
+
+h3 sub .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.2;
+  min-height: 21px;
+  margin-top: 18px;
+}
+
+h3
+  sup
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.2;
+  min-height: 22px;
+  margin-top: 8px;
+}
+
+h3
+  sub
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.2;
+  min-height: 22px;
+  margin-top: 18px;
+}
+
+code sup .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.6;
+  min-height: 19px;
+  margin-top: 5px;
+}
+
+code sub .dropdown-blot .select2-container .select2-selection--single .select2-selection__rendered {
+  line-height: 1.6;
+  min-height: 19px;
+  margin-top: 9px;
+}
+
+code
+  sup
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.6;
+  min-height: 20px;
+  margin-top: 5px;
+}
+
+code
+  sub
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.6;
+  min-height: 20px;
+  margin-top: 9px;
+}
+
+blockquote
+  sup
+  .dropdown-blot
+  .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.6;
+  min-height: 22px;
+  margin-top: 0;
+}
+
+blockquote
+  sub
+  .dropdown-blot
+  .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.6;
+  min-height: 22px;
+  margin-top: 5px;
+}
+
+blockquote
+  sup
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.6;
+  min-height: 22px;
+  margin-top: 0;
+}
+
+blockquote
+  sub
+  .dropdown-blot
+  .config
+  + .select2-container
+  .select2-selection--single
+  .select2-selection__rendered {
+  line-height: 1.6;
+  min-height: 22px;
+  margin-top: 5px;
+}
+
+@media only screen and (max-width: 440px) {
+  .select2-container {
+    max-width: calc(100vw - 40px);
+  }
+}
+/*** End Dropdown ***/
+
+/*** Text Input ***/
+.text-input-blot {
+  display: inline;
+  margin: 0 1px;
+}
+
+.text-input-container {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+  border-radius: 3px;
+  /* Ensure touch target area is adequate */
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.text-input {
+  height: auto;
+  width: auto;
+  border: 0;
+  box-shadow: none;
+  border-radius: 3px 3px 0 0;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #253445;
+  display: inline;
+  margin: 0;
+  padding: 5px 5px;
+  position: relative;
+  min-width: 120px;
+  /* Ensure minimum touch target size for mobile devices */
+  min-height: 44px;
+  padding: 12px 5px;
+  box-sizing: border-box;
+  font-size: 1rem;
+  font-family: 'Open Sans', sans-serif;
+}
+
+.text-input:focus {
+  outline: 0;
+  border-bottom: 1px solid #2196f3;
+}
+
+/* Focus indicators for keyboard navigation - Text inputs */
+.text-input:focus-visible {
+  outline: 2px solid #2196f3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+  border-bottom: 1px solid #2196f3;
+}
+
+/* Ensure focus indicators work with correct/incorrect states */
+.text-input.correct:focus-visible,
+.text-input-container.correct .text-input:focus-visible {
+  outline: 2px solid #2196f3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+}
+
+.text-input.incorrect:focus-visible,
+.text-input-container.incorrect .text-input:focus-visible {
+  outline: 2px solid #2196f3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.3);
+}
+.text-input:disabled {
+  cursor: not-allowed;
+}
+
+.text-input.force-inline-block {
+  display: inline-block !important;
+  padding: 0 5px;
+  line-height: 1.9em;
+  height: 30px;
+  margin-top: 1px;
+}
+
+.text-input[contenteditable='false'] {
+  border-bottom: none;
+}
+
+.text-input[contenteditable='false'][placeholder]:empty::after {
+  display: none;
+}
+
+.text-input.disabled {
+  background-color: rgba(0, 0, 0, 0.07);
+  cursor: not-allowed;
+  color: rgba(0, 0, 0, 0.8);
+}
+
+/* Disable focus indicators for disabled text inputs */
+.text-input.disabled:focus-visible,
+.text-input:disabled:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.text-input[contenteditable][placeholder]:after {
+  padding: 0 5px;
+  display: inline-block;
+}
+
+.text-input.config[contenteditable][placeholder]:empty::after {
+  content: attr(placeholder);
+  display: inline-block;
+  opacity: 0.5;
+  min-width: 100px;
+  font-size: 0.7em;
+  line-height: 1em;
+  letter-spacing: -0.1px;
+  color: rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
+.text-input[contenteditable][placeholder]:focus:empty::after {
+  display: none;
+}
+
+.text-input-container::before {
+  content: '';
+  display: none;
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 10px;
+  background-color: #4ad3ad;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="8" height="6" viewBox="0 0 8 6">  <g fill="none" fill-rule="evenodd" transform="translate(-3 -4)">  <rect width="14" height="14" fill="%23D8D8D8" opacity="0"/>  <polygon fill="%23FFF" points="5.857 10 3 7.121 3.806 6.309 5.857 8.37 10.194 4 11 4.818"/>  </g>  </svg>');
+  background-size: 50%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: auto 5px 1px 0;
+  vertical-align: middle;
+}
+.text-input-container:focus {
+  outline: none;
+}
+
+.text-input-container.correct,
+.text-input-container.correct .text-input {
+  background-color: #daf6ee !important;
+}
+.text-input-container.correct::before {
+  display: inline-block;
+}
+
+.text-input-container.incorrect,
+.text-input-container.incorrect .text-input {
+  background-color: #fddfdd !important;
+}
+.text-input-container.incorrect::before {
+  display: inline-block;
+  background-color: #f96155;
+  background-image: none;
+  content: '!';
+  color: #fff;
+  padding-left: 6.5px;
+  line-height: 17px;
+  font-size: 11px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.text-input.config[contenteditable][placeholder]:empty::before {
+  display: none;
+}
+
+.text-input.config[contenteditable][placeholder]::before {
+  display: inline-block;
+}
+
+.text-input.config[contenteditable][placeholder] {
+  border-bottom: 2px solid transparent;
+  background-color: #daf6ee;
+}
+
+.text-input.config[contenteditable][placeholder]:focus {
+  outline: 0;
+  border-bottom: 2px solid #4ad3ad;
+}
+
+.text-input.config[contenteditable][placeholder]:empty {
+  border-bottom: 1px solid #253445;
+  margin-right: 0;
+}
+
+.text-input.correct {
+  border-bottom: none;
+  background-color: rgba(74, 211, 173, 0.2);
+}
+
+.text-input.incorrect {
+  border-bottom: none;
+  background-color: rgba(249, 97, 85, 0.2);
+}
+
+h1 .text-input-blot .text-input.force-inline-block {
+  line-height: 1.45em;
+  height: 69px;
+  margin-top: 15px;
+}
+
+h2 .text-input-blot .text-input.force-inline-block {
+  line-height: 1.55em;
+  height: 49px;
+  margin-top: 3px;
+}
+
+h3 .text-input-blot .text-input.force-inline-block {
+  line-height: 1.7em;
+  height: 36px;
+  margin-top: 3px;
+}
+
+code .text-input-blot .text-input.force-inline-block {
+  line-height: 2em;
+  height: 27px;
+  margin-top: 0;
+}
+
+blockquote .text-input-blot .text-input.force-inline-block {
+  line-height: 1.9em;
+  height: 30px;
+  margin-top: -4px;
+}
+
+s .text-input-blot .text-input.force-inline-block {
+  text-decoration: line-through;
+}
+
+p .text-input-blot .text-input.config.force-inline-block {
+  line-height: 1.9em;
+  height: 31px;
+  margin-top: 1px;
+}
+
+h1 .text-input-blot .text-input.config.force-inline-block {
+  line-height: 1.45em;
+  height: 70px;
+  margin-top: 15px;
+}
+
+h2 .text-input-blot .text-input.config.force-inline-block {
+  line-height: 1.55em;
+  height: 50px;
+  margin-top: 3px;
+}
+
+h3 .text-input-blot .text-input.config.force-inline-block {
+  line-height: 1.7em;
+  height: 37px;
+  margin-top: 3px;
+}
+
+code .text-input-blot .text-input.config.force-inline-block {
+  line-height: 2em;
+  height: 28px;
+  margin-top: 0;
+}
+
+blockquote .text-input-blot .text-input.config.force-inline-block {
+  line-height: 1.9em;
+  height: 31px;
+  margin-top: -4px;
+}
+
+s .text-input-blot .text-input.config.force-inline-block {
+  text-decoration: line-through;
+}
+
+sub .text-input-blot .text-input.force-inline-block,
+sup .text-input-blot .text-input.force-inline-block {
+  line-height: initial;
+  height: 22px;
+  padding: 2px 5px 0 5px;
+}
+
+sub .text-input-blot .text-input.config.force-inline-block,
+sup .text-input-blot .text-input.config.force-inline-block {
+  line-height: initial;
+  height: 22px;
+  padding: 2px 5px 0 5px;
+}
+
+sub .text-input-blot .text-input,
+sup .text-input-blot .text-input {
+  padding: 2px 5px 3px 5px;
+}
+
+sub .text-input-blot .text-input.config,
+sup .text-input-blot .text-input.config {
+  padding: 2px 5px 2px 5px;
+}
+
+h1 sub .text-input-blot .text-input,
+h1 sup .text-input-blot .text-input,
+h2 sub .text-input-blot .text-input,
+h2 sup .text-input-blot .text-input,
+h3 sub .text-input-blot .text-input,
+h3 sup .text-input-blot .text-input {
+  padding: 0 5px 0 5px;
+}
+
+h1 sub .text-input-blot .text-input.config,
+h1 sup .text-input-blot .text-input.config,
+h2 sub .text-input-blot .text-input.config,
+h2 sup .text-input-blot .text-input.config,
+h3 sub .text-input-blot .text-input.config,
+h3 sup .text-input-blot .text-input.config {
+  padding: 0 5px;
+}
+
+h1 sub .text-input-blot .text-input.force-inline-block,
+h1 sup .text-input-blot .text-input.force-inline-block,
+h2 sub .text-input-blot .text-input.force-inline-block,
+h2 sup .text-input-blot .text-input.force-inline-block,
+h3 sub .text-input-blot .text-input.force-inline-block,
+h3 sup .text-input-blot .text-input.force-inline-block {
+  padding: 0 5px 0 5px;
+}
+
+h1 sub .text-input-blot .text-input.config.force-inline-block,
+h1 sup .text-input-blot .text-input.config.force-inline-block,
+h2 sub .text-input-blot .text-input.config.force-inline-block,
+h2 sup .text-input-blot .text-input.config.force-inline-block,
+h3 sub .text-input-blot .text-input.config.force-inline-block,
+h3 sup .text-input-blot .text-input.config.force-inline-block {
+  padding: 0 5px;
+}
+
+h1 sub .text-input-blot .text-input.force-inline-block,
+h1 sup .text-input-blot .text-input.force-inline-block {
+  line-height: initial;
+  height: 49px;
+}
+
+h1 sub .text-input-blot .text-input.config.force-inline-block,
+h1 sup .text-input-blot .text-input.config.force-inline-block {
+  height: 50px;
+}
+
+h2 sub .text-input-blot .text-input.force-inline-block,
+h2 sup .text-input-blot .text-input.force-inline-block {
+  line-height: initial;
+  height: 33px;
+}
+
+h2 sub .text-input-blot .text-input.config.force-inline-block,
+h2 sup .text-input-blot .text-input.config.force-inline-block {
+  height: 34px;
+}
+
+h3 sub .text-input-blot .text-input.force-inline-block,
+h3 sup .text-input-blot .text-input.force-inline-block {
+  line-height: initial;
+  height: 21px;
+}
+
+h3 sub .text-input-blot .text-input.config.force-inline-block,
+h3 sup .text-input-blot .text-input.config.force-inline-block {
+  height: 22px;
+}
+
+code sub .text-input-blot .text-input.force-inline-block,
+code sup .text-input-blot .text-input.force-inline-block {
+  line-height: initial;
+  height: 19px;
+}
+
+code sub .text-input-blot .text-input.config.force-inline-block,
+code sup .text-input-blot .text-input.config.force-inline-block {
+  height: 20px;
+  padding: 1px 5px 3px 5px;
+}
+
+code sub .text-input-blot .text-input.config,
+code sup .text-input-blot .text-input.config {
+  padding: 2px 5px 3px 5px;
+}
+
+blockquote sub .text-input-blot .text-input.force-inline-block,
+blockquote sup .text-input-blot .text-input.force-inline-block {
+  line-height: initial;
+  height: 22px;
+}
+
+blockquote sub .text-input-blot .text-input.config.force-inline-block,
+blockquote sup .text-input-blot .text-input.config.force-inline-block {
+  height: 22px;
+}
+/*** End Text Input ***/
+
+/*** Quill Overrides ***/
+.editor {
+  counter-reset: code-line-count 0;
+}
+
+.ql-snow .ql-editor code {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.editor.ql-container.ql-snow {
+  height: 100%;
+}
+
+.ql-snow .ql-editor {
+  font-size: 1rem;
+  overflow-y: auto;
+}
+
+.ql-snow .ql-editor::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+  background: 0 0;
+}
+
+.ql-snow .ql-editor::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #c1c1c1;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+.ql-snow .ql-editor::-webkit-scrollbar-track {
+  background: 0 0;
+  border-radius: 10px;
+}
+
+.ql-editor.ql-blank::before {
+  line-height: 2em;
+  font-family: Roboto, sans-serif;
+  color: rgba(0, 0, 0, 0.4);
+}
+
+.ql-editor.ql-blank::before.ql-blank::before {
+  line-height: 2em;
+}
+
+.ql-snow .ql-editor code {
+  line-height: 2em;
+  font-family: monospace;
+  background-color: #ccc;
+  padding-left: 16px;
+  display: block;
+  border-radius: 0;
+}
+
+.ql-snow .ql-editor h1 {
+  font-weight: 300;
+  font-size: 3rem;
+  line-height: 2;
+  letter-spacing: -1.5px;
+}
+
+.ql-snow .ql-editor h2 {
+  font-weight: 300;
+  font-size: 2rem;
+  line-height: 1.7;
+  letter-spacing: -0.5px;
+}
+
+.ql-snow .ql-editor h3 {
+  font-weight: 400;
+  font-size: 1.3rem;
+  line-height: 2;
+  letter-spacing: 0;
+}
+
+.ql-snow .ql-editor p {
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 2;
+  letter-spacing: 0.5px;
+}
+/*** End Quill Overrides ***/
+
+/*** Custom ***/
+.fib-container {
+  font-size: 1rem;
+  font-family: 'Open Sans', sans-serif;
+  overflow: visible;
+
+  /* Inline blanks: align with line; nudge text/number up-box to match dropdown trigger */
+  .fib-dropdown,
+  .dropdown-blot {
+    vertical-align: middle;
+    margin: 4px 2px;
+  }
+
+  .text-input-blot {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 4px 2px;
+  }
+
+  .text-input-container {
+    display: inline-flex;
+    align-items: stretch;
+    min-height: 40px;
+    min-width: 72px;
+    box-sizing: border-box;
+  }
+
+  /* Match .fib-select-display: 8px inset before status icon */
+  .text-input-container.correct,
+  .text-input-container.incorrect {
+    padding-left: 8px;
+  }
+
+  .text-input-container::before {
+    margin: 0 5px 0 0;
+    vertical-align: middle;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  .dropdown-container {
+    min-height: 40px;
+    min-width: 44px;
+  }
+
+  .text-input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 40px;
+    box-sizing: border-box;
+    padding: 6px 8px;
+    line-height: 1.35;
+    border-radius: 3px;
+    border-bottom: none !important;
+    display: inline-block;
+  }
+
+  .text-input:focus,
+  .text-input:focus-visible {
+    border-bottom: none !important;
+  }
+
+  .fib-select-display {
+    min-height: 40px;
+    padding: 6px 28px 6px 8px;
+  }
+
+  .dropdown-readonly {
+    min-height: 40px;
+    padding: 6px 28px 6px 8px;
+    border-bottom: none !important;
+    margin-top: 0;
+  }
+}
+
+.scene,
+body,
+html {
+  font-family: Roboto, sans-serif;
+  font-size: 16px;
+  height: 100%;
+  margin: 0;
+  color: #333;
+}
+
+.app {
+  height: 100%;
+}
+
+.error {
+  text-align: center;
+  color: #ab0000;
+}
+.accessibility-instructions {
+  position: fixed;
+  top: -100%;
+  font-size: 1px;
+}
+
+.dropdown-instructions,
+.text-input-instructions {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  color: transparent;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Firefox position hacks */
+@-moz-document url-prefix() {
+  .select2-container.select2-container--default.select2-container--open {
+    margin-top: -35px;
+  }
+}

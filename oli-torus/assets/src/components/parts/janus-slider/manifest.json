@@ -1,0 +1,16 @@
+{
+  "id": "janus_slider",
+  "friendlyName": "Slider (Numeric)",
+  "description": "A slider (Numeric) element from min and max.",
+  "icon": "icon-part-slider.svg",
+  "author": "Project Janus Team",
+  "global": true,
+  "delivery": {
+    "element": "janus-slider",
+    "entry": "./delivery-entry.ts"
+  },
+  "authoring": {
+    "element": "janus-slider",
+    "entry": "./authoring-entry.ts"
+  }
+}

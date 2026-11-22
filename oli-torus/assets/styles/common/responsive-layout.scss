@@ -1,0 +1,599 @@
+// Authoring stack layout: single border, no per-activity borders, tight spacing between screens
+.activity-stack-container {
+  border: 1px solid #ccc;
+
+  .activity-content {
+    border: none !important;
+  }
+
+  .advance-authoring-responsive-layout {
+    min-height: 0;
+  }
+
+  > *:not(:last-child) .advance-authoring-responsive-layout {
+    padding-bottom: 0 !important;
+  }
+  > *:not(:first-child) .advance-authoring-responsive-layout {
+    padding-top: 0 !important;
+  }
+}
+
+.advance-authoring-responsive-layout {
+  display: block;
+  width: 100%;
+  min-height: 500px;
+  height: auto;
+  padding: 20px;
+  box-sizing: border-box;
+
+  &::after {
+    content: '';
+    display: table;
+    clear: both;
+  }
+
+  // Responsive Items
+  .responsive-item {
+    position: relative;
+    border: none;
+    display: block;
+
+    &.full-width {
+      width: 100%;
+      margin-bottom: 20px;
+      clear: both;
+    }
+
+    &.half-width {
+      width: calc(50% - 10px);
+      margin-bottom: 20px;
+    }
+  }
+
+  // Alignment Styles
+  .responsive-align-left,
+  .responsive-align-right {
+    margin-bottom: 20px;
+    width: calc(50% - 10px);
+  }
+
+  .responsive-align-left {
+    float: left;
+    margin-right: 20px;
+    clear: left; // Only clear left floats, allow natural flow
+
+    & + .responsive-align-left {
+      margin-top: 0;
+    }
+  }
+
+  .responsive-align-right {
+    float: right;
+    clear: right; // Ensure each right part starts below the previous one
+
+    & + .responsive-align-right {
+      margin-top: 0;
+      clear: right;
+    }
+
+    // Allow left parts to flow naturally after right parts
+    & + .responsive-align-left {
+      clear: none;
+    }
+  }
+
+  // Draggable Overrides
+  .react-draggable {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+
+    .react-resizable-handle {
+      display: none;
+    }
+  }
+
+  // Override absolute positioning for all components in responsive layout
+  // This ensures components contribute to their parent's height
+  .responsive-item > * {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+  }
+
+  // Override react-rnd absolute positioning in responsive layout
+  .responsive-item .react-draggable,
+  .responsive-item .react-rnd {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  // Ensure the wrapper expands to fit content
+  .responsive-item {
+    overflow: visible;
+    height: auto;
+    min-height: fit-content;
+  }
+
+  // Dropdown: full width of container in responsive layout (overrides inline width: auto)
+  janus-dropdown {
+    width: 100% !important;
+    display: block !important;
+
+    .dropdown-input {
+      width: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 4px;
+    }
+  }
+
+  /*------------------------------
+      Answerable Components
+  ------------------------------*/
+  janus-mcq,
+  janus-input-text,
+  janus-input-number,
+  janus-multi-line-text,
+  janus-dropdown,
+  janus-slider,
+  janus-text-slider,
+  janus-number-slider,
+  janus-text-flow,
+  janus-flashcards {
+    height: fit-content !important;
+  }
+
+  // Sliders: full width so they fill container when label is hidden
+  janus-slider,
+  janus-text-slider,
+  janus-number-slider {
+    width: 100% !important;
+    display: block !important;
+  }
+
+  /*------------------------------
+      Non-Answerable Components
+  ------------------------------*/
+  janus-image,
+  janus-video,
+  janus-audio {
+    height: auto !important;
+  }
+
+  /*------------------------------
+      Image Flag Combinations in Responsive Layout
+  ------------------------------*/
+
+  // Only scaleContent is true: width 100%, height from model
+  img.responsive-image-scale-only {
+    width: 100% !important;
+    height: var(--image-height) !important;
+  }
+
+  // Only lockAspectRatio is true: maintain aspect ratio - use original width, height auto
+  img.responsive-image-lock-ratio-only {
+    width: var(--image-width) !important;
+    height: auto !important;
+  }
+
+  // Both scaleContent and lockAspectRatio are true: width 100%, height auto
+  img.responsive-image-scale-lock-both {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  janus-number-slider,
+  janus-text-slider {
+    padding-bottom: 20px;
+  }
+
+  janus-popup:has(input)[model*='question'],
+  .responsive-item .react-draggable janus-popup:has(input) {
+    background-size: 20px !important;
+    width: fit-content !important;
+    min-width: fit-content;
+    height: auto !important;
+    input {
+      width: 32px !important;
+      height: 32px !important;
+      flex-shrink: 0;
+    }
+  }
+  /*------------------------------
+      Mobile Breakpoint (600px)
+  ------------------------------*/
+  @media (max-width: 600px) {
+    // Ensure container respects viewport width
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+
+    // Maintain 20px padding on either side at 600px breakpoint
+    padding: 20px;
+
+    // Prevent horizontal overflow
+    overflow-x: hidden;
+
+    // Force all items to full width and stack vertically
+    .responsive-item {
+      box-sizing: border-box;
+
+      &.half-width {
+        width: 100% !important;
+        max-width: 100% !important;
+        float: none !important;
+        clear: both !important;
+      }
+
+      &.full-width {
+        width: 100% !important;
+        max-width: 100% !important;
+        clear: both !important;
+      }
+    }
+
+    // Remove float positioning and make all aligned items full-width
+    .responsive-align-left,
+    .responsive-align-right {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box;
+      float: none !important;
+      clear: both !important;
+      margin-right: 0 !important;
+      margin-left: 0 !important;
+    }
+
+    .responsive-align-left {
+      clear: both !important;
+
+      & + .responsive-align-left,
+      & + .responsive-align-right {
+        margin-top: 0;
+      }
+    }
+
+    .responsive-align-right {
+      clear: both !important;
+
+      & + .responsive-align-right,
+      & + .responsive-align-left {
+        clear: both !important;
+        margin-top: 0;
+      }
+    }
+  }
+}
+
+.responsive-layout-section .stage-content-wrapper,
+.responsive-layout-section .stage-content-wrapper > .content {
+  height: auto;
+  min-height: 500px;
+  width: 100%;
+}
+
+// Ensure parent containers in delivery mode use box-sizing for proper width calculation
+.responsive-layout-section .stageContainer {
+  box-sizing: border-box;
+}
+
+.responsive-layout-section .stage-content-wrapper > .content {
+  box-sizing: border-box;
+}
+
+// Delivery stack layout: size to content and tight spacing between parent and child screens
+.responsive-layout-section .stage-content-wrapper > .content.activity-tree-stack {
+  > * {
+    min-height: 0;
+  }
+  .advance-authoring-responsive-layout {
+    min-height: 0;
+  }
+  > *:not(:last-child) .advance-authoring-responsive-layout {
+    padding-bottom: 0 !important;
+  }
+  > *:not(:first-child) .advance-authoring-responsive-layout {
+    padding-top: 0 !important;
+  }
+}
+
+// Ensure the responsive layout container uses box-sizing
+.responsive-layout-section .advance-authoring-responsive-layout {
+  box-sizing: border-box;
+}
+
+janus-navigation-button button {
+  box-sizing: border-box;
+}
+
+janus-input-number .number-input {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+janus-input-number label {
+  flex-basis: 100%;
+}
+janus-input-number input {
+  flex-grow: 1;
+}
+janus-input-number .unitsLabel {
+  position: initial !important;
+}
+.number-input input {
+  width: auto !important;
+}
+.slider {
+  padding-bottom: 25px;
+}
+.responsive-layout-section .stageContainer,
+.responsive-layout-section .stage-content-wrapper > .content {
+  width: 100vw;
+  max-width: var(--responsive-max-width, 1200px);
+  min-width: 350px;
+}
+
+.responsive-layout-section #stage-stage {
+  width: 100vw;
+  max-width: 100%;
+}
+
+.responsive-layout-section .advance-authoring-responsive-layout {
+  width: 100%;
+  max-width: inherit;
+  min-width: inherit;
+  box-sizing: border-box;
+  // Allow dropdown overlays to escape part bounds in delivery responsive view.
+  overflow: visible;
+}
+
+.responsive-layout-section .advance-authoring-responsive-layout .responsive-item {
+  position: relative;
+  z-index: 1;
+}
+
+.responsive-layout-section .advance-authoring-responsive-layout .responsive-item:focus-within {
+  z-index: 1040;
+}
+.checkContainer {
+  min-width: 350px;
+}
+.checkContainer .buttonContainer .checkBtn {
+  box-sizing: border-box;
+}
+.navigationContainer .theme-no-history-restart {
+  left: 120px;
+}
+.checkContainer.rowRestriction.columnRestriction {
+  max-width: var(--responsive-max-width, 1200px);
+  width: 100vw !important;
+}
+
+@media (max-width: 720px) and (min-width: 386px) {
+  .responsive-layout-section .checkContainer {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .responsive-layout-section .checkContainer .historyStepContainer {
+    order: 1;
+  }
+
+  .responsive-layout-section .navigationContainer {
+    order: 2;
+    position: relative;
+    top: auto !important;
+    bottom: auto;
+    min-height: auto;
+    width: auto;
+    transform: none !important;
+    display: flex;
+    align-items: center;
+  }
+
+  .responsive-layout-section .navigationContainer .navigationToggle,
+  .responsive-layout-section .navigationContainer .theme-no-history-restart {
+    position: relative;
+    left: 0;
+    top: auto;
+    margin-top: 0;
+    margin-left: 0;
+    transform: none;
+    min-width: 40px;
+    padding: 0 8px;
+  }
+
+  .responsive-layout-section .navigationContainer .navigationToggle:before {
+    margin-right: 0;
+  }
+
+  .responsive-layout-section .navigationContainer .navigationToggle:after {
+    content: none;
+  }
+
+  .responsive-layout-section .feedbackContainer {
+    order: 3;
+    margin-left: auto;
+    min-width: 44px;
+  }
+
+  .responsive-layout-section .feedbackContainer .toggleFeedbackBtn {
+    min-width: 40px;
+    padding: 0 8px;
+  }
+
+  .responsive-layout-section .feedbackContainer button.toggleFeedbackBtn div:after {
+    content: none;
+  }
+
+  .responsive-layout-section .feedbackContainer #stage-feedback {
+    left: 50%;
+    right: auto;
+    width: min(390px, calc(100vw - 28px));
+    max-width: calc(100vw - 28px);
+    transform: translateX(-50%) scale(1) translate3d(0, 0, 0);
+  }
+
+  .responsive-layout-section .feedbackContainer .content {
+    width: min(390px, calc(100vw - 56px)) !important;
+    max-width: calc(100vw - 56px) !important;
+  }
+
+  .responsive-layout-section .checkContainer .buttonContainer {
+    order: 4;
+    left: 0;
+    margin-left: 8px;
+  }
+}
+
+@media (max-width: 500px) {
+  .feedbackContainer {
+    min-width: 50px;
+  }
+  span.theme-no-history-restart__label {
+    display: none;
+  }
+  .navigationContainer .theme-no-history-restart {
+    left: 120px;
+  }
+  .buttonContainer {
+    left: -40px;
+  }
+
+  .responsive-layout-section .checkContainer .buttonContainer {
+    left: 0;
+  }
+}
+
+@media (max-width: 500px) {
+  .responsive-layout-section .feedbackContainer {
+    margin-right: 22px;
+  }
+
+  .responsive-layout-section .navigationContainer .navigationToggle {
+    min-width: 40px;
+    padding: 0 8px;
+    margin-left: 12px;
+  }
+
+  .responsive-layout-section .navigationContainer .navigationToggle:before {
+    margin-right: 0;
+  }
+
+  .responsive-layout-section .navigationContainer .navigationToggle:after {
+    content: none;
+  }
+
+  .responsive-layout-section .feedbackContainer .toggleFeedbackBtn {
+    min-width: 40px;
+    padding: 0 8px;
+  }
+
+  .responsive-layout-section .feedbackContainer button.toggleFeedbackBtn div:after {
+    content: none;
+  }
+
+  .responsive-layout-section .feedbackContainer #stage-feedback {
+    left: 50%;
+    right: auto;
+    max-width: calc(100vw - 24px);
+    transform: translateX(-50%) scale(1) translate3d(0, 0, 0);
+  }
+
+  .responsive-layout-section .feedbackContainer .content {
+    width: min(390px, calc(100vw - 56px)) !important;
+    max-width: calc(100vw - 56px) !important;
+  }
+}
+
+@media (max-width: 440px) {
+  .responsive-layout-section .checkContainer .buttonContainer .checkBtn,
+  .responsive-layout-section .checkContainer .buttonContainer .closeFeedbackBtn,
+  .responsive-layout-section .checkContainer .showSolnBtn {
+    min-width: 106px;
+    margin-left: 6px;
+    padding: 0 12px;
+  }
+
+  .responsive-layout-section .feedbackContainer #stage-feedback {
+    left: 50%;
+    right: auto;
+    max-width: calc(100vw - 24px);
+    transform: translateX(-50%) scale(1) translate3d(0, 0, 0);
+  }
+
+  .responsive-layout-section .feedbackContainer .content {
+    width: min(390px, calc(100vw - 56px)) !important;
+    max-width: calc(100vw - 56px) !important;
+  }
+}
+
+@media (max-width: 385px) {
+  .responsive-layout-section .stageContainer,
+  .responsive-layout-section .stage-content-wrapper > .content,
+  .responsive-layout-section .checkContainer {
+    min-width: 0;
+  }
+
+  .responsive-layout-section .checkContainer.rowRestriction.columnRestriction {
+    width: 100vw !important;
+    padding: 0 6px;
+  }
+
+  .responsive-layout-section .checkContainer .buttonContainer {
+    left: 0;
+  }
+
+  .responsive-layout-section .checkContainer .buttonContainer .checkBtn,
+  .responsive-layout-section .checkContainer .buttonContainer .closeFeedbackBtn,
+  .responsive-layout-section .checkContainer .showSolnBtn {
+    min-width: 98px;
+    margin-left: 8px;
+    padding: 0 12px;
+  }
+
+  .responsive-layout-section .navigationContainer {
+    width: auto;
+    min-width: 40px;
+    transform: none;
+    z-index: 1032;
+  }
+
+  .responsive-layout-section .navigationContainer .navigationToggle,
+  .responsive-layout-section .navigationContainer .theme-no-history-restart {
+    left: 0;
+    margin-left: 0;
+  }
+
+  .responsive-layout-section .feedbackContainer {
+    margin-right: 0;
+    min-width: 40px;
+  }
+
+  .responsive-layout-section .feedbackContainer #stage-feedback {
+    left: 50%;
+    right: auto;
+    width: calc(100vw - 60px);
+    max-width: calc(100vw - 16px);
+    bottom: 66px;
+    z-index: 1033;
+    transform: translateX(-50%) scale(1) translate3d(0, 0, 0);
+  }
+
+  .responsive-layout-section .feedbackContainer .content {
+    width: calc(100vw - 40px) !important;
+    max-width: calc(100vw - 40px) !important;
+    max-height: calc(100vh - 210px) !important;
+  }
+}

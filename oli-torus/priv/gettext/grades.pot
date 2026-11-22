@@ -1,0 +1,83 @@
+## This file is a PO Template file.
+##
+## "msgid"s here are often extracted from source code.
+## Add new translations manually only if they're dynamic
+## translations that can't be statically extracted.
+##
+## Run "mix gettext.extract" to bring this file up to
+## date. Leave "msgstr"s empty as changing them here as no
+## effect: edit them in PO (.po) files instead.
+msgid ""
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/grade_sync.ex:13
+#: lib/oli_web/live/grades/grade_sync.ex:37
+msgid "Synchronize Scores"
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/grades.ex:65
+msgid "Do not leave this page until this operation completes."
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/grades.ex:250
+msgid "Error accessing LMS line items"
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/grades.ex:253
+msgid "Error getting LMS access token"
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/export.ex:6
+msgid "Download Scorebook"
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/grades.ex:53
+msgid "Scores for this section can be viewed by students and instructors using the LMS gradebook."
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/grade_sync.ex:16
+msgid "If an instructor changes the maximum score for an LMS gradebook line item after students\n      have submitted an attempt, it is necessary to synchronize the scores for that LMS gradebook item."
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/grades.ex:193
+msgid "LMS line items already up to date"
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/grades.ex:277
+msgid "LMS up to date"
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/grades.ex:50
+msgid "Manage Scores"
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/grade_sync.ex:23
+msgid "This operation will overwrite any scores in the LMS gradebook that\n      were manually adjusted or overridden by the instructor."
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/line_items.ex:12
+#: lib/oli_web/live/grades/line_items.ex:24
+msgid "Update LMS Line Items"
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/grade_sync.ex:21
+msgid "Warning!"
+msgstr ""
+
+#, elixir-format
+#: lib/oli_web/live/grades/line_items.ex:16
+msgid "Update Line Items adds all scored items to the LMS gradebook. Otherwise, each scored item is added to the LMS gradebook when the first student completes it."
+msgstr ""

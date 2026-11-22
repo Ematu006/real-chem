@@ -1,0 +1,16 @@
+{
+  "id": "janus_audio",
+  "friendlyName": "Audio",
+  "description": "Plays an audio from a url.",
+  "icon": "icon-part-audio.svg",
+  "author": "Project Janus Team",
+  "global": true,
+  "delivery": {
+    "element": "janus-audio",
+    "entry": "./delivery-entry.ts"
+  },
+  "authoring": {
+    "element": "janus-audio",
+    "entry": "./authoring-entry.ts"
+  }
+}

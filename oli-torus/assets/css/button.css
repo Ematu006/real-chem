@@ -1,0 +1,32 @@
+a.torus-button,
+button.torus-button {
+  @apply btn inline-flex items-center gap-2 text-sm hover:no-underline;
+}
+
+a.torus-button.primary,
+button.torus-button.primary {
+  @apply btn text-white hover:text-white bg-delivery-primary hover:bg-delivery-primary-600 active:bg-delivery-primary-700;
+}
+
+button.torus-button.secondary {
+  @apply btn bg-white dark:bg-gray-800 dark:hover:bg-gray-700 text-delivery-primary hover:bg-delivery-primary-50 active:bg-delivery-primary-200 active:text-white;
+}
+
+button.torus-button.outline {
+  @apply btn bg-white text-delivery-primary outline-none border border-delivery-primary hover:bg-delivery-primary-50 active:bg-delivery-primary-200 active:text-white;
+}
+
+button.torus-button.primary:disabled,
+button.torus-button.secondary:disabled
+button.torus-button.error:disabled {
+  @apply bg-gray-200 dark:bg-neutral-500 dark:text-white text-white pointer-events-none cursor-not-allowed;
+}
+
+a.torus-button.error,
+button.torus-button.error {
+  @apply btn text-white bg-red-500 hover:bg-red-600 active:bg-red-700;
+}
+
+a {
+  @apply cursor-pointer;
+}

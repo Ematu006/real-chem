@@ -1,0 +1,6 @@
+<%= live_render(@conn, OliWeb.Delivery.ManageSourceMaterials,
+  session: %{
+    "section_slug" => @section.slug,
+    "current_user" => @current_user
+  }
+) %>

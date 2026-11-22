@@ -1,0 +1,45 @@
+<div
+  :if={@flash not in [nil, %{}]}
+  id="live_flash_container"
+  class="absolute flash container inset-x-0 top-0 px-0 z-40"
+>
+  <%= if Phoenix.Flash.get(@flash, :info) do %>
+    <div class="alert alert-info flex flex-row" role="alert">
+      <div class="flex-1">
+        {Phoenix.Flash.get(@flash, :info)}
+      </div>
+
+      <button
+        type="button"
+        class="close"
+        data-bs-dismiss="alert"
+        aria-label="Close"
+        phx-click="lv:clear-flash"
+        phx-value-key="info"
+      >
+        <i class="fa-solid fa-xmark fa-lg"></i>
+      </button>
+    </div>
+  <% end %>
+
+  <%= if Phoenix.Flash.get(@flash, :error) do %>
+    <div class="alert alert-danger flex flex-row" role="alert">
+      <div class="flex-1">
+        {Phoenix.Flash.get(@flash, :error)}
+      </div>
+
+      <button
+        type="button"
+        class="close"
+        data-bs-dismiss="alert"
+        aria-label="Close"
+        phx-click="lv:clear-flash"
+        phx-value-key="error"
+      >
+        <i class="fa-solid fa-xmark fa-lg"></i>
+      </button>
+    </div>
+  <% end %>
+</div>
+
+{@inner_content}

@@ -1,0 +1,42 @@
+# mojave: the student-facing copy of Torus, published through a Cloudflare
+# Tunnel as https://torus.cloudcore-ai.cc.
+#
+# Layered on ../docker-compose.yml. mojave's deploy/.env (written by
+# mojave/setup.sh, never mirrored) holds
+#     COMPOSE_FILE=docker-compose.yml:mojave/docker-compose.mojave.yml
+#     TORUS_ENV_FILE=/home/josh/storage/torus/torus.env
+# so every `docker compose` command run in deploy/ on mojave uses both files.
+# Relative paths below resolve from deploy/, the first file's directory.
+#
+# Nothing here listens on mojave's network. cloudflared dials out to
+# Cloudflare, which holds the certificate for the public name and sends each
+# request back down the tunnel to proxy:80. proxy (Caddy) then splits them:
+#     /torus-media/*   -> storage:9000   public-read media bucket
+#     everything else  -> app:8080
+
+services:
+  proxy:
+    image: caddy:2.11.7
+    restart: unless-stopped
+    volumes:
+      # A folder, not the single file: rsync replaces files by renaming, and a
+      # single-file bind mount keeps the old copy until the container is recreated.
+      - ./mojave/caddy:/etc/caddy:ro
+    ports:
+      # Loopback only, for checks from mojave itself.
+      - "127.0.0.1:8509:80"
+    depends_on:
+      - app
+      - storage
+
+  tunnel:
+    image: cloudflare/cloudflared:2026.10.3
+    restart: unless-stopped
+    # TUNNEL_TOKEN=..., written by mojave/set-tunnel-token.sh (josh, mode 600).
+    # Optional so the rest of the stack runs before the tunnel exists.
+    env_file:
+      - path: /home/josh/storage/torus/cloudflared.env
+        required: false
+    command: ["tunnel", "--no-autoupdate", "run"]
+    depends_on:
+      - proxy

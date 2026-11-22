@@ -1,0 +1,16 @@
+{
+  "id": "janus_capi_iframe",
+  "friendlyName": "Iframe",
+  "description": "A webpage displayed in an iframe, or a simulation, virtual tour, or component that uses CAPI.",
+  "icon": "icon-part-capi.svg",
+  "author": "Project Janus Team",
+  "global": true,
+  "delivery": {
+    "element": "janus-capi-iframe",
+    "entry": "./delivery-entry.ts"
+  },
+  "authoring": {
+    "element": "janus-capi-iframe",
+    "entry": "./authoring-entry.ts"
+  }
+}

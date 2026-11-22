@@ -1,0 +1,32 @@
+{
+  "compilerOptions": {
+    "allowSyntheticDefaultImports": true,
+    "lib": ["es2019", "DOM"],
+    "module": "es2020",
+    "target": "es6",
+    "jsx": "preserve",
+    "moduleResolution": "node",
+    "allowJs": true,
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "removeComments": false,
+    "inlineSources": true,
+    "sourceMap": true,
+    "noEmitHelpers": false,
+    "alwaysStrict": true,
+    "isolatedModules": true,
+    "outDir": "./dev",
+    "baseUrl": ".",
+    "paths": {
+      "gleam_build/*": ["../gleam/build/dev/javascript/*"],
+      "*": ["src/*"]
+    },
+    "types": ["node", "jest", "jquery"],
+    "esModuleInterop": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src/**/*", "test/**/*"],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,105 @@
+<div class="relative h-[calc(100vh-112px)] flex justify-center items-center">
+  {OliWeb.Backgrounds.student_sign_in(%{})}
+
+  <div class="absolute lg:h-[calc(100vh-112px)] w-full top-0 left-0 flex flex-col gap-y-10 lg:flex-row z-50 px-3 py-8 lg:py-[135px]">
+    <div class="w-full lg:w-1/2 flex items-center justify-center py-12 lg:py-0">
+      <div class="w-96 flex-col justify-start items-start gap-3.5 inline-flex text-white font-normal font-['Open Sans']">
+        <h1 class="text-left text-4xl leading-10">
+          Welcome to {Oli.VendorProperties.product_short_name()}
+        </h1>
+        <div class="w-48 h-11 justify-start items-end gap-1 inline-flex">
+          <div class="justify-start items-end gap-px flex">
+            <div class="grow shrink basis-0 self-start px-1 py-2 justify-center items-center flex">
+              {OliWeb.Icons.graduation_cap(%{stroke: "stroke-white"})}
+            </div>
+            <div class="w-40 h-11 text-center text-white text-4xl font-bold font-['Open Sans']">
+              Student
+            </div>
+          </div>
+        </div>
+        <div class="lg:mt-6 text-white text-xl font-normal leading-normal">
+          Easily access and participate in your enrolled courses
+        </div>
+        <a
+          href="#enrollment_info"
+          class="text-white text-xl font-normal font-['Inter'] leading-normal mt-4 lg:mt-10 underline underline-offset-4 hover:text-zinc-300"
+        >
+          Need an account?
+        </a>
+        <a
+          href={~p"/instructors/log_in"}
+          class="md:hidden text-white text-xl font-normal font-['Inter'] leading-normal mt-2 underline underline-offset-4 hover:text-zinc-300"
+        >
+          For Instructors
+        </a>
+        <a
+          href={~p"/authors/log_in"}
+          class="md:hidden text-white text-xl font-normal font-['Inter'] leading-normal mt-2 underline underline-offset-4 hover:text-zinc-300"
+        >
+          For Course Authors
+        </a>
+      </div>
+    </div>
+
+    <div class="w-full lg:w-1/2 flex items-center justify-center dark">
+      <Components.Auth.login_form
+        title="Student Sign In"
+        form={to_form(%{}, as: "user")}
+        action={~p"/users/log_in"}
+        reset_password_link={~p"/users/reset_password"}
+        authentication_providers={
+          Keyword.keys(Oli.AssentAuth.UserAssentAuth.authentication_providers())
+        }
+        auth_provider_path_fn={&~p"/users/auth/#{&1}/new"}
+      />
+    </div>
+  </div>
+</div>
+<div id="enrollment_info" class="flex justify-center items-start min-h-screen bg-black">
+  <div class="flex flex-col w-full h-full">
+    {OliWeb.Backgrounds.enrollment_info(%{})}
+    <h2 class="text-left -top-24 md:-top-40 lg:-top-56 mx-20 lg:mx-48 relative text-white text-2xl lg:text-4xl font-normal font-['Open Sans'] leading-10">
+      Course Enrollment
+    </h2>
+    <div
+      style="min-height: 18rem;"
+      class="flex flex-col lg:flex-row relative -top-16 lg:-top-28 w-full lg:h-auto self-center px-8 lg:px-32 gap-y-4 lg:gap-x-8"
+    >
+      <div class="w-auto lg:w-1/3 h-auto bg-white rounded-md py-8 px-10">
+        <h3 class="text-black text-xl font-bold font-['Inter']">
+          Locate your Enrollment Link
+        </h3>
+        <p class="text-black text-base font-medium font-['Inter'] pt-10">
+          Your instructor will provide an enrollment link to sign up and access your course. Please contact your instructor if you have not received this link or have misplaced it.
+        </p>
+      </div>
+      <div class="w-auto lg:w-1/3 h-auto bg-white rounded-md py-8 px-10">
+        <h3 class="text-black text-xl !font-bold font-['Inter']">Create an Account</h3>
+        <p class="text-black text-base font-medium font-['Inter'] pt-10">
+          Follow your enrollment link to the account creation page where you will create a user ID and password.
+        </p>
+      </div>
+      <div class="w-auto lg:w-1/3 h-auto bg-white rounded-md py-8 px-10">
+        <h3 class="text-black text-xl !font-bold font-['Inter']">Still need an account?</h3>
+        <div class="pt-10 pb-8 md:pb-0">
+          <p class="text-stone-900 font-medium text-base font-['Inter']">
+            <a
+              href={Oli.VendorProperties.company_faq_url()}
+              target="_blank"
+              class="!text-[#4CA6FF] text-base font-bold font-['Inter'] hover:text-[#4CA6FF]"
+            >
+              Visit our FAQs document
+            </a>
+            for help enrolling or setting up your Torus student account. If you require further assistance, please
+            <.tech_support_link
+              id="tech_support_student_sign_in"
+              class="text-[#4CA6FF] text-base font-bold font-['Inter'] hover:text-[#4CA6FF] cursor-pointer"
+            >
+              contact our support team.
+            </.tech_support_link>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
