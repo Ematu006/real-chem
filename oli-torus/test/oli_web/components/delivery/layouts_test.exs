@@ -347,6 +347,26 @@ defmodule OliWeb.Components.Delivery.LayoutsTest do
     end
   end
 
+  describe "sidebar_links/1 and the Question Bank" do
+    setup do
+      previous = Application.get_env(:oli, Oli.QuestionBank, [])
+      Application.put_env(:oli, Oli.QuestionBank, Keyword.put(previous, :enabled, true))
+      on_exit(fn -> Application.put_env(:oli, Oli.QuestionBank, previous) end)
+    end
+
+    test "has no standalone Question Bank tab even when the Question Bank is enabled" do
+      assert Oli.QuestionBank.enabled?()
+
+      for tab <- [:index, :learn, :question_bank] do
+        html = render_component(&Layouts.sidebar_links/1, sidebar_assigns(tab))
+
+        refute html =~ "question_bank_nav_link"
+        refute html =~ "Question Bank"
+        refute html =~ "/question_bank"
+      end
+    end
+  end
+
   describe "dialogue_window_visible?/2" do
     test "shows the floating dialogue widget on regular student pages" do
       section = %Section{id: 1, slug: "test-section"}

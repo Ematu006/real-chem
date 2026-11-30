@@ -122,7 +122,6 @@ defmodule OliWeb.Delivery.Student.IndexLive do
           containers_per_page: containers_per_page,
           assignment_groups: assignment_groups,
           unit_summaries: unit_summaries,
-          question_bank_enabled?: WorkspaceData.question_bank_enabled?(),
           assignments_tab: :upcoming,
           completed_pages: get_completed_pages(section.id, current_user_id),
           certificate_enabled: certificate_enabled
@@ -268,10 +267,6 @@ defmodule OliWeb.Delivery.Student.IndexLive do
               %{},
               @sidebar_expanded
             )
-          }
-          question_bank_href={
-            if @question_bank_enabled?,
-              do: question_bank_path(@section_slug, @preview_mode, @sidebar_expanded)
           }
         />
 
@@ -1614,16 +1609,6 @@ defmodule OliWeb.Delivery.Student.IndexLive do
 
   defp has_tracker_assignments?(grouped) do
     grouped |> Map.values() |> Enum.any?(&(&1 != []))
-  end
-
-  defp question_bank_path(section_slug, preview_mode, sidebar_expanded) do
-    case preview_mode do
-      true ->
-        "/sections/#{section_slug}/preview/question_bank?sidebar_expanded=#{sidebar_expanded}"
-
-      _ ->
-        "/sections/#{section_slug}/question_bank?sidebar_expanded=#{sidebar_expanded}"
-    end
   end
 
   defp assignments_path(section_slug, preview_mode, preview_return, params, sidebar_expanded) do

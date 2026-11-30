@@ -200,3 +200,7 @@ config :oli, Oli.Vault,
 # DOT tests use the fixture profile unless a test opts into the Question Bank provider,
 # whatever QUESTION_BANK_ENABLED is set to in the environment.
 config :oli, :dot_profiles, Oli.Dot.Profiles.Stub
+
+# The Learn page opens on the Units view in production and dev; the upstream Learn tests
+# are written against the gallery view, so they keep it as the default.
+config :oli, :learn_default_view, :gallery

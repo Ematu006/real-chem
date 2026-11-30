@@ -43,6 +43,28 @@ defmodule Oli.QuestionBankTest do
     {:ok, user: insert(:user), section: insert(:section), questions: build_questions()}
   end
 
+  describe "peek_state/3" do
+    test "never inserts a row for a student who has not started", %{user: user, section: section} do
+      assert {profile, %{}} = QuestionBank.peek_state(user.id, section.id, "1")
+      assert profile.answered == 0
+      assert Repo.get_by(Oli.QuestionBank.ProfileRecord, user_id: user.id) == nil
+    end
+
+    test "is safe without a user (instructor preview)", %{section: section} do
+      assert {%Oli.QuestionBank.Profile{}, %{}} = QuestionBank.peek_state(nil, section.id)
+    end
+
+    test "reads the stored profile and the unit's session", ctx do
+      %{user: user, section: section, questions: questions} = ctx
+      {_profile, session} = QuestionBank.start_unit(user.id, section.id, "1", questions)
+
+      {peeked, peeked_session} = QuestionBank.peek_state(user.id, section.id, "1")
+      assert peeked_session == session
+      assert Map.has_key?(peeked.unit_history, "1")
+      assert QuestionBank.peek_state(user.id, section.id, "2") |> elem(1) == %{}
+    end
+  end
+
   test "a new student starts with an empty profile", %{user: user, section: section} do
     {profile, session} = QuestionBank.get_state(user.id, section.id)
     assert profile.answered == 0

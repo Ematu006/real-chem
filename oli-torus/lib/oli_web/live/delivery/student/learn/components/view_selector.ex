@@ -1,9 +1,7 @@
 defmodule OliWeb.Delivery.Student.Learn.Components.ViewSelector do
   use OliWeb, :live_component
 
-  alias OliWeb.Icons
-
-  @view_options [:outline, :gallery]
+  @view_options [:units, :outline, :gallery]
 
   def mount(socket) do
     {:ok, assign(socket, view_options: @view_options, expanded: false)}
@@ -80,76 +78,56 @@ defmodule OliWeb.Delivery.Student.Learn.Components.ViewSelector do
     ~H"""
     <div class="sm:hidden w-full inline-flex justify-start items-center">
       <button
+        :for={{option, position} <- mobile_options()}
         phx-click="change_selected_view"
-        phx-value-selected_view={:gallery}
-        data-side="Left"
-        aria-selected={@selected_view == :gallery}
-        aria-label="Gallery View"
+        phx-value-selected_view={option}
+        data-side={position}
+        aria-selected={@selected_view == option}
+        aria-label={"#{to_capitalized_string(option)} View"}
         class={[
-          "flex-1 px-2 py-3 rounded-tl-lg rounded-bl-lg border-l border-t border-b flex justify-center items-center gap-1.5",
-          if(@selected_view == :gallery,
+          "flex-1 px-2 py-3 border-t border-b flex justify-center items-center gap-1.5",
+          mobile_rounding(position),
+          if(@selected_view == option,
             do: "bg-Fill-Buttons-fill-primary border-Fill-Buttons-fill-primary",
             else: "border-Specialty-Tokens-Border-border-input-focused"
           )
         ]}
       >
         <div class="flex justify-start items-center gap-1.5">
-          <div class="w-5 h-5 relative overflow-hidden">
-            <div class={[
-              "w-3.5 h-3.5 left-[3.33px] top-[3.33px] absolute",
-              if(@selected_view == :gallery,
-                do: "text-Text-text-white",
-                else: "text-Text-text-low"
-              )
-            ]}>
-              <Icons.gallery />
-            </div>
+          <div class={[
+            "w-5 h-5 flex items-center justify-center",
+            if(@selected_view == option, do: "text-Text-text-white", else: "text-Text-text-low")
+          ]}>
+            <.view_icon option={option} />
           </div>
           <div class={[
             "text-center justify-center text-sm font-semibold font-['Open_Sans'] leading-4",
-            if(@selected_view == :gallery, do: "text-Text-text-white", else: "text-Text-text-low")
+            if(@selected_view == option, do: "text-Text-text-white", else: "text-Text-text-low")
           ]}>
-            Gallery View
-          </div>
-        </div>
-      </button>
-      <button
-        phx-click="change_selected_view"
-        phx-value-selected_view={:outline}
-        data-side="Right"
-        aria-selected={@selected_view == :outline}
-        aria-label="Outline View"
-        class={[
-          "flex-1 px-2 py-3 rounded-tr-lg rounded-br-lg border-r border-t border-b border-Specialty-Tokens-Border-border-input-focused flex justify-center items-center gap-1.5",
-          if(@selected_view == :outline,
-            do: "bg-Fill-Buttons-fill-primary border-Fill-Buttons-fill-primary",
-            else: "border-Specialty-Tokens-Border-border-input-focused"
-          )
-        ]}
-      >
-        <div class="flex justify-start items-center gap-1.5">
-          <div class="w-5 h-5 relative overflow-hidden">
-            <div class={[
-              "w-3 h-2.5 left-[3.75px] top-[5px] absolute",
-              if(@selected_view == :outline,
-                do: "text-Text-text-white",
-                else: "text-Text-text-low"
-              )
-            ]}>
-              <Icons.outline />
-            </div>
-          </div>
-          <div class={[
-            "text-center justify-center text-sm font-semibold font-['Open_Sans'] leading-4",
-            if(@selected_view == :outline, do: "text-Text-text-white", else: "text-Text-text-low")
-          ]}>
-            Outline View
+            {to_capitalized_string(option)}
           </div>
         </div>
       </button>
     </div>
     """
   end
+
+  # Each option with its position in the segmented control.
+  defp mobile_options do
+    last = length(@view_options) - 1
+
+    @view_options
+    |> Enum.with_index()
+    |> Enum.map(fn
+      {option, 0} -> {option, "Left"}
+      {option, ^last} -> {option, "Right"}
+      {option, _} -> {option, "Middle"}
+    end)
+  end
+
+  defp mobile_rounding("Left"), do: "rounded-tl-lg rounded-bl-lg border-l"
+  defp mobile_rounding("Right"), do: "rounded-tr-lg rounded-br-lg border-r"
+  defp mobile_rounding(_), do: ""
 
   def handle_event("expand_select", _, socket) do
     {:noreply, assign(socket, expanded: true)}
@@ -174,6 +152,12 @@ defmodule OliWeb.Delivery.Student.Learn.Components.ViewSelector do
   end
 
   attr :option, :atom, required: true
+
+  defp view_icon(%{option: :units} = assigns) do
+    ~H"""
+    <i class="ti ti-layout-navbar"></i>
+    """
+  end
 
   defp view_icon(%{option: :outline} = assigns) do
     ~H"""

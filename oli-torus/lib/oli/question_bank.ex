@@ -78,6 +78,24 @@ defmodule Oli.QuestionBank do
   end
 
   @doc """
+  Read-only twin of `get_state/3`: the student's profile and the saved session for
+  `unit` without ever inserting a row. Returns `{Profile.new(), %{}}` when the student
+  has no record yet or `user_id` is `nil` (instructor preview), so it is safe to call
+  on every page load.
+  """
+  @spec peek_state(integer | nil, integer, String.t() | nil) :: {Profile.t(), map}
+  def peek_state(user_id, section_id, unit \\ nil)
+
+  def peek_state(nil, _section_id, _unit), do: {Profile.new(), %{}}
+
+  def peek_state(user_id, section_id, unit) do
+    case Repo.get_by(ProfileRecord, user_id: user_id, section_id: section_id) do
+      nil -> {Profile.new(), %{}}
+      record -> {Profile.from_map(record.data), Sessions.get(record.session, unit)}
+    end
+  end
+
+  @doc """
   Start (or resume) a unit. Chooses the unit's strategy knobs on first start,
   then opens the diagnostic if it has not been taken, otherwise the next
   practice set. Returns `{profile, session}`.

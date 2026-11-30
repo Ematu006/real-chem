@@ -232,11 +232,14 @@ defmodule OliWeb.Delivery.Student.WorkspaceData do
     end)
   end
 
-  # Appendices are reference material, not units a student progresses through.
-  defp appendix?(%{"title" => title}) when is_binary(title),
+  @doc """
+  Appendices are reference material, not units a student progresses through. A top-level
+  container whose title starts with "Appendix" is treated as one.
+  """
+  def appendix?(%{"title" => title}) when is_binary(title),
     do: String.match?(title, ~r/^\s*appendix/i)
 
-  defp appendix?(_unit), do: false
+  def appendix?(_unit), do: false
 
   defp unit_label(nil, _customizations), do: nil
 
