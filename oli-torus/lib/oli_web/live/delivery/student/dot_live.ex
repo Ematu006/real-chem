@@ -9,7 +9,10 @@ defmodule OliWeb.Delivery.Student.DotLive do
   use OliWeb, :live_view
 
   alias Oli.Dot
-  alias Oli.Dot.{Links, Markdown, Message, Profiles, StudentProfile}
+  alias Oli.Dot.{Links, Markdown, Message, ProfileUpdater, Profiles, StudentProfile}
+  alias Oli.QuestionBank
+  alias Oli.QuestionBank.CourseSync
+  alias OliWeb.Components.Delivery.LearningProfileCard
 
   @chunk_interval_ms 30
   @thinking_delay_ms 450
@@ -26,10 +29,16 @@ defmodule OliWeb.Delivery.Student.DotLive do
     user = socket.assigns.ctx.user
     section = socket.assigns.section
 
+    # Show graded lessons in the learning profile as soon as the chat opens.
+    if connected?(socket) and not is_nil(user) and QuestionBank.enabled?(),
+      do: CourseSync.safe_sync(user.id, section.id)
+
     {:ok,
      socket
      |> assign(
        active_tab: :dot,
+       card_version: 0,
+       learning_card?: not is_nil(user) and QuestionBank.enabled?(),
        # Admins previewing a section have no user: they can chat, but nothing is saved.
        persist: not is_nil(user),
        conversations: list_conversations(user, section),
@@ -152,6 +161,13 @@ defmodule OliWeb.Delivery.Student.DotLive do
     user = socket.assigns.ctx.user
     section = socket.assigns.section
     {last_topic, last_level} = last_turn(socket.assigns.messages)
+
+    # What the student says feeds their learning profile first, so this very reply
+    # already reflects it. Never fails the chat.
+    ProfileUpdater.record_chat_message(user, section, message,
+      preview: not socket.assigns.persist
+    )
+
     profile = Profiles.get(user, section)
 
     with {:ok, conversation} <- ensure_conversation(socket, message),
@@ -179,6 +195,7 @@ defmodule OliWeb.Delivery.Student.DotLive do
        |> assign(
          conversation: conversation,
          messages: socket.assigns.messages ++ [user_message],
+         card_version: socket.assigns.card_version + 1,
          streaming: %{
            ref: ref,
            conversation: conversation,
@@ -350,6 +367,19 @@ defmodule OliWeb.Delivery.Student.DotLive do
         >
           Preview mode: you're not signed in as a student, so chats here aren't saved.
         </p>
+
+        <div :if={@learning_card?} id="dot-learning-profile-wrap" class="px-4 pt-3">
+          <div class="mx-auto w-full max-w-3xl">
+            <.live_component
+              module={LearningProfileCard}
+              id="dot-learning-profile"
+              user_id={@ctx.user.id}
+              section_id={@section.id}
+              compact
+              version={@card_version}
+            />
+          </div>
+        </div>
 
         <div
           id="dot-messages"

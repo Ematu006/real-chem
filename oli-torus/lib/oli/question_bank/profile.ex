@@ -7,27 +7,40 @@ defmodule Oli.QuestionBank.Profile do
     * `style`        - how they learn (`Oli.QuestionBank.Style`)
     * `strategy`     - how the course adapts to them (`Oli.QuestionBank.Strategy`)
     * `unit_history` - per unit: diagnostic score, checkpoint score, gain, knobs used
+    * `learning_profile` - the ten-type learning profile (`Oli.QuestionBank.LearningProfile`),
+      stored under `"learning_profile"`; rows saved before it existed load with a fresh one
 
   The profile is plain data; `to_map/1` / `from_map/1` round-trip it through
   the JSONB column in `Oli.QuestionBank.ProfileRecord`. All functions here are
   pure.
   """
 
-  alias Oli.QuestionBank.{Mastery, Strategy, Style}
+  alias Oli.QuestionBank.{Classifier, LearningProfile, Mastery, Strategy, Style}
 
-  defstruct concepts: %{}, style: nil, strategy: nil, unit_history: %{}, answered: 0
+  defstruct concepts: %{},
+            style: nil,
+            strategy: nil,
+            unit_history: %{},
+            answered: 0,
+            learning_profile: nil
 
   @type t :: %__MODULE__{
           concepts: %{String.t() => Mastery.t()},
           style: Style.t(),
           strategy: Strategy.t(),
           unit_history: %{String.t() => map},
-          answered: non_neg_integer
+          answered: non_neg_integer,
+          learning_profile: LearningProfile.t()
         }
 
   @doc "A brand-new profile."
   @spec new() :: t
-  def new, do: %__MODULE__{style: Style.new(), strategy: Strategy.new()}
+  def new,
+    do: %__MODULE__{
+      style: Style.new(),
+      strategy: Strategy.new(),
+      learning_profile: LearningProfile.new()
+    }
 
   @doc """
   Seed concept mastery from outside proficiency estimates
@@ -68,19 +81,80 @@ defmodule Oli.QuestionBank.Profile do
   @doc """
   Record one answered question. `event` needs `:concept` and `:correct`;
   `:kind`, `:attempts`, `:hints_used`, `:seconds` and `:read_first` feed the
-  learning-style signals.
+  learning-style signals, and `:learning_types` (else `:kind`) feeds the
+  ten-type learning profile.
   """
   @spec record_response(t, map, DateTime.t()) :: t
   def record_response(%__MODULE__{} = p, event, %DateTime{} = now) do
+    concept = to_string(event.concept)
+    mastery = p.concepts |> Map.get(concept, Mastery.new()) |> Mastery.update(event.correct, now)
+    style = Style.update(p.style, event)
+
+    %{
+      p
+      | concepts: Map.put(p.concepts, concept, mastery),
+        style: style,
+        answered: p.answered + 1,
+        learning_profile: fold_learning(learning(p), event, style, "question_bank")
+    }
+  end
+
+  @doc """
+  Fold an answer that happened outside the Question Bank (a graded Torus
+  question) into concept mastery and the learning profile. The answer-style
+  signals (pace, hints) are left alone because they are not measured there.
+  """
+  @spec record_external(t, map, DateTime.t()) :: t
+  def record_external(%__MODULE__{} = p, event, %DateTime{} = now) do
     concept = to_string(event.concept)
     mastery = p.concepts |> Map.get(concept, Mastery.new()) |> Mastery.update(event.correct, now)
 
     %{
       p
       | concepts: Map.put(p.concepts, concept, mastery),
-        style: Style.update(p.style, event),
-        answered: p.answered + 1
+        learning_profile: fold_learning(learning(p), event, p.style, "course_graded")
     }
+  end
+
+  @doc """
+  Fold a DOT chat signal into the learning profile and gently nudge concept
+  mastery: a struggle cue counts as a quarter of a missed answer (at most four
+  times per concept) and only for concepts the student has already answered,
+  so real quiz mastery is never erased.
+  """
+  @spec record_chat(t, map) :: t
+  def record_chat(%__MODULE__{} = p, signal) do
+    lp = LearningProfile.fold_chat(learning(p), signal)
+
+    concepts =
+      case signal["struggle"] do
+        true -> Enum.reduce(List.wrap(signal["concepts"]), p.concepts, &nudge(&2, &1, lp))
+        _ -> p.concepts
+      end
+
+    %{p | concepts: concepts, learning_profile: Classifier.refresh(lp, p.style)}
+  end
+
+  @doc "The learning profile (a fresh one for a profile built without it)."
+  @spec learning(t) :: LearningProfile.t()
+  def learning(%__MODULE__{learning_profile: nil}), do: LearningProfile.new()
+  def learning(%__MODULE__{learning_profile: lp}), do: lp
+
+  defp nudge(concepts, concept, lp) do
+    case {Map.get(concepts, concept), Map.get(lp.chat_struggles, concept, 0)} do
+      {%Mastery{seen: seen, b: b} = m, count} when seen > 0 and count <= 4 ->
+        Map.put(concepts, concept, %{m | b: b + 0.25})
+
+      _ ->
+        concepts
+    end
+  end
+
+  defp fold_learning(lp, event, style, source) do
+    lp
+    |> LearningProfile.fold_answer(event)
+    |> LearningProfile.add_source(source, 1)
+    |> Classifier.refresh(style)
   end
 
   @doc "Store the unit's diagnostic score (`0.0..1.0`)."
@@ -132,7 +206,8 @@ defmodule Oli.QuestionBank.Profile do
       "style" => Style.to_map(p.style),
       "strategy" => Strategy.to_map(p.strategy),
       "unit_history" => p.unit_history,
-      "answered" => p.answered
+      "answered" => p.answered,
+      "learning_profile" => LearningProfile.to_map(learning(p))
     }
   end
 
@@ -146,7 +221,8 @@ defmodule Oli.QuestionBank.Profile do
       style: Style.from_map(map["style"] || %{}),
       strategy: Strategy.from_map(map["strategy"] || %{}),
       unit_history: map["unit_history"] || %{},
-      answered: map["answered"] || 0
+      answered: map["answered"] || 0,
+      learning_profile: LearningProfile.from_map(map["learning_profile"])
     }
   end
 

@@ -25,6 +25,17 @@ defmodule Oli.Dot.StudentProfile do
       `%{unit: "2", title: _, answered: _, correct: _, accuracy: 0.0..1.0 | nil,
       diagnostic: _, checkpoint: _, gain: _, state: "not_started" | "diagnostic_done" | "rechecked"}`.
 
+  Also filled from the Question Bank (see `Oli.QuestionBank.LearningProfile`):
+
+    * `:learning_types` - `%{mode: :auto | :custom, confidence: 0.0..1.0, primary: type | nil,
+      secondary: [type]}` where a type is `%{id: _, name: _, description: _}`; `nil` until
+      there is enough evidence.
+    * `:ai_summary` / `:tutoring_guidance` - how the student learns best, and the concrete
+      instruction DOT follows to tailor explanations.
+    * `:chat_struggles` - concepts the student voiced confusion about in DOT chat:
+      `%{topic: concept, label: _, count: _}`, most often first.
+    * `:source_counts` - `%{"question_bank" => _, "dot_chat" => _, "course_graded" => _}`.
+
   In QB-built profiles each `:struggling` entry also carries `:unit`, `:unit_title`,
   `:mastery` and `:seen`, and each `:missed` item a `:concept`.
   """
@@ -37,7 +48,12 @@ defmodule Oli.Dot.StudentProfile do
             answered: 0,
             style_notes: [],
             strengths: [],
-            units: []
+            units: [],
+            learning_types: nil,
+            ai_summary: nil,
+            tutoring_guidance: nil,
+            chat_struggles: [],
+            source_counts: %{}
 
   @type t :: %__MODULE__{}
 

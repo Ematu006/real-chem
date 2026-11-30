@@ -201,6 +201,8 @@ defmodule Oli.Delivery.Attempts.PageLifecycle.Graded do
               {:ok, resource_access} =
                 Oli.Delivery.Metrics.mark_progress_completed(resource_access)
 
+              sync_question_bank_profile(resource_access)
+
               {:ok,
                %FinalizationSummary{
                  graded: true,
@@ -235,6 +237,17 @@ defmodule Oli.Delivery.Attempts.PageLifecycle.Graded do
   end
 
   def finalize(_), do: {:error, {:already_submitted}}
+
+  # Fold the newly graded work into the student's Question Bank profile. Runs in a
+  # separate process shortly after, so it can neither slow nor fail grading nor see
+  # a half-committed transaction; with the Question Bank off it does nothing.
+  defp sync_question_bank_profile(%ResourceAccess{user_id: user_id, section_id: section_id}) do
+    Oli.QuestionBank.CourseSync.sync_later(user_id, section_id)
+  rescue
+    _ -> :ok
+  end
+
+  defp sync_question_bank_profile(_), do: :ok
 
   @decorate transaction_event("Graded.finalize_activity_and_part_attempts")
   defp finalize_activity_and_part_attempts(

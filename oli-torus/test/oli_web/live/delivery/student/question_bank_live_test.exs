@@ -245,7 +245,13 @@ defmodule OliWeb.Delivery.Student.QuestionBankLiveTest do
       end
     end
 
-    test "?unit=n on the unit already open does not restart it", %{conn: conn, section: section} do
+    test "?unit=n on the unit already open does not restart it", %{
+      conn: conn,
+      user: user,
+      section: section
+    } do
+      # Known feedback timing: the knobs are otherwise picked at random.
+      seed_profile(user, section, "immediate")
       {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/question_bank?unit=1")
       view |> element("#qb-choice-choiceR") |> render_click()
 
@@ -407,6 +413,85 @@ defmodule OliWeb.Delivery.Student.QuestionBankLiveTest do
 
       view |> element("#qb-back") |> render_click()
       assert has_element?(view, "#qb-unit-1", "Continue")
+    end
+  end
+
+  describe "learning profile card and live tailoring" do
+    setup [:user_conn, :create_section_with_questions, :enroll, :enable_question_bank]
+
+    test "shows the interactive learning profile on the unit list and inside a unit", %{
+      conn: conn,
+      section: section
+    } do
+      {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/question_bank")
+
+      assert has_element?(view, "#qb-learning-profile")
+      assert has_element?(view, "#qb-learning-profile-customize", "Customize learning style")
+      assert has_element?(view, "#qb-learning-profile-sources", "Quizzes: 0")
+
+      view |> element("#qb-unit-1") |> render_click()
+      assert has_element?(view, "#qb-learning-profile")
+    end
+
+    test "a student can pick their own learning style from the page", %{
+      conn: conn,
+      user: user,
+      section: section
+    } do
+      {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/question_bank")
+
+      view |> element("#qb-learning-profile-customize") |> render_click()
+      view |> element("#qb-learning-profile-pick-primary-worked_example") |> render_click()
+      view |> element("#qb-learning-profile-save") |> render_click()
+
+      assert has_element?(view, "#qb-learning-profile-mode", "Custom")
+      assert has_element?(view, "#qb-learning-profile-primary", "Worked-Example Learner")
+
+      learning = user.id |> Oli.QuestionBank.get_profile(section.id) |> Profile.learning()
+      assert learning.override["primary"] == "worked_example"
+
+      view |> element("#qb-learning-profile-reset") |> render_click()
+      refute has_element?(view, "#qb-learning-profile-mode", "Custom")
+      refute has_element?(view, "#qb-learning-profile-reset")
+    end
+
+    test "answers count toward the profile sources", %{conn: conn, user: user, section: section} do
+      seed_profile(user, section, "immediate")
+      view = open_unit_one(conn, section)
+
+      view |> element("#qb-choice-choiceR") |> render_click()
+      assert has_element?(view, "#qb-learning-profile-sources", "Quizzes: 1")
+    end
+
+    test "practice sets are 10 questions and tell the student when they are re-tailored", %{
+      conn: conn,
+      user: user,
+      section: section
+    } do
+      seed_profile(user, section, "immediate")
+      view = open_unit_one(conn, section)
+
+      # Finish the 10-question diagnostic, missing everything, then start practice.
+      Enum.each(1..10, fn _ ->
+        view |> element("#qb-choice-choiceW") |> render_click()
+        view |> element("#qb-next") |> render_click()
+      end)
+
+      view |> element("#qb-next-set") |> render_click()
+      assert render(view) =~ "Question 1 of 10"
+      refute has_element?(view, "#qb-learning-profile-tailoring")
+
+      view |> element("#qb-choice-choiceW") |> render_click()
+
+      assert has_element?(
+               view,
+               "#qb-learning-profile-tailoring",
+               "Tailored next questions toward"
+             )
+
+      assert render(view) =~ "Question 1 of 10"
+      view |> element("#qb-next") |> render_click()
+      assert render(view) =~ "Question 2 of 10"
     end
   end
 end

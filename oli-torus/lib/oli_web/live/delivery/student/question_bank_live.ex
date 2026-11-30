@@ -2,7 +2,7 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
   @moduledoc """
   The student's adaptive Question Bank.
 
-  Pick a unit, take a 10-question diagnostic, then practice in sets of 5 that
+  Pick a unit, take a 10-question diagnostic, then practice in sets of 10 that
   follow your learning profile, and finish with a unit re-check. See
   `Oli.QuestionBank` for the flow and `docs/question-bank-algorithm.md` for
   the algorithm.
@@ -15,9 +15,10 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
   use OliWeb, :live_view
 
   alias Oli.QuestionBank
-  alias Oli.QuestionBank.{Mastery, Question, Strategy, Style}
+  alias Oli.QuestionBank.{CourseSync, Mastery, Question, Strategy, Style}
   alias Oli.QuestionBank.Advisor.Heuristic
   alias Oli.Rendering.Content
+  alias OliWeb.Components.Delivery.LearningProfileCard
 
   @phase_titles %{
     "diagnostic" => "Unit diagnostic",
@@ -42,6 +43,10 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
 
   defp mount_student(socket, user) do
     section = socket.assigns.section
+
+    # Pull in graded Torus work so the profile is current when the page opens.
+    if connected?(socket), do: CourseSync.safe_sync(user.id, section.id)
+
     {profile, session} = QuestionBank.get_state(user.id, section.id)
 
     {:ok,
@@ -92,7 +97,8 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
     seconds = div(System.monotonic_time(:millisecond) - socket.assigns.shown_at, 1000)
 
     case QuestionBank.answer(user_id(socket), section_id(socket), socket.assigns.unit, q, choice,
-           seconds: seconds
+           seconds: seconds,
+           questions: unit_questions(socket, socket.assigns.unit)
          ) do
       {:ok, result} ->
         {:noreply,
@@ -484,6 +490,15 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
           </button>
         </div>
       </div>
+      <%!-- The learning profile: types, focus, sources and the customize panel --%>
+      <.live_component
+        module={LearningProfileCard}
+        id="qb-learning-profile"
+        user_id={@ctx.user.id}
+        section_id={@section.id}
+        tailoring={@unit && @session["rebalanced_reason"]}
+        version={{@session["set_no"], @session["pos"]}}
+      />
       <%!-- The student's profile for this unit --%>
       <div :if={@unit} id="qb-profile" class="rounded-lg bg-black/5 dark:bg-white/5 p-6">
         <h5 class="text-xl font-bold mb-3">Your learning profile</h5>

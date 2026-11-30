@@ -120,7 +120,8 @@ defmodule Oli.QuestionBankTest do
     {_profile, set} = QuestionBank.next_set(ctx.user.id, ctx.section.id, "1", ctx.questions)
 
     assert set["phase"] == "practice"
-    assert length(set["queue"]) == 5
+    assert length(set["queue"]) == 10
+    assert set["total_slots"] == 10
     assert Enum.any?(set["queue"], &String.starts_with?(&1, "qb:bank_a:"))
   end
 

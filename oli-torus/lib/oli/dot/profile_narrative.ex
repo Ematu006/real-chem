@@ -8,6 +8,10 @@ defmodule Oli.Dot.ProfileNarrative do
     * `prompt_context/1` is the same facts as compact text for an LLM prompt, so the
       model explains the student's real history instead of guessing.
 
+  The prompt also carries the student's **primary and secondary learning types**
+  (`Oli.QuestionBank.LearningProfile`), the AI summary of how they learn, the
+  **tutoring guidance** DOT must follow, and the **struggles DOT has noticed in chat**.
+
   Both only report what the profile holds. With no Question Bank history they say
   so and point at the diagnostic rather than inventing weaknesses.
   """
@@ -33,6 +37,7 @@ defmodule Oli.Dot.ProfileNarrative do
       weaknesses(profile),
       strengths(profile),
       learning_style(profile),
+      learning_type(profile),
       by_unit(profile),
       next_steps(suggestion),
       "Which of these do you want to start with?"
@@ -50,6 +55,8 @@ defmodule Oli.Dot.ProfileNarrative do
       prompt_weak(profile),
       prompt_strong(profile),
       prompt_style(profile),
+      prompt_learning_types(profile),
+      prompt_chat_struggles(profile),
       prompt_units(profile)
     ]
     |> Enum.reject(&is_nil/1)
@@ -118,6 +125,22 @@ defmodule Oli.Dot.ProfileNarrative do
 
   defp learning_style(_profile), do: nil
 
+  defp learning_type(%StudentProfile{learning_types: %{primary: %{} = primary} = types} = profile) do
+    secondary =
+      case types.secondary do
+        [] -> ""
+        list -> " with #{Enum.map_join(list, " and ", & &1.name)} as backup"
+      end
+
+    how = if types.mode == :custom, do: "You chose", else: "It looks like"
+    summary = if profile.ai_summary, do: " " <> profile.ai_summary, else: ""
+
+    "**Your learning type**
+#{how} #{primary.name}#{secondary} fits you best: #{primary.description}#{summary}"
+  end
+
+  defp learning_type(_profile), do: nil
+
   defp by_unit(%StudentProfile{units: units}) do
     case Enum.filter(units, &(&1.answered > 0)) do
       [] ->
@@ -162,6 +185,35 @@ defmodule Oli.Dot.ProfileNarrative do
 
   defp prompt_style(%StudentProfile{style_notes: notes, learning_style: tags}),
     do: "Learning style: #{Enum.join(notes, " ")} (tags: #{Enum.join(tags, ", ")})"
+
+  defp prompt_learning_types(%StudentProfile{learning_types: nil}),
+    do: "Learning types: not enough evidence yet to say; explain clearly and ask what helps."
+
+  defp prompt_learning_types(%StudentProfile{learning_types: types} = profile) do
+    secondary =
+      case types.secondary do
+        [] -> "none"
+        list -> Enum.map_join(list, "; ", &"#{&1.name} (#{&1.description})")
+      end
+
+    [
+      "Primary learning type: #{types.primary.name} (#{types.primary.description})",
+      "Secondary learning types: #{secondary}",
+      "Set by: #{if types.mode == :custom, do: "the student's own choice", else: "AI auto-detect (confidence #{pct(types.confidence)}%)"}",
+      profile.ai_summary && "AI summary: #{profile.ai_summary}",
+      profile.tutoring_guidance && "Tutoring guidance: #{profile.tutoring_guidance}"
+    ]
+    |> Enum.filter(&is_binary/1)
+    |> Enum.join("
+")
+  end
+
+  defp prompt_chat_struggles(%StudentProfile{chat_struggles: []}), do: nil
+
+  defp prompt_chat_struggles(%StudentProfile{chat_struggles: struggles}) do
+    "DOT-detected struggles (the student voiced confusion in chat): " <>
+      Enum.map_join(struggles, "; ", &"#{&1.label} (#{&1.count}x)")
+  end
 
   defp prompt_units(%StudentProfile{units: units}) do
     case Enum.filter(units, &(&1.answered > 0)) do
