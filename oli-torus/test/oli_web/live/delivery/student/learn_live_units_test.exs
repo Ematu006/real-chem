@@ -187,9 +187,18 @@ defmodule OliWeb.Delivery.Student.LearnLiveUnitsTest do
     :ok
   end
 
-  defp put_qb_enabled(enabled) do
+  defp put_qb_enabled(enabled, opts \\ []) do
     previous = Application.get_env(:oli, Oli.QuestionBank, [])
-    Application.put_env(:oli, Oli.QuestionBank, Keyword.put(previous, :enabled, enabled))
+
+    updated =
+      if enabled do
+        variants = Keyword.get(opts, :variants, false)
+        previous |> Keyword.put(:enabled, true) |> Keyword.put(:variants, variants)
+      else
+        Keyword.put(previous, :enabled, false)
+      end
+
+    Application.put_env(:oli, Oli.QuestionBank, updated)
     on_exit(fn -> Application.put_env(:oli, Oli.QuestionBank, previous) end)
   end
 
@@ -681,6 +690,25 @@ defmodule OliWeb.Delivery.Student.LearnLiveUnitsTest do
       {:ok, view, _html} = learn(conn, section, unit: unit_2.resource_id, practice: 1)
 
       refute has_element?(view, "[id^='unit-practice-']")
+    end
+
+    test "answers a question cleanly when learning-type variants are enabled", ctx do
+      %{conn: conn, user: user, section: section} = ctx
+      put_qb_enabled(true, variants: true)
+
+      {:ok, view, _html} = learn(conn, section)
+      view |> element("#learn-diagnostic-cta") |> render_click()
+
+      assert has_element?(view, "#unit-practice-1-phase", "Unit diagnostic")
+
+      view
+      |> element("#unit-practice-1 [id^='unit-practice-1-choice-']:first-of-type")
+      |> render_click()
+
+      assert %ProfileRecord{session: %{"units" => %{"1" => %{"pos" => 1}}}} =
+               practice_record(user, section)
+
+      assert has_element?(view, "#learn-step-diagnostic", "In progress · 1/")
     end
   end
 
