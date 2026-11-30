@@ -13,6 +13,7 @@ defmodule OliWeb.Components.Delivery.LearnUnits do
   use OliWeb, :html
 
   alias OliWeb.Delivery.Student.LearnUnitData
+  alias OliWeb.Delivery.Student.QuestionBank.UnitPracticeComponent
 
   # --- page header ----------------------------------------------------------
 
@@ -175,6 +176,13 @@ defmodule OliWeb.Components.Delivery.LearnUnits do
   attr :scores, :map, default: %{}
   attr :expanded, :any, default: MapSet.new()
   attr :dot_href, :string, default: nil
+  # Inline Question Bank practice in Step 2: whether it is open, the unit's questions and who
+  # is practicing (the live component needs the section and the user to start a session).
+  attr :practice_open?, :boolean, default: false
+  attr :practice_questions, :list, default: []
+  attr :section, :any, default: nil
+  attr :current_user, :any, default: nil
+  attr :preview_mode, :boolean, default: false
 
   def unit_breakdown(%{view: %{selected: nil}} = assigns), do: ~H""
 
@@ -264,9 +272,13 @@ defmodule OliWeb.Components.Delivery.LearnUnits do
         :if={@steps[:diagnostic]}
         number={@steps[:diagnostic]}
         plan={@plan}
-        section_slug={@section_slug}
         unit_number={LearnUnitData.numbering_index(@unit)}
         dot_href={@dot_href}
+        practice_open?={@practice_open?}
+        practice_questions={@practice_questions}
+        section={@section}
+        current_user={@current_user}
+        preview_mode={@preview_mode}
       />
 
       <.chapters_step
@@ -370,17 +382,16 @@ defmodule OliWeb.Components.Delivery.LearnUnits do
 
   attr :number, :integer, required: true
   attr :plan, :map, required: true
-  attr :section_slug, :string, required: true
   attr :unit_number, :any, required: true
   attr :dot_href, :string, default: nil
+  attr :practice_open?, :boolean, default: false
+  attr :practice_questions, :list, default: []
+  attr :section, :any, default: nil
+  attr :current_user, :any, default: nil
+  attr :preview_mode, :boolean, default: false
 
   defp diagnostic_step(assigns) do
-    assigns =
-      assign(
-        assigns,
-        :href,
-        LearnUnitData.question_bank_href(assigns.section_slug, assigns.unit_number)
-      )
+    assigns = assign(assigns, :unit_key, to_string(assigns.unit_number))
 
     ~H"""
     <.step_card
@@ -388,15 +399,59 @@ defmodule OliWeb.Components.Delivery.LearnUnits do
       kind="diagnostic"
       title="Mini Practice Diagnostic"
       data-diagnostic-state={@plan.state}
+      data-practice-open={to_string(@practice_open?)}
     >
-      <.diagnostic_body plan={@plan} href={@href} dot_href={@dot_href} />
+      <.diagnostic_body plan={@plan} dot_href={@dot_href} open?={@practice_open?} />
+      <.live_component
+        :if={@practice_open? and @section != nil}
+        module={UnitPracticeComponent}
+        id={"unit-practice-#{@unit_key}"}
+        section={@section}
+        current_user={@current_user}
+        unit={@unit_key}
+        questions={@practice_questions}
+        preview_mode={@preview_mode}
+        active={@practice_open?}
+      />
     </.step_card>
     """
   end
 
+  # Opens (or closes) the inline practice right inside Step 2.
+  attr :open?, :boolean, required: true
+  attr :label, :string, required: true
+
+  defp practice_toggle(%{open?: true} = assigns) do
+    ~H"""
+    <button
+      type="button"
+      id="learn-diagnostic-cta"
+      phx-click="close_unit_practice"
+      aria-expanded="true"
+      class={primary_button()}
+    >
+      Hide Practice
+    </button>
+    """
+  end
+
+  defp practice_toggle(assigns) do
+    ~H"""
+    <button
+      type="button"
+      id="learn-diagnostic-cta"
+      phx-click="open_unit_practice"
+      aria-expanded="false"
+      class={primary_button()}
+    >
+      {@label}
+    </button>
+    """
+  end
+
   attr :plan, :map, required: true
-  attr :href, :string, required: true
   attr :dot_href, :string, default: nil
+  attr :open?, :boolean, default: false
 
   defp diagnostic_body(%{plan: %{state: :not_started}} = assigns) do
     ~H"""
@@ -409,9 +464,7 @@ defmodule OliWeb.Components.Delivery.LearnUnits do
           Take it before the lessons: it maps your strengths and gaps, then tailors the practice for the rest of this unit.
         </p>
       </div>
-      <.link id="learn-diagnostic-cta" navigate={@href} class={primary_button()}>
-        Start Mini Practice Test
-      </.link>
+      <.practice_toggle open?={@open?} label="Start Mini Practice Test" />
     </div>
     """
   end
@@ -438,9 +491,7 @@ defmodule OliWeb.Components.Delivery.LearnUnits do
           </div>
         </div>
       </div>
-      <.link id="learn-diagnostic-cta" navigate={@href} class={primary_button()}>
-        Resume Mini Practice Test
-      </.link>
+      <.practice_toggle open?={@open?} label="Resume Mini Practice Test" />
     </div>
     """
   end
@@ -485,9 +536,7 @@ defmodule OliWeb.Components.Delivery.LearnUnits do
       </div>
 
       <div class="flex flex-wrap items-center gap-2">
-        <.link id="learn-diagnostic-cta" navigate={@href} class={primary_button()}>
-          Continue Adaptive Practice
-        </.link>
+        <.practice_toggle open?={@open?} label="Continue Adaptive Practice" />
         <.link
           :if={@dot_href}
           id="learn-diagnostic-dot"

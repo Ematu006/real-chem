@@ -491,7 +491,8 @@ defmodule OliWeb.Delivery.Student.LearnLiveUnitsTest do
 
       html = view |> element("#learn-diagnostic-cta") |> render()
       assert html =~ "Start Mini Practice Test"
-      assert html =~ "/sections/#{section.slug}/question_bank?unit=1"
+      assert html =~ ~s(phx-click="open_unit_practice")
+      refute html =~ "/question_bank"
     end
 
     test "viewing the page never creates a Question Bank row", %{
@@ -597,11 +598,89 @@ defmodule OliWeb.Delivery.Student.LearnLiveUnitsTest do
 
       cta = view |> element("#learn-diagnostic-cta") |> render()
       assert cta =~ "Continue Adaptive Practice"
-      assert cta =~ "/sections/#{section.slug}/question_bank?unit=1"
+      assert cta =~ ~s(phx-click="open_unit_practice")
 
       dot = view |> element("#learn-diagnostic-dot") |> render()
       assert dot =~ "Ask DOT About Weak Spots"
       assert dot =~ "/sections/#{section.slug}/dot"
+    end
+  end
+
+  describe "inline practice in Step 2" do
+    setup [:user_conn, :create_section, :enroll, :units_view, :enable_question_bank]
+
+    defp practice_record(user, section),
+      do: Repo.get_by(ProfileRecord, user_id: user.id, section_id: section.id)
+
+    test "the CTA opens practice inside Step 2 and Hide Practice closes it", ctx do
+      %{conn: conn, user: user, section: section} = ctx
+      {:ok, view, _html} = learn(conn, section)
+
+      refute has_element?(view, "#unit-practice-1")
+
+      view |> element("#learn-diagnostic-cta") |> render_click()
+
+      assert has_element?(
+               view,
+               "#learn-step-diagnostic #unit-practice-1[data-practice-mode='student']"
+             )
+
+      assert has_element?(view, "#unit-practice-1-phase", "Unit diagnostic")
+      assert render(view) =~ ~r/Question 1 of \d+/
+      assert has_element?(view, "#learn-diagnostic-cta", "Hide Practice")
+      assert %ProfileRecord{} = practice_record(user, section)
+
+      view |> element("#learn-diagnostic-cta") |> render_click()
+
+      refute has_element?(view, "#unit-practice-1")
+      assert has_element?(view, "#learn-step-diagnostic[data-practice-open='false']")
+    end
+
+    test "answering keeps the Step 2 overview in sync", ctx do
+      %{conn: conn, user: user, section: section} = ctx
+      {:ok, view, _html} = learn(conn, section)
+
+      view |> element("#learn-diagnostic-cta") |> render_click()
+      view |> element("#unit-practice-1-choice-choiceR") |> render_click()
+
+      # the parent re-read the snapshot: the diagnostic is now in progress, 1 answered
+      assert render(view) =~ "1/"
+
+      %ProfileRecord{session: %{"units" => %{"1" => session}}} = practice_record(user, section)
+      assert session["pos"] == 1
+      assert has_element?(view, "#learn-step-diagnostic", "In progress · 1/")
+    end
+
+    test "the Close practice button inside the card collapses Step 2 back to the overview", ctx do
+      %{conn: conn, section: section} = ctx
+      {:ok, view, _html} = learn(conn, section)
+
+      view |> element("#learn-diagnostic-cta") |> render_click()
+      view |> element("#unit-practice-1-close") |> render_click()
+
+      refute has_element?(view, "#unit-practice-1")
+      assert has_element?(view, "#learn-step-diagnostic", "Resume Mini Practice Test")
+    end
+
+    test "?practice=1 opens practice on load and switching units closes it", ctx do
+      %{conn: conn, section: section, unit_1: unit_1, unit_2: unit_2} = ctx
+      {:ok, view, _html} = learn(conn, section, unit: unit_1.resource_id, practice: 1)
+
+      assert has_element?(view, "#learn-step-diagnostic #unit-practice-1")
+
+      view |> element("#learn-unit-tile-#{unit_2.resource_id}") |> render_click()
+      refute has_element?(view, "#unit-practice-1")
+
+      view |> element("#learn-unit-tile-#{unit_1.resource_id}") |> render_click()
+      refute has_element?(view, "#unit-practice-1")
+      assert has_element?(view, "#learn-step-diagnostic[data-practice-open='false']")
+    end
+
+    test "?practice=1 on a unit without questions opens nothing", ctx do
+      %{conn: conn, section: section, unit_2: unit_2} = ctx
+      {:ok, view, _html} = learn(conn, section, unit: unit_2.resource_id, practice: 1)
+
+      refute has_element?(view, "[id^='unit-practice-']")
     end
   end
 
@@ -615,6 +694,13 @@ defmodule OliWeb.Delivery.Student.LearnLiveUnitsTest do
       assert step_order(view) == ["intro", "chapters", "checkpoint"]
       refute has_element?(view, "[data-diagnostic-status]")
       refute has_element?(view, "#learn-diagnostic-cta")
+    end
+
+    test "?practice=1 opens nothing", ctx do
+      %{conn: conn, section: section} = ctx
+      {:ok, view, _html} = learn(conn, section, practice: 1)
+
+      refute has_element?(view, "[id^='unit-practice-']")
     end
   end
 end

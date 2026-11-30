@@ -106,7 +106,10 @@ defmodule OliWeb.Delivery.Student.LearnLive do
           units_expanded: MapSet.new(),
           appendices_open?: false,
           qb_questions_by_unit: nil,
-          units_view: nil
+          units_view: nil,
+          # Step 2's inline Question Bank practice and the selected unit's full questions
+          inline_practice_open?: false,
+          inline_practice_questions: []
         )
         |> stream_configure(:units, dom_id: &"node-#{&1["uuid"]}")
         |> stream_configure(:unit_resource_ids, dom_id: &"unit_resource_ids-#{&1["uuid"]}")
@@ -197,8 +200,44 @@ defmodule OliWeb.Delivery.Student.LearnLive do
        appendices_open?: selection.appendices_open? or socket.assigns.appendices_open?
      )
      |> assign_units_view(full_hierarchy)
+     |> assign_inline_practice(params)
      |> maybe_scroll_to_units_target(params["target_resource_id"], selection)}
   end
+
+  # `?practice=1` opens Step 2's inline practice for the selected unit. Any other patch,
+  # including switching units, starts with it closed.
+  defp assign_inline_practice(socket, params) do
+    case params["practice"] == "1" and practice_available?(socket) do
+      true -> open_inline_practice(socket)
+      false -> assign(socket, inline_practice_open?: false, inline_practice_questions: [])
+    end
+  end
+
+  # Practice only exists for a selected unit whose Step 2 is shown (Question Bank on, with
+  # questions mapped to the unit).
+  defp practice_available?(%{assigns: %{units_view: %{plan: plan}}}), do: plan != nil
+  defp practice_available?(_socket), do: false
+
+  # The full questions are only needed once practice opens, so they load here, not on mount.
+  defp open_inline_practice(socket) do
+    questions =
+      socket.assigns.section
+      |> QuestionBank.questions_by_unit()
+      |> Map.get(socket.assigns.units_view.plan.unit, [])
+
+    assign(socket, inline_practice_open?: true, inline_practice_questions: questions)
+  end
+
+  defp close_inline_practice(socket) do
+    socket
+    |> assign(inline_practice_open?: false, inline_practice_questions: [])
+    |> refresh_units_view()
+  end
+
+  defp refresh_units_view(%{assigns: %{selected_view: :units}} = socket),
+    do: assign_units_view(socket, get_full_hierarchy(socket.assigns.section, :units, nil))
+
+  defp refresh_units_view(socket), do: socket
 
   # Marks visited/completed pages with the student's metrics and assembles what the Units
   # view renders. Called again when the async metrics arrive.
@@ -798,6 +837,18 @@ defmodule OliWeb.Delivery.Student.LearnLive do
       _ ->
         {:noreply, socket}
     end
+  end
+
+  # Step 2: the Question Bank runs inline, inside the unit breakdown, without leaving Learn.
+  def handle_event("open_unit_practice", _params, socket) do
+    case practice_available?(socket) do
+      true -> {:noreply, open_inline_practice(socket)}
+      false -> {:noreply, socket}
+    end
+  end
+
+  def handle_event("close_unit_practice", _params, socket) do
+    {:noreply, close_inline_practice(socket)}
   end
 
   def handle_event("toggle_appendices", _params, socket) do
@@ -1467,6 +1518,16 @@ defmodule OliWeb.Delivery.Student.LearnLive do
      })}
   end
 
+  # The inline practice recorded something: re-read the read-only Question Bank snapshot so
+  # the unit banner status and Step 2's overview follow along.
+  def handle_info({:question_bank_updated, _unit}, socket) do
+    {:noreply, refresh_units_view(socket)}
+  end
+
+  def handle_info({:question_bank_closed, _unit}, socket) do
+    {:noreply, close_inline_practice(socket)}
+  end
+
   # needed to ignore results of Task invocation
   def handle_info(_, socket), do: {:noreply, socket}
 
@@ -1762,6 +1823,7 @@ defmodule OliWeb.Delivery.Student.LearnLive do
       |> assign(:lesson_href, units_lesson_href(assigns))
       |> assign(:due_date_for, units_due_date_for(assigns))
       |> assign(:dot_href, units_dot_href(assigns))
+      |> assign(:practice_preview?, assigns[:preview_mode] == true)
 
     ~H"""
     <div id="student_learn" class="w-full pb-8" phx-hook="Scroller">
@@ -1789,6 +1851,11 @@ defmodule OliWeb.Delivery.Student.LearnLive do
         scores={@student_raw_avg_score_per_page_id}
         expanded={@units_expanded}
         dot_href={@dot_href}
+        practice_open?={@inline_practice_open?}
+        practice_questions={@inline_practice_questions}
+        section={@section}
+        current_user={@current_user}
+        preview_mode={@practice_preview?}
       />
 
       <LearnUnits.appendices_section

@@ -241,13 +241,14 @@ defmodule OliWeb.Components.Delivery.LearnUnitsTest do
   end
 
   describe "step 2 mini practice diagnostic" do
-    test "not started explains the test and links to the unit's Question Bank" do
+    test "not started explains the test and opens practice inline" do
       html = render_breakdown(qb: qb(Profile.new()))
 
       assert text(html, "#learn-step-diagnostic h3") == "2-question mini diagnostic"
       assert text(html, "#learn-step-diagnostic") =~ "strengths and gaps"
       assert text(html, "#learn-diagnostic-cta") =~ "Start Mini Practice Test"
-      assert present?(html, "#learn-diagnostic-cta[href='/sections/chem/question_bank?unit=1']")
+      assert present?(html, "#learn-diagnostic-cta[phx-click='open_unit_practice']")
+      refute html =~ "/question_bank"
     end
 
     test "in progress shows answered over total and resumes" do
@@ -257,7 +258,8 @@ defmodule OliWeb.Components.Delivery.LearnUnitsTest do
       assert text(html, "#learn-step-diagnostic h3") =~ "In progress · 3/4 answered"
       assert present?(html, "#learn-step-diagnostic [role='progressbar'][aria-valuenow='3']")
       assert text(html, "#learn-diagnostic-cta") =~ "Resume Mini Practice Test"
-      assert present?(html, "#learn-diagnostic-cta[href='/sections/chem/question_bank?unit=1']")
+      assert present?(html, "#learn-diagnostic-cta[phx-click='open_unit_practice']")
+      refute html =~ "/question_bank"
     end
 
     test "completed shows the score, the unit outlook and both CTAs" do
@@ -291,7 +293,8 @@ defmodule OliWeb.Components.Delivery.LearnUnitsTest do
       assert text(html, "#learn-strong-concepts") =~ "B"
       assert text(html, "#learn-step-diagnostic") =~ "How the rest of this unit goes"
       assert text(html, "#learn-diagnostic-cta") =~ "Continue Adaptive Practice"
-      assert present?(html, "#learn-diagnostic-cta[href='/sections/chem/question_bank?unit=1']")
+      assert present?(html, "#learn-diagnostic-cta[phx-click='open_unit_practice']")
+      refute html =~ "/question_bank"
       assert text(html, "#learn-diagnostic-dot") =~ "Ask DOT About Weak Spots"
       assert present?(html, "#learn-diagnostic-dot[href='/sections/chem/dot']")
     end

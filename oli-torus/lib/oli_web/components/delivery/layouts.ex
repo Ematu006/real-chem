@@ -762,7 +762,6 @@ defmodule OliWeb.Components.Delivery.Layouts do
     assigns =
       assigns
       |> assign(:show_notes?, assigns.notes_enabled || assigns.discussions_enabled)
-      |> assign(:show_question_bank?, Oli.QuestionBank.enabled?())
       |> assign(
         :show_more?,
         assigns.notes_enabled || assigns.discussions_enabled ||
@@ -833,27 +832,6 @@ defmodule OliWeb.Components.Delivery.Layouts do
       >
         <:icon><Icons.assignments is_active={@active_tab == :assignments} /></:icon>
         <:text>Assignments</:text>
-      </.nav_link>
-
-      <.nav_link
-        :if={@show_question_bank?}
-        id={"#{@platform}_question_bank_nav_link"}
-        href={
-          path_for(
-            :question_bank,
-            @section,
-            @preview_mode,
-            @sidebar_expanded,
-            @instructor_preview_return
-          )
-        }
-        is_active={@active_tab == :question_bank}
-        sidebar_expanded={@sidebar_expanded}
-        aria_label="Question Bank"
-        accent
-      >
-        <:icon><Icons.practice is_active={@active_tab == :question_bank} /></:icon>
-        <:text>Question Bank</:text>
       </.nav_link>
 
       <.nav_link
@@ -1117,20 +1095,6 @@ defmodule OliWeb.Components.Delivery.Layouts do
 
   defp path_for(:practice, _section, _preview_mode, _sidebar_expanded, _preview_return) do
     "#"
-  end
-
-  defp path_for(
-         :question_bank,
-         %Section{slug: section_slug},
-         preview_mode,
-         sidebar_expanded,
-         preview_return
-       ) do
-    if preview_mode do
-      ~p"/sections/#{section_slug}/preview/question_bank?#{preview_shell_params(sidebar_expanded, preview_return)}"
-    else
-      ~p"/sections/#{section_slug}/question_bank?#{%{sidebar_expanded: sidebar_expanded}}"
-    end
   end
 
   defp path_for(_, _, _, _, _), do: "#"
