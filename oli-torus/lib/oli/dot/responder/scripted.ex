@@ -93,7 +93,8 @@ defmodule Oli.Dot.Responder.Scripted do
 
   defp profile_intro(_topic, _profile, _level), do: nil
 
-  defp visual_tip(%{visual_tip: tip}, profile, level) when level < @max_level and not is_nil(tip) do
+  defp visual_tip(%{visual_tip: tip}, profile, level)
+       when level < @max_level and not is_nil(tip) do
     if StudentProfile.learns?(profile, "visual"), do: "Visual tip: " <> tip, else: nil
   end
 
@@ -101,8 +102,11 @@ defmodule Oli.Dot.Responder.Scripted do
 
   defp practice_intro(topic, profile) do
     case entry_for(profile, topic) do
-      nil -> "Here's a fresh problem to try. Work it out, then open the answer to check."
-      _ -> "Here's a new problem written around the spots you've been missing. Work it out, then open the answer to check."
+      nil ->
+        "Here's a fresh problem to try. Work it out, then open the answer to check."
+
+      _ ->
+        "Here's a new problem written around the spots you've been missing. Work it out, then open the answer to check."
     end
   end
 
@@ -162,7 +166,8 @@ defmodule Oli.Dot.Responder.Scripted do
   defp greeting_regex, do: ~r/^\s*(hi|hello|hey|yo|good (morning|afternoon|evening))\b/i
 
   defp follow_up_regex,
-    do: ~r/stuck|hint|\bmore\b|\bhelp\b|hmm|don'?t (get|understand)|confus|\bwhy\b|\bnext\b|\bokay\b|\bok\b/i
+    do:
+      ~r/stuck|hint|\bmore\b|\bhelp\b|hmm|don'?t (get|understand)|confus|\bwhy\b|\bnext\b|\bokay\b|\bok\b/i
 
   defp full_steps_regex,
     do:
@@ -174,7 +179,8 @@ defmodule Oli.Dot.Responder.Scripted do
     [
       %{
         id: "mechanism",
-        match: ~r/mechanism|\bsn[12]\b|\be[12]\b|nucleophil|electrophil|carbocation|arrow.?push|leaving group/i,
+        match:
+          ~r/mechanism|\bsn[12]\b|\be[12]\b|nucleophil|electrophil|carbocation|arrow.?push|leaving group/i,
         ladder?: true,
         visual_tip:
           "redraw the substrate and put a small box around the carbon being attacked, then trace each curved arrow from electrons to where they end up.",
@@ -208,19 +214,17 @@ defmodule Oli.Dot.Responder.Scripted do
           """
         ],
         practice: %{
-          prompt:
-            ~S"""
-            Decide whether each reaction goes by \(\text{S}_\text{N}1\) or \(\text{S}_\text{N}2\) and draw the arrow-pushing:
+          prompt: ~S"""
+          Decide whether each reaction goes by \(\text{S}_\text{N}1\) or \(\text{S}_\text{N}2\) and draw the arrow-pushing:
 
-            a) \(\ce{(CH3)3C-Br}\) in water
-            b) \(\ce{CH3CH2-Br}\) with \(\ce{NaOH}\)
-            """,
-          answer:
-            ~S"""
-            a) \(\text{S}_\text{N}1\): tertiary substrate, carbocation intermediate, two or more steps.
+          a) \(\ce{(CH3)3C-Br}\) in water
+          b) \(\ce{CH3CH2-Br}\) with \(\ce{NaOH}\)
+          """,
+          answer: ~S"""
+          a) \(\text{S}_\text{N}1\): tertiary substrate, carbocation intermediate, two or more steps.
 
-            b) \(\text{S}_\text{N}2\): primary substrate, strong nucleophile, one concerted backside attack.
-            """
+          b) \(\text{S}_\text{N}2\): primary substrate, strong nucleophile, one concerted backside attack.
+          """
         }
       },
       %{
@@ -252,7 +256,8 @@ defmodule Oli.Dot.Responder.Scripted do
         ],
         practice: %{
           prompt: ~S"Balance \(\ce{C4H10 + O2 -> CO2 + H2O}\).",
-          answer: ~S"\(\ce{2C4H10 + 13O2 -> 8CO2 + 10H2O}\) (the half-integer \(6.5\ \ce{O2}\) is doubled to clear the fraction)."
+          answer:
+            ~S"\(\ce{2C4H10 + 13O2 -> 8CO2 + 10H2O}\) (the half-integer \(6.5\ \ce{O2}\) is doubled to clear the fraction)."
         }
       },
       %{
@@ -317,13 +322,16 @@ defmodule Oli.Dot.Responder.Scripted do
           """
         ],
         practice: %{
-          prompt: ~S"A gas occupies 6.00 L at 2.00 atm. What volume does it occupy at 4.00 atm (same \(T\) and \(n\))?",
-          answer: ~S"Boyle's law: \(P_1V_1 = P_2V_2\), so \(V_2 = (2.00)(6.00) / 4.00 = \) **3.00 L**."
+          prompt:
+            ~S"A gas occupies 6.00 L at 2.00 atm. What volume does it occupy at 4.00 atm (same \(T\) and \(n\))?",
+          answer:
+            ~S"Boyle's law: \(P_1V_1 = P_2V_2\), so \(V_2 = (2.00)(6.00) / 4.00 = \) **3.00 L**."
         }
       },
       %{
         id: "periodic_table",
-        match: ~r/periodic|electronegativ|atomic radius|ionization|\btrends?\b|valence|effective nuclear/i,
+        match:
+          ~r/periodic|electronegativ|atomic radius|ionization|\btrends?\b|valence|effective nuclear/i,
         ladder?: true,
         visual_tip:
           "draw a blank periodic table and add two arrows, one across a period and one down a group, for each trend you study.",

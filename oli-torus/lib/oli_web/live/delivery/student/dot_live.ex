@@ -188,7 +188,8 @@ defmodule OliWeb.Delivery.Student.DotLive do
        )
        |> refresh_conversations()}
     else
-      _ -> {:noreply, put_flash(socket, :error, "DOT couldn't send that message. Please try again.")}
+      _ ->
+        {:noreply, put_flash(socket, :error, "DOT couldn't send that message. Please try again.")}
     end
   end
 
@@ -613,8 +614,8 @@ defmodule OliWeb.Delivery.Student.DotLive do
 
   # External URLs open in a new tab; app routes (leading "/") navigate in place.
   # Anything else is shown as plain text rather than rendered as a link.
-  defp problem_link(%{item: %{"href" => "https://" <> _}} = assigns), do: external_link(assigns)
-  defp problem_link(%{item: %{"href" => "http://" <> _}} = assigns), do: external_link(assigns)
+  defp problem_link(%{item: %{"href" => "https://" <> _}} = assigns), do: new_tab_link(assigns)
+  defp problem_link(%{item: %{"href" => "http://" <> _}} = assigns), do: new_tab_link(assigns)
 
   defp problem_link(%{item: %{"href" => "/" <> _}} = assigns) do
     ~H"""
@@ -628,7 +629,7 @@ defmodule OliWeb.Delivery.Student.DotLive do
     """
   end
 
-  defp external_link(assigns) do
+  defp new_tab_link(assigns) do
     ~H"""
     <.link href={@item["href"]} target="_blank" rel="noopener noreferrer" class={link_class()}>
       {@item["title"]}

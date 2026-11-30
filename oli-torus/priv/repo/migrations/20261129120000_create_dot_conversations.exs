@@ -16,10 +16,12 @@ defmodule Oli.Repo.Migrations.CreateDotConversations do
       add :conversation_id, references(:dot_conversations, on_delete: :delete_all), null: false
       add :role, :string, null: false
       add :content, :text, null: false, default: ""
+
       # structured extras rendered under the message (problem links, practice problems, attachments)
       add :blocks, {:array, :map}, null: false, default: []
       # responder bookkeeping (topic, hint level) so the Socratic hint ladder survives reloads
       add :meta, :map, null: false, default: %{}
+
       # snapshot of the student profile used for this reply, so profiles and responses can be compared later
       add :profile_snapshot, :map
 

@@ -789,9 +789,7 @@ defmodule OliWeb.Components.Delivery.Layouts do
 
       <.nav_link
         id={"#{@platform}_dot_nav_link"}
-        href={
-          path_for(:dot, @section, @preview_mode, @sidebar_expanded, @instructor_preview_return)
-        }
+        href={path_for(:dot, @section, @preview_mode, @sidebar_expanded, @instructor_preview_return)}
         is_active={@active_tab == :dot}
         sidebar_expanded={@sidebar_expanded}
         aria_label="DOT"

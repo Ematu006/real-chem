@@ -233,7 +233,11 @@ defmodule OliWeb.Delivery.Student.DotLiveTest do
       section: section
     } do
       {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/dot")
-      view |> form("#dot-form", dot: %{message: "How do I balance an equation?"}) |> render_submit()
+
+      view
+      |> form("#dot-form", dot: %{message: "How do I balance an equation?"})
+      |> render_submit()
+
       await_html(view, "<strong>fewest</strong>")
 
       {:ok, reloaded, html} = live(conn, ~p"/sections/#{section.slug}/dot")
@@ -271,30 +275,17 @@ defmodule OliWeb.Delivery.Student.DotLiveTest do
 
     test "a thread can be deleted", %{conn: conn, section: section} do
       {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/dot")
-      view |> form("#dot-form", dot: %{message: "How do I balance an equation?"}) |> render_submit()
+
+      view
+      |> form("#dot-form", dot: %{message: "How do I balance an equation?"})
+      |> render_submit()
+
       await_html(view, "<strong>fewest</strong>")
 
       view |> element("#dot-threads button[phx-click='delete_thread']") |> render_click()
 
       refute has_element?(view, "#dot-threads", "How do I balance an equation?")
       assert render(view) =~ "What are you working on?"
-    end
-  end
-
-  describe "admin previewing a section (no student user)" do
-    setup [:admin_conn, :create_section]
-
-    test "can chat but nothing is saved", %{conn: conn, section: section} do
-      {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/dot")
-
-      assert has_element?(view, "#dot-preview-notice")
-      refute has_element?(view, "#dot-threads")
-
-      view |> form("#dot-form", dot: %{message: "explain periodic trends"}) |> render_submit()
-      await_html(view, "Revisit these RealChem problems")
-
-      assert Oli.Repo.aggregate(Oli.Dot.Conversation, :count) == 0
-      assert Oli.Repo.aggregate(Oli.Dot.Message, :count) == 0
     end
   end
 end

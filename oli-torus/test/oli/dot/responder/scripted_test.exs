@@ -18,7 +18,12 @@ defmodule Oli.Dot.Responder.ScriptedTest do
           }
         ]
 
-    %StudentProfile{user_id: 1, cluster_key: "test", learning_style: style, struggling: struggling}
+    %StudentProfile{
+      user_id: 1,
+      cluster_key: "test",
+      learning_style: style,
+      struggling: struggling
+    }
   end
 
   defp context(overrides \\ %{}) do
@@ -51,7 +56,9 @@ defmodule Oli.Dot.Responder.ScriptedTest do
 
     test "greets and falls back" do
       assert {:ok, %{topic: "greeting"}} = Scripted.respond("hello", context())
-      assert {:ok, %{topic: "general", hint_level: 1}} = Scripted.respond("tell me a joke", context())
+
+      assert {:ok, %{topic: "general", hint_level: 1}} =
+               Scripted.respond("tell me a joke", context())
     end
 
     test "an attached image is treated as a mechanism question" do
@@ -73,17 +80,26 @@ defmodule Oli.Dot.Responder.ScriptedTest do
 
     test "advances while the student stays on the same topic" do
       assert {:ok, %{hint_level: 2}} =
-               Scripted.respond("explain periodic trends", context(%{last_topic: "periodic_table", last_level: 1}))
+               Scripted.respond(
+                 "explain periodic trends",
+                 context(%{last_topic: "periodic_table", last_level: 1})
+               )
 
       assert {:ok, %{hint_level: 3, text: text}} =
-               Scripted.respond("explain periodic trends", context(%{last_topic: "periodic_table", last_level: 2}))
+               Scripted.respond(
+                 "explain periodic trends",
+                 context(%{last_topic: "periodic_table", last_level: 2})
+               )
 
       assert text =~ "Worked example"
     end
 
     test "never goes past the full-steps rung" do
       assert {:ok, %{hint_level: 3}} =
-               Scripted.respond("periodic trends again", context(%{last_topic: "periodic_table", last_level: 3}))
+               Scripted.respond(
+                 "periodic trends again",
+                 context(%{last_topic: "periodic_table", last_level: 3})
+               )
     end
 
     test "jumps straight to full steps when asked" do
@@ -128,7 +144,9 @@ defmodule Oli.Dot.Responder.ScriptedTest do
       assert {:ok, %{text: early}} = Scripted.respond("periodic trends", context())
       assert early =~ "Visual tip"
 
-      assert {:ok, %{text: full}} = Scripted.respond("show me the full steps for periodic trends", context())
+      assert {:ok, %{text: full}} =
+               Scripted.respond("show me the full steps for periodic trends", context())
+
       refute full =~ "Visual tip"
 
       no_visual = context(%{profile: profile(nil, ["worked_examples"])})
@@ -162,7 +180,10 @@ defmodule Oli.Dot.Responder.ScriptedTest do
 
     test "uses the previous topic when none is named" do
       assert {:ok, %{topic: "stoichiometry", blocks: blocks}} =
-               Scripted.respond("give me another problem", context(%{last_topic: "stoichiometry", last_level: 2}))
+               Scripted.respond(
+                 "give me another problem",
+                 context(%{last_topic: "stoichiometry", last_level: 2})
+               )
 
       assert Enum.any?(blocks, &(&1["type"] == "practice_problem"))
     end

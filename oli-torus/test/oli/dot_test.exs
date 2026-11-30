@@ -10,7 +10,9 @@ defmodule Oli.DotTest do
   end
 
   test "creates a conversation titled from the first message", %{user: user, section: section} do
-    {:ok, conversation} = Dot.create_conversation(user.id, section.id, "  Why does   radius shrink?  ")
+    {:ok, conversation} =
+      Dot.create_conversation(user.id, section.id, "  Why does   radius shrink?  ")
+
     assert conversation.title == "Why does radius shrink?"
   end
 
