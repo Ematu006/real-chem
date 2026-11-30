@@ -27,6 +27,15 @@ questions removed from a bank are retired.
 
 Stdlib only; needs ssh and rsync access to the server (docker group). Remote
 commands run under `bash -s`, since mojave's login shell is tcsh.
+
+Local Docker mode (--local, or TORUS_LOCAL=1): the same steps against a Torus
+stack running in Docker on this machine (server/windows/start.ps1), with no
+ssh or rsync. Needs TORUS_PROJECT, the local project's slug (seed_local.py
+sets it):
+
+    TORUS_PROJECT=<slug> python torus_push.py --local --publish "Question banks"
+
+The mojave/ssh path above is unchanged.
 """
 
 import argparse
@@ -45,6 +54,9 @@ DEPLOY = "~/mirror/apps/Torus/deploy"
 CONTAINER = "torus-app-1"
 PROJECT = os.environ.get("TORUS_PROJECT", "organic_chemistry_mcmurry_open_fbn2j")
 STAGE = os.path.expanduser("~/.cache/torus-courses/question-banks-stage")
+# Local Docker mode: compose files live in ../server (Windows override on top).
+SERVER_DIR = os.path.join(os.path.dirname(HERE), "server")
+LOCAL_COMPOSE = ["docker", "compose", "-f", "docker-compose.yml", "-f", "docker-compose.windows.yml"]
 # Banks built before toruspack.MEDIA_BASE became site-relative carry this
 # absolute prefix; stage() rewrites it so old builds push correctly anywhere.
 OLD_MEDIA_PREFIX = "https://cloudcoresolutions.tail57db3f.ts.net:10000/torus-media/"
@@ -76,7 +88,7 @@ def stage(paths):
         shutil.rmtree(STAGE)
     folders = []
     for path in paths:
-        with open(path) as fh:
+        with open(path, encoding="utf-8") as fh:
             push = json.load(fh)
         folder = push["bank"]["folder"]
         dest = os.path.join(STAGE, folder)
@@ -97,6 +109,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("folders", nargs="*", help="build folders to search (default: all)")
     ap.add_argument("--publish", metavar="MESSAGE", help="publish the project afterwards")
+    ap.add_argument("--local", action="store_true",
+                    default=os.environ.get("TORUS_LOCAL") == "1",
+                    help="push into the Torus running in local Docker instead of over ssh")
     args = ap.parse_args()
 
     paths = find_banks(args.folders)
@@ -104,6 +119,9 @@ def main():
         sys.exit("no torus/bank.json found: run the bank's build script first")
     print(f"{len(paths)} bank(s) for project {PROJECT}")
     folders = stage(paths)
+
+    if args.local:
+        return push_local(folders, args)
 
     # 1. bank.json + images into the organized tree on the server
     ssh(f"mkdir -p {TREE}")
@@ -144,6 +162,57 @@ def main():
         f"tar -C {TREE} -cf - {files} | docker exec -i {CONTAINER} tar -C /tmp/qb -xf -; "
         f"docker compose exec -T app bin/oli rpc {shlex.quote(expr)} 2>&1 | grep -v RELEASE_NODE || true; "
         f"docker exec -u root {CONTAINER} rm -rf /tmp/qb; rm -f ~/.cache/torus-push/torus_qb_sync.exs ~/.cache/torus-push/torus_layout.exs ~/.cache/torus-push/layout.json")
+
+
+def push_local(folders, args):
+    """The same four steps as main(), against the local Docker stack."""
+    if "TORUS_PROJECT" not in os.environ:
+        sys.exit("--local needs TORUS_PROJECT=<slug of the local project> (seed_local.py sets it)")
+
+    def compose(*a, **kw):
+        print("$ docker compose", *a)
+        return subprocess.run([*LOCAL_COMPOSE, *a], cwd=SERVER_DIR, check=True, **kw)
+
+    def docker(*a, **kw):
+        print("$ docker", *a)
+        return subprocess.run(["docker", *a], check=True, **kw)
+
+    # 1. images into the media bucket, same paths as on the server
+    compose("run", "--rm", "-T", "--no-deps", "-v", f"{STAGE}:/src:ro",
+            "--entrypoint", "aws", "storage-init", "--endpoint-url", "http://storage:9000",
+            "s3", "sync", "/src", "s3://torus-media/media/chem-8c-question-banks",
+            "--exclude", "*", "--include", "*/images/*", "--only-show-errors")
+
+    # 2. the course layout, from every bank built so far (not just these)
+    layout = build_layout(find_banks([]))
+    with open(os.path.join(STAGE, "layout.json"), "w", encoding="utf-8") as fh:
+        json.dump(layout, fh, ensure_ascii=False)
+
+    # 3. banks, scripts and layout into the container's private /tmp/qb
+    docker("exec", "-u", "root", CONTAINER, "rm", "-rf", "/tmp/qb")
+    docker("exec", CONTAINER, "mkdir", "-p", "/tmp/qb")
+    for f in folders:
+        docker("exec", CONTAINER, "mkdir", "-p", f"/tmp/qb/{f}")
+        docker("cp", os.path.join(STAGE, f, "bank.json"), f"{CONTAINER}:/tmp/qb/{f}/bank.json")
+    for name in ("torus_qb_sync.exs", "torus_layout.exs"):
+        docker("cp", os.path.join(HERE, name), f"{CONTAINER}:/tmp/qb/{name}")
+    docker("cp", os.path.join(STAGE, "layout.json"), f"{CONTAINER}:/tmp/qb/layout.json")
+
+    # 4. inside Torus: sync the questions, then lay out the course
+    in_container = [f"/tmp/qb/{f}/bank.json" for f in folders]
+    expr = (f'Code.eval_file("/tmp/qb/torus_qb_sync.exs"); Code.eval_file("/tmp/qb/torus_layout.exs"); '
+            f'TorusQB.sync({json.dumps(PROJECT)}, {json.dumps(in_container)}); '
+            f'TorusLayout.apply({json.dumps(PROJECT)}, "/tmp/qb/layout.json")')
+    if args.publish:
+        expr += (f'; a = Oli.Accounts.get_author_by_email(System.get_env("ADMIN_EMAIL")); '
+                 f'{{:ok, _}} = Oli.Publishing.publish_project(Oli.Authoring.Course.get_project_by_slug('
+                 f'{json.dumps(PROJECT)}), {json.dumps(args.publish)}, a.id); IO.puts("published")')
+    else:
+        expr += '; IO.puts("not published: course sections see these changes after the next publish")'
+    try:
+        compose("exec", "-T", "app", "bin/oli", "rpc", expr)
+    finally:
+        subprocess.run(["docker", "exec", "-u", "root", CONTAINER, "rm", "-rf", "/tmp/qb"])
 
 
 def build_layout(paths):
