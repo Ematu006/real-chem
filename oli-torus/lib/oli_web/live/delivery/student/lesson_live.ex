@@ -54,8 +54,6 @@ defmodule OliWeb.Delivery.Student.LessonLive do
     current_user: {[:id, :name, :email, :sub], %User{}}
   }
 
-  @default_selected_view :gallery
-
   @decorate transaction_event()
   def mount(params, _session, %{assigns: %{view: :practice_page}} = socket) do
     socket = assign_assistant_available(socket)
@@ -2162,11 +2160,13 @@ defmodule OliWeb.Delivery.Student.LessonLive do
 
   defp get_selected_view(params) do
     case params["selected_view"] do
-      nil -> @default_selected_view
-      view when view not in ~w(gallery outline) -> @default_selected_view
+      nil -> default_selected_view()
+      view when view not in ~w(units gallery outline) -> default_selected_view()
       view -> String.to_existing_atom(view)
     end
   end
+
+  defp default_selected_view, do: Application.get_env(:oli, :learn_default_view, :units)
 
   defp possibly_fire_page_trigger(section, page) do
     case page do

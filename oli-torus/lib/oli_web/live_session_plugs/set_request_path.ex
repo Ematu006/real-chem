@@ -12,8 +12,10 @@ defmodule OliWeb.LiveSessionPlugs.SetRequestPath do
   def on_mount(:default, params, _session, socket) do
     section_slug = socket.assigns.section.slug
 
+    default_view = Application.get_env(:oli, :learn_default_view, :units) |> Atom.to_string()
+
     selected_view =
-      if params["selected_view"] in [nil, ""], do: "gallery", else: params["selected_view"]
+      if params["selected_view"] in [nil, ""], do: default_view, else: params["selected_view"]
 
     request_path =
       case params["request_path"] do
