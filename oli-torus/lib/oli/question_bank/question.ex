@@ -49,6 +49,20 @@ defmodule Oli.QuestionBank.Question do
     end
   end
 
+  @doc """
+  The concepts that belong to `unit` (a string like `"3"`), from the question
+  map. Used to keep a unit's recommendation about that unit's own concepts.
+  """
+  @spec concepts_for_unit(String.t(), map) :: MapSet.t(String.t())
+  def concepts_for_unit(unit, map \\ question_map()) do
+    unit = to_string(unit)
+
+    for {_key, %{"unit" => u, "concept" => concept}} <- map["questions"],
+        to_string(u) == unit,
+        into: MapSet.new(),
+        do: concept
+  end
+
   @doc "Unit number (as a string) => unit title."
   @spec unit_titles() :: %{String.t() => String.t()}
   def unit_titles, do: question_map()["units"]

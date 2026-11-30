@@ -7,13 +7,13 @@ defmodule Oli.QuestionBankTest do
   alias Oli.QuestionBank.{Question, Response}
   alias Oli.Repo
 
-  defp build_questions do
+  defp build_questions(unit \\ "1") do
     for c <- ~w(a b c d), i <- 1..3 do
       %Question{
-        id: "qb:bank_#{c}:q#{i}",
+        id: "qb:bank_#{c}:u#{unit}q#{i}",
         resource_id: i,
-        concept: "bank_#{c}",
-        unit: "1",
+        concept: "bank_#{c}#{unit}",
+        unit: unit,
         kind: "concept",
         stem: [],
         choices: [%{id: "right", content: []}, %{id: "wrong", content: []}],
@@ -61,7 +61,7 @@ defmodule Oli.QuestionBankTest do
       |> Enum.uniq()
       |> Enum.sort()
 
-    assert concepts == ~w(bank_a bank_b bank_c bank_d)
+    assert concepts == ~w(bank_a1 bank_b1 bank_c1 bank_d1)
   end
 
   test "starting again resumes the same set instead of rebuilding it", ctx do
@@ -75,7 +75,7 @@ defmodule Oli.QuestionBankTest do
 
     _ =
       answer_all(ctx.user, ctx.section, session, ctx.questions, fn q ->
-        if q.concept == "bank_a", do: "wrong", else: "right"
+        if q.concept == "bank_a1", do: "wrong", else: "right"
       end)
 
     {profile, _session} = QuestionBank.get_state(ctx.user.id, ctx.section.id)
@@ -84,7 +84,7 @@ defmodule Oli.QuestionBankTest do
     assert profile.unit_history["1"]["diagnostic"] < 1.0
     assert profile.answered == 10
     assert Repo.aggregate(Response, :count) == 10
-    assert profile.concepts["bank_a"].seen > 0
+    assert profile.concepts["bank_a1"].seen > 0
   end
 
   test "practice sets follow the profile after the diagnostic", ctx do
@@ -92,7 +92,7 @@ defmodule Oli.QuestionBankTest do
 
     _ =
       answer_all(ctx.user, ctx.section, session, ctx.questions, fn q ->
-        if q.concept == "bank_a", do: "wrong", else: "right"
+        if q.concept == "bank_a1", do: "wrong", else: "right"
       end)
 
     {_profile, set} = QuestionBank.next_set(ctx.user.id, ctx.section.id, "1", ctx.questions)
@@ -132,6 +132,39 @@ defmodule Oli.QuestionBankTest do
 
     {theirs, _} = QuestionBank.get_state(other.id, ctx.section.id)
     assert theirs.answered == 0
+  end
+
+  test "each unit keeps its own in-progress set", ctx do
+    unit_2 = build_questions("2")
+
+    {_, first} = QuestionBank.start_unit(ctx.user.id, ctx.section.id, "1", ctx.questions)
+    key = QuestionBank.current_key(first)
+    question = Enum.find(ctx.questions, &(&1.id == key))
+    {:ok, _} = QuestionBank.answer(ctx.user.id, ctx.section.id, "1", question, "right")
+
+    # Back out mid-diagnostic and open another unit.
+    {_, second} = QuestionBank.start_unit(ctx.user.id, ctx.section.id, "2", unit_2)
+    assert second["unit"] == "2"
+
+    # Unit 1 is exactly where it was left.
+    {_, resumed} = QuestionBank.get_state(ctx.user.id, ctx.section.id, "1")
+    assert resumed["pos"] == 1
+    assert resumed["queue"] == first["queue"]
+
+    {_, again} = QuestionBank.start_unit(ctx.user.id, ctx.section.id, "1", ctx.questions)
+    assert again["queue"] == first["queue"]
+    assert again["pos"] == 1
+  end
+
+  test "an answer for the wrong unit's set is rejected", ctx do
+    unit_2 = build_questions("2")
+    {_, _} = QuestionBank.start_unit(ctx.user.id, ctx.section.id, "1", ctx.questions)
+    {_, _} = QuestionBank.start_unit(ctx.user.id, ctx.section.id, "2", unit_2)
+
+    other_unit_question = hd(unit_2)
+
+    assert {:error, :not_current_question} =
+             QuestionBank.answer(ctx.user.id, ctx.section.id, "1", other_unit_question, "right")
   end
 
   test "enabled?/0 is false unless switched on" do

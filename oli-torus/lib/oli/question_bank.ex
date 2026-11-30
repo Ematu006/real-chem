@@ -25,7 +25,17 @@ defmodule Oli.QuestionBank do
 
   alias Oli.Delivery.Sections.Section
   alias Oli.Publishing.DeliveryResolver
-  alias Oli.QuestionBank.{Advisor, Profile, ProfileRecord, Question, Response, Selector}
+
+  alias Oli.QuestionBank.{
+    Advisor,
+    Profile,
+    ProfileRecord,
+    Question,
+    Response,
+    Selector,
+    Sessions
+  }
+
   alias Oli.Repo
   alias Oli.Resources.ResourceType
 
@@ -54,11 +64,16 @@ defmodule Oli.QuestionBank do
     |> Enum.group_by(& &1.unit)
   end
 
-  @doc "The student's profile and saved session, creating an empty one on first use."
-  @spec get_state(integer, integer) :: {Profile.t(), map}
-  def get_state(user_id, section_id) do
+  @doc """
+  The student's profile and the saved session for `unit` (`%{}` when that unit
+  has none; with `nil`, the unit worked on most recently). Creates an empty
+  profile on first use. Each unit keeps its own session, see
+  `Oli.QuestionBank.Sessions`.
+  """
+  @spec get_state(integer, integer, String.t() | nil) :: {Profile.t(), map}
+  def get_state(user_id, section_id, unit \\ nil) do
     record = fetch_or_create(user_id, section_id)
-    {Profile.from_map(record.data), record.session || %{}}
+    {Profile.from_map(record.data), Sessions.get(record.session, unit)}
   end
 
   @doc """
@@ -68,11 +83,11 @@ defmodule Oli.QuestionBank do
   """
   @spec start_unit(integer, integer, String.t(), [Question.t()], keyword) :: {Profile.t(), map}
   def start_unit(user_id, section_id, unit, questions, opts \\ []) do
-    update_state(user_id, section_id, fn profile, session ->
+    update_state(user_id, section_id, unit, fn profile, session ->
       profile = Profile.begin_unit(profile, unit, opts)
 
       cond do
-        resumable?(session, unit) ->
+        in_progress?(session) ->
           {profile, session}
 
         diagnostic_done?(profile, unit) ->
@@ -91,8 +106,8 @@ defmodule Oli.QuestionBank do
   """
   @spec next_set(integer, integer, String.t(), [Question.t()], keyword) :: {Profile.t(), map}
   def next_set(user_id, section_id, unit, questions, opts \\ []) do
-    update_state(user_id, section_id, fn profile, session ->
-      if resumable?(session, unit) or not diagnostic_done?(profile, unit) do
+    update_state(user_id, section_id, unit, fn profile, session ->
+      if in_progress?(session) or not diagnostic_done?(profile, unit) do
         {profile, session}
       else
         {profile, new_set(profile, unit, questions, session, opts)}
@@ -103,8 +118,8 @@ defmodule Oli.QuestionBank do
   @doc "Begin the unit re-check (all concepts again). Needs the diagnostic done."
   @spec start_recheck(integer, integer, String.t(), [Question.t()], keyword) :: {Profile.t(), map}
   def start_recheck(user_id, section_id, unit, questions, opts \\ []) do
-    update_state(user_id, section_id, fn profile, session ->
-      if diagnostic_done?(profile, unit) and not resumable?(session, unit) do
+    update_state(user_id, section_id, unit, fn profile, session ->
+      if diagnostic_done?(profile, unit) and not in_progress?(session) do
         queue =
           questions
           |> Enum.map(&Question.candidate/1)
@@ -138,9 +153,9 @@ defmodule Oli.QuestionBank do
     result =
       transact(user_id, section_id, fn record ->
         profile = Profile.from_map(record.data)
-        session = record.session || %{}
+        session = Sessions.get(record.session, unit)
 
-        if current_key(session) == question.id and session["unit"] == unit do
+        if current_key(session) == question.id do
           event = %{
             concept: question.concept,
             correct: correct,
@@ -166,7 +181,7 @@ defmodule Oli.QuestionBank do
             seconds
           )
 
-          save!(record, profile, session)
+          save!(record, profile, Sessions.put(record.session, unit, session))
           {:ok, profile, session}
         else
           {:error, :not_current_question}
@@ -195,7 +210,7 @@ defmodule Oli.QuestionBank do
   """
   @spec finish_unit(integer, integer, String.t(), number) :: {Profile.t(), map}
   def finish_unit(user_id, section_id, unit, score) do
-    update_state(user_id, section_id, fn profile, session ->
+    update_state(user_id, section_id, unit, fn profile, session ->
       {Profile.finish_unit(profile, unit, score), session}
     end)
   end
@@ -225,11 +240,6 @@ defmodule Oli.QuestionBank do
 
   # --- sessions -------------------------------------------------------------
 
-  defp resumable?(%{"unit" => session_unit} = session, unit),
-    do: session_unit == unit and in_progress?(session)
-
-  defp resumable?(_session, _unit), do: false
-
   defp diagnostic_done?(profile, unit),
     do: Map.has_key?(Map.get(profile.unit_history, unit, %{}), "diagnostic")
 
@@ -256,7 +266,7 @@ defmodule Oli.QuestionBank do
   end
 
   defp new_set(profile, unit, questions, previous, opts) do
-    recent = if previous["unit"] == unit, do: Map.get(previous, "recent", []), else: []
+    recent = Map.get(previous, "recent", [])
 
     queue =
       questions
@@ -331,20 +341,25 @@ defmodule Oli.QuestionBank do
     end)
   end
 
-  defp update_state(user_id, section_id, fun) do
+  # Run `fun` on the profile and the `unit` session, then store both. Other
+  # units' sessions are left untouched.
+  defp update_state(user_id, section_id, unit, fun) do
     {:ok, result} =
       transact(user_id, section_id, fn record ->
-        {profile, session} = fun.(Profile.from_map(record.data), record.session || %{})
-        save!(record, profile, session)
+        {profile, session} =
+          fun.(Profile.from_map(record.data), Sessions.get(record.session, unit))
+
+        save!(record, profile, Sessions.put(record.session, unit, session))
         {profile, session}
       end)
 
     result
   end
 
-  defp save!(record, profile, session) do
+  # `sessions` is the whole per-unit map from `Oli.QuestionBank.Sessions`.
+  defp save!(record, profile, sessions) do
     record
-    |> ProfileRecord.changeset(%{data: Profile.to_map(profile), session: session})
+    |> ProfileRecord.changeset(%{data: Profile.to_map(profile), session: sessions})
     |> Repo.update!()
   end
 

@@ -31,13 +31,23 @@ defmodule Oli.QuestionBank.Advisor.Heuristic do
     {:ok, text}
   end
 
+  @doc """
+  Recommendation for `unit`. Only concepts that belong to that unit are
+  named; `unit_concepts` (a set of concept keys) defaults to the question
+  map's concepts for the unit and exists so it can be passed in directly.
+  """
   @impl true
-  def recommend(%Profile{} = profile, unit) do
-    unit_concepts =
-      for {concept, m} <- profile.concepts, m.seen > 0, do: {concept, Mastery.mean(m)}
+  def recommend(%Profile{} = profile, unit, unit_concepts \\ nil) do
+    in_unit = unit_concepts || Question.concepts_for_unit(unit)
+
+    seen_in_unit =
+      for {concept, m} <- profile.concepts,
+          m.seen > 0,
+          MapSet.member?(in_unit, concept),
+          do: {concept, Mastery.mean(m)}
 
     weakest =
-      unit_concepts
+      seen_in_unit
       |> Enum.sort_by(&elem(&1, 1))
       |> Enum.take(2)
       |> Enum.filter(&(elem(&1, 1) < 0.6))

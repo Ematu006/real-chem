@@ -18,6 +18,10 @@ Open **Question Bank** in the left nav (next to Practice), pick a unit, then:
 3. **Unit re-check.** 10 questions across every concept again. The change
    from the diagnostic is the unit's *gain*.
 
+Each unit keeps its own in-progress set, so leaving Unit 1 mid-diagnostic to
+look at Unit 2 does not lose Unit 1's progress. The study recommendation only
+names concepts from the unit being viewed.
+
 Answers here are ungraded practice. They update the profile but do not go
 through Torus attempts or the gradebook.
 

@@ -44,23 +44,34 @@ defmodule Oli.QuestionBank.Advisor.Claude do
     ask(prompt)
   end
 
+  @doc """
+  Recommendation for `unit`, built only from concepts that belong to that
+  unit. With none seen yet there is nothing to ask the model about, so it
+  returns an error and `Oli.QuestionBank.Advisor` uses the heuristic text.
+  """
   @impl true
-  def recommend(%Profile{} = profile, unit) do
+  def recommend(%Profile{} = profile, unit, unit_concepts \\ nil) do
+    in_unit = unit_concepts || Question.concepts_for_unit(unit)
+
     weak =
       profile.concepts
-      |> Enum.filter(fn {_c, m} -> m.seen > 0 end)
+      |> Enum.filter(fn {c, m} -> m.seen > 0 and MapSet.member?(in_unit, c) end)
       |> Enum.sort_by(fn {_c, m} -> Mastery.mean(m) end)
       |> Enum.take(3)
       |> Enum.map_join("; ", fn {c, m} -> "#{c} (#{Float.round(Mastery.mean(m), 2)})" end)
 
-    prompt = """
-    Unit: #{unit}
-    Weakest concepts with mastery 0-1: #{weak}
-    Learning-style signals: #{inspect(Style.summary(profile.style))}
-    Write a short study recommendation for the next practice set.
-    """
+    if weak == "" do
+      {:error, :nothing_seen_in_unit}
+    else
+      prompt = """
+      Unit: #{unit}
+      Weakest concepts with mastery 0-1: #{weak}
+      Learning-style signals: #{inspect(Style.summary(profile.style))}
+      Write a short study recommendation for the next practice set.
+      """
 
-    ask(prompt)
+      ask(prompt)
+    end
   end
 
   defp ask(prompt) do

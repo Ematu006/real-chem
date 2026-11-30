@@ -301,11 +301,11 @@ config :oli, :clickhouse_olap_enabled?, clickhouse_olap_enabled
 # Adaptive Question Bank. Off unless QUESTION_BANK_ENABLED=true. The AI advisor
 # stays off until QUESTION_BANK_MODEL_ID names a registered GenAI model; the
 # model's API key lives with the registered model, never in this repo.
+# A malformed value means "no model" instead of crashing app boot.
 question_bank_model_id =
-  case System.get_env("QUESTION_BANK_MODEL_ID") do
-    nil -> nil
-    "" -> nil
-    id -> String.to_integer(id)
+  case Integer.parse(String.trim(System.get_env("QUESTION_BANK_MODEL_ID", ""))) do
+    {id, ""} -> id
+    _ -> nil
   end
 
 config :oli, Oli.QuestionBank,
