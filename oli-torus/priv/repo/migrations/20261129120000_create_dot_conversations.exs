@@ -1,7 +1,7 @@
 defmodule Oli.Repo.Migrations.CreateDotConversations do
   use Ecto.Migration
 
-  def change do
+  def up do
     create table(:dot_conversations) do
       add :title, :string, null: false, default: "New chat"
       add :user_id, references(:users, on_delete: :delete_all), null: false
@@ -27,5 +27,13 @@ defmodule Oli.Repo.Migrations.CreateDotConversations do
     end
 
     create index(:dot_messages, [:conversation_id, :inserted_at])
+  end
+
+  def down do
+    drop index(:dot_messages, [:conversation_id, :inserted_at])
+    drop table(:dot_messages)
+
+    drop index(:dot_conversations, [:user_id, :section_id, :updated_at])
+    drop table(:dot_conversations)
   end
 end

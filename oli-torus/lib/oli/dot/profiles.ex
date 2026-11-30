@@ -8,7 +8,7 @@ defmodule Oli.Dot.Profiles do
 
   alias Oli.Dot.StudentProfile
 
-  @callback get(user :: map(), section :: map()) :: StudentProfile.t()
+  @callback get(user :: map() | nil, section :: map()) :: StudentProfile.t()
 
   def get(user, section), do: impl().get(user, section)
 
@@ -30,7 +30,7 @@ defmodule Oli.Dot.Profiles.Stub do
     learn = "/sections/#{section.slug}/learn"
 
     %StudentProfile{
-      user_id: Map.get(user, :id),
+      user_id: user_id(user),
       cluster_key: "visual-worked-examples",
       learning_style: ["visual", "worked_examples"],
       struggling: [
@@ -61,4 +61,8 @@ defmodule Oli.Dot.Profiles.Stub do
       ]
     }
   end
+
+  # Admins previewing a section have no user.
+  defp user_id(%{id: id}), do: id
+  defp user_id(_), do: nil
 end

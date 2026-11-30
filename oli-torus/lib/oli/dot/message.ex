@@ -24,6 +24,7 @@ defmodule Oli.Dot.Message do
     message
     |> cast(attrs, [:role, :content, :blocks, :meta, :profile_snapshot, :conversation_id])
     |> validate_required([:role, :conversation_id])
+    |> foreign_key_constraint(:conversation_id)
     |> ensure_content()
   end
 
