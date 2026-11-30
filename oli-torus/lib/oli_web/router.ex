@@ -1430,6 +1430,7 @@ defmodule OliWeb.Router do
         live("/assignments", Delivery.Student.AssignmentsLive)
         live("/student_schedule", Delivery.Student.ScheduleLive)
         live("/explorations", Delivery.Student.ExplorationsLive)
+        live("/dot", Delivery.Student.DotLive)
         live("/practice", Delivery.Student.PracticeLive)
         live("/certificate/:certificate_guid", Delivery.Student.CertificateLive)
       end
@@ -1460,6 +1461,7 @@ defmodule OliWeb.Router do
         live("/assignments", Delivery.Student.AssignmentsLive, :preview)
         live("/student_schedule", Delivery.Student.ScheduleLive, :preview)
         live("/explorations", Delivery.Student.ExplorationsLive, :preview)
+        live("/dot", Delivery.Student.DotLive, :preview)
         live("/practice", Delivery.Student.PracticeLive, :preview)
       end
     end

@@ -788,6 +788,19 @@ defmodule OliWeb.Components.Delivery.Layouts do
       </.nav_link>
 
       <.nav_link
+        id={"#{@platform}_dot_nav_link"}
+        href={
+          path_for(:dot, @section, @preview_mode, @sidebar_expanded, @instructor_preview_return)
+        }
+        is_active={@active_tab == :dot}
+        sidebar_expanded={@sidebar_expanded}
+        aria_label="DOT"
+      >
+        <:icon><Icons.dot is_active={@active_tab == :dot} /></:icon>
+        <:text>DOT</:text>
+      </.nav_link>
+
+      <.nav_link
         :if={@has_scheduled_resources?}
         id={"#{@platform}_schedule_nav_link"}
         href={
@@ -940,6 +953,24 @@ defmodule OliWeb.Components.Delivery.Layouts do
   end
 
   defp path_for(:learn, _section, _preview_mode, _sidebar_expanded, _preview_return) do
+    "#"
+  end
+
+  defp path_for(
+         :dot,
+         %Section{slug: section_slug},
+         preview_mode,
+         sidebar_expanded,
+         preview_return
+       ) do
+    if preview_mode do
+      ~p"/sections/#{section_slug}/preview/dot?#{preview_shell_params(sidebar_expanded, preview_return)}"
+    else
+      ~p"/sections/#{section_slug}/dot?#{%{sidebar_expanded: sidebar_expanded}}"
+    end
+  end
+
+  defp path_for(:dot, _section, _preview_mode, _sidebar_expanded, _preview_return) do
     "#"
   end
 

@@ -1343,6 +1343,50 @@ defmodule OliWeb.Icons do
     """
   end
 
+  attr :is_active, :boolean, default: false
+
+  def dot(%{is_active: true} = assigns) do
+    ~H"""
+    <svg
+      role="active dot icon"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        class="dark:fill-white dark:stroke-white fill-black/70 stroke-black/70"
+        d="M2 4.5C2 3.67 2.67 3 3.5 3h11c.83 0 1.5.67 1.5 1.5v7c0 .83-.67 1.5-1.5 1.5H7l-3.5 3v-3h0C2.67 13 2 12.33 2 11.5v-7Z"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    """
+  end
+
+  def dot(%{is_active: false} = assigns) do
+    ~H"""
+    <svg
+      role="dot icon"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        class="dark:stroke-[#B8B4BF] stroke-black/70"
+        d="M2 4.5C2 3.67 2.67 3 3.5 3h11c.83 0 1.5.67 1.5 1.5v7c0 .83-.67 1.5-1.5 1.5H7l-3.5 3v-3h0C2.67 13 2 12.33 2 11.5v-7Z"
+        stroke-width="1.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    </svg>
+    """
+  end
+
   attr :class, :string,
     default: "stroke-black/70 hover:stroke-black/90 dark:stroke-[#B8B4BF] hover:dark:stroke-white"
 

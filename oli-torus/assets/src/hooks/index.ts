@@ -24,6 +24,7 @@ import { DateTimeLocalInputListener } from './datetimelocal_input_listener';
 import { DebouncedTextInputListener } from './debounced_text_input_listener';
 import { DelayedSubmit } from './delayed_submit';
 import { DisableSubmitted } from './disable_submitted';
+import { DotChatScroll, DotComposer } from './dot_chat';
 import { DragSource, DropTarget } from './dragdrop';
 import { EmailList } from './email_list';
 import { EndDateTimer } from './end_date_timer';
@@ -167,6 +168,8 @@ export const Hooks = {
   CountdownTimer,
   DashboardSectionChrome,
   DashboardTileGroupResize,
+  DotChatScroll,
+  DotComposer,
   EndDateTimer,
   EvaluateMathJaxExpressions,
   HighlightCode,
