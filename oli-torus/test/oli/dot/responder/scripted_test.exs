@@ -224,7 +224,13 @@ defmodule Oli.Dot.Responder.ScriptedTest do
           ],
           strengths: [%{topic: "bank_nitriles", label: "nitriles", mastery: 0.9}],
           units: [
-            %{unit: "2", title: "Alpha Carbon Chemistry", answered: 12, correct: 4, accuracy: 0.33}
+            %{
+              unit: "2",
+              title: "Alpha Carbon Chemistry",
+              answered: 12,
+              correct: 4,
+              accuracy: 0.33
+            }
           ]
         },
         overrides
@@ -286,8 +292,11 @@ defmodule Oli.Dot.Responder.ScriptedTest do
     end
 
     test "a student with no history is told so, not given invented weaknesses" do
-      profile = qb_profile(%{answered: 0, struggling: [], strengths: [], style_notes: [], units: []})
-      ctx = context(%{profile: profile, suggestion: %{intent: :progress, pages: [], practice: []}})
+      profile =
+        qb_profile(%{answered: 0, struggling: [], strengths: [], style_notes: [], units: []})
+
+      ctx =
+        context(%{profile: profile, suggestion: %{intent: :progress, pages: [], practice: []}})
 
       assert {:ok, %{topic: "progress", text: text}} =
                Scripted.respond("where am I weak?", ctx)
@@ -313,8 +322,14 @@ defmodule Oli.Dot.Responder.ScriptedTest do
 
       assert [
                %{"kind" => nil, "heading" => "Revisit these RealChem problems" <> _},
-               %{"kind" => "course_pages", "items" => [%{"href" => "/sections/chem/lesson/aldol"}]},
-               %{"kind" => "practice", "items" => [%{"href" => "/sections/chem/question_bank?unit=2"}]}
+               %{
+                 "kind" => "course_pages",
+                 "items" => [%{"href" => "/sections/chem/lesson/aldol"}]
+               },
+               %{
+                 "kind" => "practice",
+                 "items" => [%{"href" => "/sections/chem/question_bank?unit=2"}]
+               }
              ] = Enum.map(blocks, &Map.put_new(&1, "kind", nil))
     end
 

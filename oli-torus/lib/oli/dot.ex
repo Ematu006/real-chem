@@ -26,7 +26,8 @@ defmodule Oli.Dot do
   Read from config so DOT does not depend on the Question Bank module being compiled in.
   """
   @spec question_bank_enabled?() :: boolean
-  def question_bank_enabled?, do: Application.get_env(:oli, Oli.QuestionBank, [])[:enabled] == true
+  def question_bank_enabled?,
+    do: Application.get_env(:oli, Oli.QuestionBank, [])[:enabled] == true
 
   @doc "Most recently active threads for a student in a section."
   def list_conversations(user_id, section_id, limit \\ 50) do

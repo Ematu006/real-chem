@@ -33,12 +33,13 @@ defmodule OliWeb.Delivery.Student.DotLiveLinksTest do
     :ok
   end
 
-  # The reply streams in over a few hundred milliseconds; poll until it lands.
+  # The reply streams in over a few hundred milliseconds; poll until it has landed and the
+  # stream has ended (while it streams, the text is shown raw, without links).
   defp await_html(view, fragment, attempts \\ 40) do
     html = render(view)
 
     cond do
-      html =~ fragment ->
+      html =~ fragment and html =~ ~s|data-streaming="false"| ->
         html
 
       attempts == 0 ->

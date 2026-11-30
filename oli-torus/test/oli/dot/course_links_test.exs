@@ -18,7 +18,10 @@ defmodule Oli.Dot.CourseLinksTest do
       %{units: units} = CourseLinks.catalog(section)
 
       assert [%{number: "2", title: "Unit 2: Alpha Carbon Chemistry"} = unit_entry | _] = units
-      assert unit_entry.href == "/sections/#{section.slug}/learn?target_resource_id=#{unit.resource_id}"
+
+      assert unit_entry.href ==
+               "/sections/#{section.slug}/learn?target_resource_id=#{unit.resource_id}"
+
       assert Enum.map(unit_entry.pages, & &1.title) == ["Aldol Reactions", "Enols and Enolates"]
       assert Enum.all?(unit_entry.pages, &(&1.unit == "Unit 2: Alpha Carbon Chemistry"))
     end
@@ -49,7 +52,9 @@ defmodule Oli.Dot.CourseLinksTest do
     test "finds pages by title", %{section: section, pages: pages} do
       catalog = CourseLinks.catalog(section)
 
-      assert [%{title: "Aldol Reactions", href: href}] = CourseLinks.search(catalog, "help with the aldol")
+      assert [%{title: "Aldol Reactions", href: href}] =
+               CourseLinks.search(catalog, "help with the aldol")
+
       assert href == "/sections/#{section.slug}/lesson/#{pages.aldol.slug}"
 
       assert [%{title: "Enols and Enolates"} | _] = CourseLinks.search(catalog, "enolate")

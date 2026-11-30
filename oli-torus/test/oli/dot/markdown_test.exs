@@ -67,9 +67,13 @@ defmodule Oli.Dot.MarkdownTest do
     end
 
     test "query strings are kept and escaped" do
-      html = Markdown.to_html("[Unit 2](/sections/chem/learn?target_resource_id=11&selected_view=outline)")
+      html =
+        Markdown.to_html(
+          "[Unit 2](/sections/chem/learn?target_resource_id=11&selected_view=outline)"
+        )
 
-      assert html =~ ~s|href="/sections/chem/learn?target_resource_id=11&amp;selected_view=outline"|
+      assert html =~
+               ~s|href="/sections/chem/learn?target_resource_id=11&amp;selected_view=outline"|
     end
 
     test "several links, and a link inside a list with math in its text" do
@@ -101,8 +105,10 @@ defmodule Oli.Dot.MarkdownTest do
     test "link text cannot carry markup" do
       html = Markdown.to_html(~S"[<img src=x onerror=alert(1)>](/sections/chem/lesson/aldol)")
 
-      refute html =~ "onerror"
+      # whatever the text says, it is escaped text inside the link, not live markup
       refute html =~ "<img"
+      refute html =~ ~r/<[^>]*onerror/
+      assert html =~ "&lt;img"
     end
   end
 

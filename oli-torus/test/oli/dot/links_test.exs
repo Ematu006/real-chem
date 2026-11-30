@@ -60,7 +60,7 @@ defmodule Oli.Dot.LinksTest do
     }
   end
 
-  defp suggest(message, profile \ %StudentProfile{}) do
+  defp suggest(message, profile \\ %StudentProfile{}) do
     Links.suggest(@section, profile, message, catalog: @catalog)
   end
 
@@ -86,7 +86,11 @@ defmodule Oli.Dot.LinksTest do
                suggestion.pages
 
       assert [_ | _] = suggestion.practice
-      assert Enum.all?(suggestion.practice, &(&1["href"] =~ ~r{^/sections/chem/question_bank\?unit=\d$}))
+
+      assert Enum.all?(
+               suggestion.practice,
+               &(&1["href"] =~ ~r{^/sections/chem/question_bank\?unit=\d$})
+             )
     end
 
     test "every href is a relative path inside the section" do
@@ -139,14 +143,21 @@ defmodule Oli.Dot.LinksTest do
 
       assert [_, _] = suggestion.practice
       assert Enum.all?(suggestion.practice, &(&1["unit"] == "Unit 2: Alpha Carbon Chemistry"))
-      assert Enum.all?(suggestion.practice, &(&1["href"] == "/sections/chem/question_bank?unit=2"))
+
+      assert Enum.all?(
+               suggestion.practice,
+               &(&1["href"] == "/sections/chem/question_bank?unit=2")
+             )
     end
 
     test "prefer the questions the student missed" do
       last = "bank_aldol" |> Oli.Dot.QuestionSearch.for_concept(limit: 5) |> List.last()
 
       profile = weak_profile()
-      entry = Map.put(hd(profile.struggling), :missed, [%{title: last.title, question_id: last.id}])
+
+      entry =
+        Map.put(hd(profile.struggling), :missed, [%{title: last.title, question_id: last.id}])
+
       suggestion = suggest("what should I study?", %{profile | struggling: [entry]})
 
       assert last.title in Enum.map(suggestion.practice, & &1["title"])
@@ -184,7 +195,10 @@ defmodule Oli.Dot.LinksTest do
       entry = %{topic: "bank_x", label: "zzz", unit: "2", missed: []}
       suggestion = suggest("where am I weak", %{profile | struggling: [entry]})
 
-      assert [%{"title" => "Unit 2: Alpha Carbon Chemistry", "unit" => "Unit overview"} = overview] =
+      assert [
+               %{"title" => "Unit 2: Alpha Carbon Chemistry", "unit" => "Unit overview"} =
+                 overview
+             ] =
                suggestion.pages
 
       assert overview["href"] == "/sections/chem/learn?target_resource_id=11"

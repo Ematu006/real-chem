@@ -146,6 +146,7 @@ defmodule Oli.Dot.CourseLinks do
   # Words in the unit title count a little, so "amines" prefers pages in the Amines unit.
   defp unit_bonus(_query, %{unit: nil}, _title_score), do: 0
   defp unit_bonus(_query, _page, 0), do: 0
+
   defp unit_bonus(query, page, _title_score),
     do: TextMatch.score(query, TextMatch.tokens(page.unit))
 

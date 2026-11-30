@@ -216,6 +216,37 @@ defmodule OliWeb.Delivery.Student.QuestionBankLiveTest do
       assert has_element?(view, "h1", "Question Bank")
     end
 
+    test "?unit=n opens that unit directly, as the DOT practice links do", %{
+      conn: conn,
+      section: section
+    } do
+      {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/question_bank?unit=1")
+
+      assert render(view) =~ "Unit diagnostic"
+      assert has_element?(view, "#qb-choice-choiceR")
+    end
+
+    test "?unit=n for an unknown unit or one without questions shows the picker", %{
+      conn: conn,
+      section: section
+    } do
+      for unit <- ["99", "7", "abc"] do
+        {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/question_bank?unit=#{unit}")
+
+        assert has_element?(view, "#qb-unit-1", "Start")
+        refute render(view) =~ "Unit diagnostic"
+      end
+    end
+
+    test "?unit=n on the unit already open does not restart it", %{conn: conn, section: section} do
+      {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/question_bank?unit=1")
+      view |> element("#qb-choice-choiceR") |> render_click()
+
+      render_patch(view, ~p"/sections/#{section.slug}/question_bank?unit=1")
+
+      assert render(view) =~ "Correct."
+    end
+
     test "lists the unit that has questions", %{conn: conn, section: section} do
       {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/question_bank")
 

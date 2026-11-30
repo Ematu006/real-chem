@@ -13,7 +13,7 @@ defmodule Oli.Dot.Profiles.QuestionBankTest do
   end
 
   # Builds the student's stored Question Bank profile from `{concept, correct?, kind}` answers.
-  defp store_profile(user, section, answers, update \ & &1) do
+  defp store_profile(user, section, answers, update \\ & &1) do
     now = DateTime.utc_now() |> DateTime.truncate(:second)
 
     profile =
@@ -136,7 +136,8 @@ defmodule Oli.Dot.Profiles.QuestionBankTest do
       profile: profile
     } do
       unit2 = Enum.find(profile.units, &(&1.unit == "2"))
-      assert %{answered: 5, correct: 0, accuracy: 0.0, diagnostic: 0.4} = unit2
+      assert %{answered: 5, correct: 0, accuracy: accuracy, diagnostic: 0.4} = unit2
+      assert accuracy == 0.0
       assert unit2.state == "diagnostic_done"
 
       unit1 = Enum.find(profile.units, &(&1.unit == "1"))
@@ -154,7 +155,9 @@ defmodule Oli.Dot.Profiles.QuestionBankTest do
 
       assert snapshot["source"] == "question_bank"
       assert snapshot["cluster_key"] == "fast-independent-balanced"
-      assert [%{"topic" => "bank_aldol", "missed" => [%{"href" => _} | _]}] = snapshot["struggling"]
+
+      assert [%{"topic" => "bank_aldol", "missed" => [%{"href" => _} | _]}] =
+               snapshot["struggling"]
     end
   end
 

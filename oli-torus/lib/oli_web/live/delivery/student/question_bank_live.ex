@@ -61,24 +61,27 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
      )}
   end
 
+  # `?unit=n` (the links DOT and the course give out) opens that unit directly. Anything
+  # else, including an unknown unit, a unit with no questions here, an unavailable question bank or the unit already
+  # open, is ignored and leaves the unit picker as it was.
+  def handle_params(
+        %{"unit" => unit},
+        _uri,
+        %{assigns: %{mode: :student, unit: current, titles: titles}} = socket
+      )
+      when is_binary(unit) and unit != current do
+    case Map.has_key?(titles, unit) and unit_questions(socket, unit) != [] do
+      true -> {:noreply, start_unit(socket, unit)}
+      false -> {:noreply, socket}
+    end
+  end
+
   def handle_params(_params, _uri, socket), do: {:noreply, socket}
 
   # --- events ---------------------------------------------------------------
 
   def handle_event("pick_unit", %{"unit" => unit}, %{assigns: %{mode: :student}} = socket) do
-    {profile, session} =
-      QuestionBank.start_unit(
-        user_id(socket),
-        section_id(socket),
-        unit,
-        unit_questions(socket, unit)
-      )
-
-    {:noreply,
-     socket
-     |> assign(unit: unit, profile: profile, session: session, feedback: nil, set_results: [])
-     |> assign_recommendation()
-     |> load_current()}
+    {:noreply, start_unit(socket, unit)}
   end
 
   def handle_event(
@@ -158,6 +161,21 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
   defp user_id(socket), do: socket.assigns.ctx.user.id
   defp section_id(socket), do: socket.assigns.section.id
   defp unit_questions(socket, unit), do: Map.get(socket.assigns.questions_by_unit, unit, [])
+
+  defp start_unit(socket, unit) do
+    {profile, session} =
+      QuestionBank.start_unit(
+        user_id(socket),
+        section_id(socket),
+        unit,
+        unit_questions(socket, unit)
+      )
+
+    socket
+    |> assign(unit: unit, profile: profile, session: session, feedback: nil, set_results: [])
+    |> assign_recommendation()
+    |> load_current()
+  end
 
   # Show the session's current question, or none when the set is finished.
   defp load_current(socket) do
