@@ -36,7 +36,11 @@ defmodule Oli.QuestionBank.Advisor.Heuristic do
     unit_concepts =
       for {concept, m} <- profile.concepts, m.seen > 0, do: {concept, Mastery.mean(m)}
 
-    weakest = unit_concepts |> Enum.sort_by(&elem(&1, 1)) |> Enum.take(2) |> Enum.filter(&(elem(&1, 1) < 0.6))
+    weakest =
+      unit_concepts
+      |> Enum.sort_by(&elem(&1, 1))
+      |> Enum.take(2)
+      |> Enum.filter(&(elem(&1, 1) < 0.6))
 
     parts =
       [

@@ -83,9 +83,13 @@ defmodule Oli.QuestionBank.Strategy do
 
     arms =
       Enum.reduce(knobs, s.arms, fn {knob, value}, arms ->
-        update_in(arms, [Access.key(knob, %{}), Access.key(key(value), %{"n" => 0, "sum" => 0.0})], fn arm ->
-          %{"n" => arm["n"] + 1, "sum" => arm["sum"] + reward}
-        end)
+        update_in(
+          arms,
+          [Access.key(knob, %{}), Access.key(key(value), %{"n" => 0, "sum" => 0.0})],
+          fn arm ->
+            %{"n" => arm["n"] + 1, "sum" => arm["sum"] + reward}
+          end
+        )
       end)
 
     entry = %{"unit" => to_string(unit), "knobs" => stringify(knobs), "reward" => reward}

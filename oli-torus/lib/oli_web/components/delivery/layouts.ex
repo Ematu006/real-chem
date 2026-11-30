@@ -884,6 +884,25 @@ defmodule OliWeb.Components.Delivery.Layouts do
         <:icon><Icons.practice is_active={@active_tab == :practice} /></:icon>
         <:text>Practice</:text>
       </.nav_link>
+
+      <.nav_link
+        :if={Oli.QuestionBank.enabled?()}
+        id={"#{@platform}_question_bank_nav_link"}
+        href={
+          path_for(
+            :question_bank,
+            @section,
+            @preview_mode,
+            @sidebar_expanded,
+            @instructor_preview_return
+          )
+        }
+        is_active={@active_tab == :question_bank}
+        sidebar_expanded={@sidebar_expanded}
+      >
+        <:icon><Icons.practice is_active={@active_tab == :question_bank} /></:icon>
+        <:text>Question Bank</:text>
+      </.nav_link>
     </div>
     """
   end
@@ -1060,6 +1079,20 @@ defmodule OliWeb.Components.Delivery.Layouts do
 
   defp path_for(:practice, _section, _preview_mode, _sidebar_expanded, _preview_return) do
     "#"
+  end
+
+  defp path_for(
+         :question_bank,
+         %Section{slug: section_slug},
+         preview_mode,
+         sidebar_expanded,
+         preview_return
+       ) do
+    if preview_mode do
+      ~p"/sections/#{section_slug}/preview/question_bank?#{preview_shell_params(sidebar_expanded, preview_return)}"
+    else
+      ~p"/sections/#{section_slug}/question_bank?#{%{sidebar_expanded: sidebar_expanded}}"
+    end
   end
 
   defp path_for(_, _, _, _, _), do: "#"

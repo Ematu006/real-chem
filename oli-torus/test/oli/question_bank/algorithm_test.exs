@@ -37,7 +37,9 @@ defmodule Oli.QuestionBank.AlgorithmTest do
     test "review interval grows on a streak and resets on a miss" do
       m1 = Mastery.update(Mastery.new(), true, @now)
       m3 = m1 |> Mastery.update(true, @now) |> Mastery.update(true, @now)
-      assert DateTime.diff(m3.next_review_at, @now, :day) > DateTime.diff(m1.next_review_at, @now, :day)
+
+      assert DateTime.diff(m3.next_review_at, @now, :day) >
+               DateTime.diff(m1.next_review_at, @now, :day)
 
       missed = Mastery.update(m3, false, @now)
       assert DateTime.diff(missed.next_review_at, @now, :day) == Mastery.interval_days(0)
@@ -174,7 +176,8 @@ defmodule Oli.QuestionBank.AlgorithmTest do
 
   describe "Selector.next_set/2" do
     setup do
-      cands = for c <- ~w(weak mid strong), i <- 1..6, do: %{id: "#{c}#{i}", concept: c, kind: "mc"}
+      cands =
+        for c <- ~w(weak mid strong), i <- 1..6, do: %{id: "#{c}#{i}", concept: c, kind: "mc"}
 
       weak = Enum.reduce(1..5, Mastery.new(), fn _, m -> Mastery.update(m, false, @now) end)
       strong = Enum.reduce(1..6, Mastery.new(), fn _, m -> Mastery.update(m, true, @now) end)
@@ -214,7 +217,10 @@ defmodule Oli.QuestionBank.AlgorithmTest do
       assert Enum.count(set, &(&1.concept == "strong")) == round(8 * 0.4)
     end
 
-    test "does not re-check strong concepts before they are due", %{cands: cands, concepts: concepts} do
+    test "does not re-check strong concepts before they are due", %{
+      cands: cands,
+      concepts: concepts
+    } do
       set = Selector.next_set(cands, n: 5, concepts: concepts, now: @now, rand: seeded_rand(8))
       refute Enum.any?(set, &(&1.concept == "strong"))
     end
@@ -245,7 +251,10 @@ defmodule Oli.QuestionBank.AlgorithmTest do
     test "records answers into mastery and style" do
       p =
         Profile.new()
-        |> Profile.record_response(%{concept: "aldol", correct: true, kind: "mc", seconds: 30}, @now)
+        |> Profile.record_response(
+          %{concept: "aldol", correct: true, kind: "mc", seconds: 30},
+          @now
+        )
         |> Profile.record_response(%{concept: "aldol", correct: false, kind: "mc"}, @now)
 
       assert p.answered == 2
@@ -284,7 +293,10 @@ defmodule Oli.QuestionBank.AlgorithmTest do
       p =
         Profile.new()
         |> Profile.begin_unit(1, rand: fn -> 0.99 end)
-        |> Profile.record_response(%{concept: "aldol", correct: true, kind: "mc", seconds: 40}, @now)
+        |> Profile.record_response(
+          %{concept: "aldol", correct: true, kind: "mc", seconds: 40},
+          @now
+        )
         |> Profile.set_diagnostic(1, 0.5)
         |> Profile.finish_unit(1, 0.8)
 

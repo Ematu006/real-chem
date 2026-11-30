@@ -83,7 +83,9 @@ defmodule Oli.QuestionBank.Advisor.Claude do
   end
 
   # Flatten Slate content to plain text for the prompt.
-  defp plain(nodes) when is_list(nodes), do: nodes |> Enum.map(&plain/1) |> Enum.join(" ") |> String.trim()
+  defp plain(nodes) when is_list(nodes),
+    do: nodes |> Enum.map(&plain/1) |> Enum.join(" ") |> String.trim()
+
   defp plain(%{"text" => text}), do: text
   defp plain(%{"children" => children}), do: plain(children)
   defp plain(_), do: ""

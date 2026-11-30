@@ -32,7 +32,15 @@ defmodule Oli.QuestionBank.Response do
   def changeset(response, attrs) do
     response
     |> cast(attrs, @fields)
-    |> validate_required([:user_id, :section_id, :unit, :phase, :concept, :question_key, :correct])
+    |> validate_required([
+      :user_id,
+      :section_id,
+      :unit,
+      :phase,
+      :concept,
+      :question_key,
+      :correct
+    ])
     |> validate_inclusion(:phase, ["diagnostic", "practice"])
   end
 end

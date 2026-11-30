@@ -1,0 +1,140 @@
+defmodule Oli.QuestionBankTest do
+  use Oli.DataCase
+
+  import Oli.Factory
+
+  alias Oli.QuestionBank
+  alias Oli.QuestionBank.{Question, Response}
+  alias Oli.Repo
+
+  defp build_questions do
+    for c <- ~w(a b c d), i <- 1..3 do
+      %Question{
+        id: "qb:bank_#{c}:q#{i}",
+        resource_id: i,
+        concept: "bank_#{c}",
+        unit: "1",
+        kind: "concept",
+        stem: [],
+        choices: [%{id: "right", content: []}, %{id: "wrong", content: []}],
+        correct_choice: "right",
+        feedback: []
+      }
+    end
+  end
+
+  # Answer every question left in the session, using `choose.(question)`.
+  defp answer_all(user, section, session, questions, choose) do
+    case QuestionBank.current_key(session) do
+      nil ->
+        session
+
+      key ->
+        question = Enum.find(questions, &(&1.id == key))
+
+        {:ok, %{session: session}} =
+          QuestionBank.answer(user.id, section.id, session["unit"], question, choose.(question))
+
+        answer_all(user, section, session, questions, choose)
+    end
+  end
+
+  setup do
+    {:ok, user: insert(:user), section: insert(:section), questions: build_questions()}
+  end
+
+  test "a new student starts with an empty profile", %{user: user, section: section} do
+    {profile, session} = QuestionBank.get_state(user.id, section.id)
+    assert profile.answered == 0
+    assert session == %{}
+  end
+
+  test "starting a unit opens a diagnostic that covers every concept", ctx do
+    {_profile, session} = QuestionBank.start_unit(ctx.user.id, ctx.section.id, "1", ctx.questions)
+
+    assert session["phase"] == "diagnostic"
+    assert length(session["queue"]) == 10
+
+    concepts =
+      session["queue"]
+      |> Enum.map(&Enum.find(ctx.questions, fn q -> q.id == &1 end).concept)
+      |> Enum.uniq()
+      |> Enum.sort()
+
+    assert concepts == ~w(bank_a bank_b bank_c bank_d)
+  end
+
+  test "starting again resumes the same set instead of rebuilding it", ctx do
+    {_, first} = QuestionBank.start_unit(ctx.user.id, ctx.section.id, "1", ctx.questions)
+    {_, again} = QuestionBank.start_unit(ctx.user.id, ctx.section.id, "1", ctx.questions)
+    assert again["queue"] == first["queue"]
+  end
+
+  test "finishing the diagnostic stores the score and one response row per answer", ctx do
+    {_, session} = QuestionBank.start_unit(ctx.user.id, ctx.section.id, "1", ctx.questions)
+
+    _ =
+      answer_all(ctx.user, ctx.section, session, ctx.questions, fn q ->
+        if q.concept == "bank_a", do: "wrong", else: "right"
+      end)
+
+    {profile, _session} = QuestionBank.get_state(ctx.user.id, ctx.section.id)
+
+    assert QuestionBank.unit_state(profile, "1") == :diagnostic_done
+    assert profile.unit_history["1"]["diagnostic"] < 1.0
+    assert profile.answered == 10
+    assert Repo.aggregate(Response, :count) == 10
+    assert profile.concepts["bank_a"].seen > 0
+  end
+
+  test "practice sets follow the profile after the diagnostic", ctx do
+    {_, session} = QuestionBank.start_unit(ctx.user.id, ctx.section.id, "1", ctx.questions)
+
+    _ =
+      answer_all(ctx.user, ctx.section, session, ctx.questions, fn q ->
+        if q.concept == "bank_a", do: "wrong", else: "right"
+      end)
+
+    {_profile, set} = QuestionBank.next_set(ctx.user.id, ctx.section.id, "1", ctx.questions)
+
+    assert set["phase"] == "practice"
+    assert length(set["queue"]) == 5
+    assert Enum.any?(set["queue"], &String.starts_with?(&1, "qb:bank_a:"))
+  end
+
+  test "answering a question that is not current is rejected", ctx do
+    {_, session} = QuestionBank.start_unit(ctx.user.id, ctx.section.id, "1", ctx.questions)
+    current = QuestionBank.current_key(session)
+    other = Enum.find(ctx.questions, &(&1.id != current))
+
+    assert {:error, :not_current_question} =
+             QuestionBank.answer(ctx.user.id, ctx.section.id, "1", other, "right")
+  end
+
+  test "a finished re-check closes the loop with a gain for the unit", ctx do
+    {_, session} = QuestionBank.start_unit(ctx.user.id, ctx.section.id, "1", ctx.questions)
+    _ = answer_all(ctx.user, ctx.section, session, ctx.questions, fn _ -> "wrong" end)
+
+    {_, recheck} = QuestionBank.start_recheck(ctx.user.id, ctx.section.id, "1", ctx.questions)
+    assert recheck["phase"] == "recheck"
+    _ = answer_all(ctx.user, ctx.section, recheck, ctx.questions, fn _ -> "right" end)
+
+    {profile, _} = QuestionBank.get_state(ctx.user.id, ctx.section.id)
+    assert QuestionBank.unit_state(profile, "1") == :rechecked
+    assert profile.unit_history["1"]["gain"] > 0
+    assert [%{"unit" => "1"}] = profile.strategy.log
+  end
+
+  test "profiles are separate per student", ctx do
+    other = insert(:user)
+    {_, session} = QuestionBank.start_unit(ctx.user.id, ctx.section.id, "1", ctx.questions)
+    _ = answer_all(ctx.user, ctx.section, session, ctx.questions, fn _ -> "right" end)
+
+    {theirs, _} = QuestionBank.get_state(other.id, ctx.section.id)
+    assert theirs.answered == 0
+  end
+
+  test "enabled?/0 is false unless switched on" do
+    refute QuestionBank.enabled?()
+  end
+end

@@ -34,6 +34,10 @@ defmodule Oli.QuestionBank do
   @recheck_size 10
   @recent_limit 30
 
+  @doc "Whether the Question Bank is switched on (`QUESTION_BANK_ENABLED=true`)."
+  @spec enabled?() :: boolean
+  def enabled?, do: Application.get_env(:oli, __MODULE__, [])[:enabled] == true
+
   @doc """
   Every Question Bank question present in the section, grouped by unit
   (`%{"1" => [%Question{}], ...}`).
@@ -75,7 +79,8 @@ defmodule Oli.QuestionBank do
           {profile, new_set(profile, unit, questions, session, opts)}
 
         true ->
-          {profile, new_session(unit, "diagnostic", diagnostic_queue(profile, questions, opts), session)}
+          {profile,
+           new_session(unit, "diagnostic", diagnostic_queue(profile, questions, opts), session)}
       end
     end)
   end
@@ -103,7 +108,9 @@ defmodule Oli.QuestionBank do
         queue =
           questions
           |> Enum.map(&Question.candidate/1)
-          |> Selector.diagnostic([n: @recheck_size, concepts: profile.concepts] ++ Keyword.take(opts, [:rand]))
+          |> Selector.diagnostic(
+            [n: @recheck_size, concepts: profile.concepts] ++ Keyword.take(opts, [:rand])
+          )
           |> Enum.map(& &1.id)
 
         {profile, new_session(unit, "recheck", queue, session)}
@@ -148,7 +155,17 @@ defmodule Oli.QuestionBank do
           session = advance(session, question.id, correct)
           profile = finish_phase(profile, session, unit)
 
-          insert_response!(user_id, section_id, unit, session["phase"], question, choice, correct, seconds)
+          insert_response!(
+            user_id,
+            section_id,
+            unit,
+            session["phase"],
+            question,
+            choice,
+            correct,
+            seconds
+          )
+
           save!(record, profile, session)
           {:ok, profile, session}
         else
@@ -159,7 +176,9 @@ defmodule Oli.QuestionBank do
     case result do
       {:ok, {:ok, profile, session}} ->
         note = Advisor.explain(profile, question, %{correct: correct, chosen: choice})
-        {:ok, %{correct: correct, question: question, profile: profile, session: session, note: note}}
+
+        {:ok,
+         %{correct: correct, question: question, profile: profile, session: session, note: note}}
 
       {:ok, {:error, reason}} ->
         {:error, reason}
@@ -211,7 +230,8 @@ defmodule Oli.QuestionBank do
 
   defp resumable?(_session, _unit), do: false
 
-  defp diagnostic_done?(profile, unit), do: Map.has_key?(Map.get(profile.unit_history, unit, %{}), "diagnostic")
+  defp diagnostic_done?(profile, unit),
+    do: Map.has_key?(Map.get(profile.unit_history, unit, %{}), "diagnostic")
 
   defp new_session(unit, phase, queue, previous) do
     %{
@@ -229,7 +249,9 @@ defmodule Oli.QuestionBank do
   defp diagnostic_queue(profile, questions, opts) do
     questions
     |> Enum.map(&Question.candidate/1)
-    |> Selector.diagnostic([n: @diagnostic_size, concepts: profile.concepts] ++ Keyword.take(opts, [:rand]))
+    |> Selector.diagnostic(
+      [n: @diagnostic_size, concepts: profile.concepts] ++ Keyword.take(opts, [:rand])
+    )
     |> Enum.map(& &1.id)
   end
 

@@ -40,7 +40,9 @@ defmodule Oli.QuestionBank.Selector do
     ordered =
       by_concept
       |> Map.keys()
-      |> Enum.sort_by(fn c -> -(weakness(concepts, c) + @prereq_weight * prereq_gap(concepts, prereqs, c)) end)
+      |> Enum.sort_by(fn c ->
+        -(weakness(concepts, c) + @prereq_weight * prereq_gap(concepts, prereqs, c))
+      end)
 
     first_pass =
       ordered
@@ -153,7 +155,9 @@ defmodule Oli.QuestionBank.Selector do
   defp do_pick(pool, k, rand, counts, acc) do
     top =
       pool
-      |> Enum.sort_by(fn {q, s} -> {-(s - @diversity_penalty * Map.get(counts, q.concept, 0)), to_string(q.id)} end)
+      |> Enum.sort_by(fn {q, s} ->
+        {-(s - @diversity_penalty * Map.get(counts, q.concept, 0)), to_string(q.id)}
+      end)
       |> Enum.take(@top_k)
 
     {q, _} = chosen = Enum.at(top, min(trunc(rand.() * length(top)), length(top) - 1))

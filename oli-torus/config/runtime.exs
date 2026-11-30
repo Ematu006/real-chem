@@ -298,6 +298,20 @@ clickhouse_olap_enabled = get_env_as_boolean.("CLICKHOUSE_OLAP_ENABLED", "false"
 
 config :oli, :clickhouse_olap_enabled?, clickhouse_olap_enabled
 
+# Adaptive Question Bank. Off unless QUESTION_BANK_ENABLED=true. The AI advisor
+# stays off until QUESTION_BANK_MODEL_ID names a registered GenAI model; the
+# model's API key lives with the registered model, never in this repo.
+question_bank_model_id =
+  case System.get_env("QUESTION_BANK_MODEL_ID") do
+    nil -> nil
+    "" -> nil
+    id -> String.to_integer(id)
+  end
+
+config :oli, Oli.QuestionBank,
+  enabled: get_env_as_boolean.("QUESTION_BANK_ENABLED", "false"),
+  question_bank_model_id: question_bank_model_id
+
 if clickhouse_olap_enabled do
   config :oli,
          :clickhouse_inventory,

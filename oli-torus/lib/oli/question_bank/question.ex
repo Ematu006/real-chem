@@ -104,7 +104,8 @@ defmodule Oli.QuestionBank.Question do
 
   @doc "Light-weight candidate map for `Oli.QuestionBank.Selector`."
   @spec candidate(t) :: map
-  def candidate(%__MODULE__{} = q), do: %{id: q.id, concept: q.concept, kind: q.kind, unit: q.unit}
+  def candidate(%__MODULE__{} = q),
+    do: %{id: q.id, concept: q.concept, kind: q.kind, unit: q.unit}
 
   # The banks carry one shared explanation, shown whatever was chosen (as in
   # Canvas). Take it from the correct response's feedback and drop the leading

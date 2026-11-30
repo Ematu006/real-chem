@@ -21,7 +21,10 @@ defmodule Oli.QuestionBank.Style do
             retry_gain: 0.5,
             pace: 1.0,
             kinds: %{},
-            reading: %{"read" => %{"right" => 0, "total" => 0}, "unread" => %{"right" => 0, "total" => 0}},
+            reading: %{
+              "read" => %{"right" => 0, "total" => 0},
+              "unread" => %{"right" => 0, "total" => 0}
+            },
             samples: 0
 
   @type t :: %__MODULE__{}
@@ -99,7 +102,8 @@ defmodule Oli.QuestionBank.Style do
       retry_gain: num(map["retry_gain"], d.retry_gain),
       pace: num(map["pace"], d.pace),
       kinds: if(is_map(map["kinds"]), do: map["kinds"], else: d.kinds),
-      reading: if(is_map(map["reading"]), do: Map.merge(d.reading, map["reading"]), else: d.reading),
+      reading:
+        if(is_map(map["reading"]), do: Map.merge(d.reading, map["reading"]), else: d.reading),
       samples: trunc(num(map["samples"], 0))
     }
   end
@@ -171,7 +175,10 @@ defmodule Oli.QuestionBank.Style do
     end
   end
 
-  defp reading_helps(%{"read" => %{"total" => rt, "right" => rr}, "unread" => %{"total" => ut, "right" => ur}})
+  defp reading_helps(%{
+         "read" => %{"total" => rt, "right" => rr},
+         "unread" => %{"total" => ut, "right" => ur}
+       })
        when rt >= 3 and ut >= 3,
        do: rr / rt - ur / ut >= 0.15
 
