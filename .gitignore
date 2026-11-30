@@ -23,5 +23,6 @@ oli-torus/priv/static/
 
 # Windows local stack (EvanPC): generated secrets and logs, never committed.
 server/.env.local
+**/.env.local
 server/windows/*.log
 server/windows/.cache/

@@ -13,10 +13,14 @@ if (-not (Get-Command docker -ErrorAction SilentlyContinue) -and (Test-Path $scr
     $env:PATH = "$script:DockerBin;$env:PATH"
 }
 
-function Test-Docker {
-    docker info *> $null
+# True if the command succeeds. Runs through cmd so a native command's stderr
+# (e.g. "cannot connect to the daemon") cannot become a terminating PowerShell error.
+function Test-Native([string]$CommandLine) {
+    cmd /c "$CommandLine >nul 2>&1"
     return ($LASTEXITCODE -eq 0)
 }
+
+function Test-Docker { return (Test-Native 'docker info') }
 
 # Start Docker Desktop if the engine is not answering; wait up to $TimeoutSec.
 function Wait-Docker([int]$TimeoutSec = 240) {
@@ -36,6 +40,8 @@ function Wait-Docker([int]$TimeoutSec = 240) {
 # docker compose with the Linux file plus the Windows override, from server\.
 function Invoke-Compose {
     Push-Location $script:ServerDir
+    # compose writes progress to stderr; the exit code below is what matters.
+    $ErrorActionPreference = 'Continue'
     try {
         & docker compose -f docker-compose.yml -f docker-compose.windows.yml @args
         if ($LASTEXITCODE -ne 0) { throw "docker compose $($args -join ' ') failed ($LASTEXITCODE)" }

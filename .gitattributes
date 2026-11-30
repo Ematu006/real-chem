@@ -2,3 +2,4 @@
 *.sh text eol=lf
 *.exs text eol=lf
 server/Dockerfile.* text eol=lf
+server/windows/Dockerfile.* text eol=lf

@@ -14,11 +14,13 @@ if (-not (Test-Path $script:EnvFile)) {
     & (Join-Path $PSScriptRoot 'make-env.ps1')
 }
 
-$sha = (& git -C $script:RepoDir rev-parse --short HEAD) 2>$null
-$env:TORUS_SHA = if ($sha) { $sha } else { 'unknown' }
+$sha = $null
+if (Get-Command git -ErrorAction SilentlyContinue) {
+    $sha = (cmd /c "git -C `"$script:RepoDir`" rev-parse --short HEAD 2>nul")
+}
+$env:TORUS_SHA = if ($sha) { "$sha" } else { 'unknown' }
 
-docker image inspect torus-app:local *> $null
-if ($Rebuild -or $LASTEXITCODE -ne 0) {
+if ($Rebuild -or -not (Test-Native 'docker image inspect torus-app:local')) {
     Write-Host '== build (first time: 20-30 minutes)'
     Invoke-Compose build app
 }

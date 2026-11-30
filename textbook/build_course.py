@@ -1032,7 +1032,14 @@ class Build:
                     if not ch:
                         continue
                     link = os.path.join(udir, ch.slug)
-                    os.symlink(os.path.relpath(os.path.join(self.out, "chapters", ch.slug), udir), link)
+                    target = os.path.relpath(os.path.join(self.out, "chapters", ch.slug), udir)
+                    try:
+                        os.symlink(target, link)
+                    except OSError:
+                        # Windows without symlink privilege: unit.json lists the
+                        # chapters anyway, so a text pointer is enough.
+                        with open(link + ".link", "w", encoding="utf-8") as f:
+                            f.write(target.replace(os.sep, "/") + "\n")
                     present.append(ch.slug)
                 dump({"course": spec["title"], "unit": unit["title"], "chapters": present},
                      os.path.join(udir, "unit.json"))

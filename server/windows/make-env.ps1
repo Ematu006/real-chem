@@ -17,7 +17,8 @@ if (Test-Path $out) { throw "$out already exists; not overwriting." }
 if (-not $HostName) {
     $ts = Get-Command tailscale -ErrorAction SilentlyContinue
     if ($ts) { $ts = $ts.Source } else { $ts = 'C:\Program Files\Tailscale\tailscale.exe' }
-    $HostName = ((& $ts status --json | ConvertFrom-Json).Self.DNSName).TrimEnd('.')
+    $dns = (& $ts status --json | ConvertFrom-Json).Self.DNSName
+    if ($dns) { $HostName = $dns.TrimEnd('.') }
 }
 if (-not $HostName) { throw 'Could not work out the tailnet name; pass -HostName.' }
 

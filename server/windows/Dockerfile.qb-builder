@@ -1,0 +1,7 @@
+# Runs question-banks/build_*.py (RDKit) on Windows hosts where Application
+# Control blocks rdkit's native DLLs. Used by seed_local.py; nothing else.
+FROM python:3.12-slim
+RUN apt-get update -y && apt-get install -y --no-install-recommends libxrender1 libxext6 libexpat1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip install --no-cache-dir rdkit pillow matplotlib
+WORKDIR /work

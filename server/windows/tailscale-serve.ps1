@@ -21,6 +21,15 @@ if ($Off) {
     return
 }
 
+# Right after a reboot Tailscale reports NoState for a while; wait for it.
+$state = ''
+for ($i = 0; $i -lt 24; $i++) {
+    $state = (& $script:Tailscale status --json | ConvertFrom-Json).BackendState
+    if ($state -eq 'Running') { break }
+    Start-Sleep 5
+}
+if ($state -ne 'Running') { throw "Tailscale is not running (state: $state)." }
+
 # Refuse to hijack a port that something else on this PC already serves.
 $status = (& $script:Tailscale serve status --json | ConvertFrom-Json)
 $key = "${hostName}:$port"
