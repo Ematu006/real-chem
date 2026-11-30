@@ -1,0 +1,41 @@
+# Windows (EvanPC) override: layered on docker-compose.yml, which stays as-is
+# for Linux/Josh.
+#
+#     docker compose -f docker-compose.yml -f docker-compose.windows.yml up -d
+#
+# (windows/start.ps1 does this for you.) What changes:
+#   - /etc/torus.env            -> server/.env.local (gitignored, made by
+#                                  windows/make-env.ps1)
+#   - /home/josh/storage/torus  -> Docker named volumes (a Linux filesystem
+#                                  inside the Docker Desktop VM; Postgres must
+#                                  not live on an NTFS bind mount)
+# Ports stay bound to 127.0.0.1. The only way in from another machine is
+# `tailscale serve` (windows/tailscale-serve.ps1), which is tailnet-only.
+#
+# `!override` replaces the base file's list instead of appending to it
+# (Compose 2.24+; Docker Desktop ships far newer).
+
+services:
+  postgres:
+    env_file: !override
+      - .env.local
+    volumes: !override
+      - pgdata:/var/lib/postgresql
+
+  storage:
+    env_file: !override
+      - .env.local
+    volumes: !override
+      - s3data:/data
+
+  storage-init:
+    env_file: !override
+      - .env.local
+
+  app:
+    env_file: !override
+      - .env.local
+
+volumes:
+  pgdata:
+  s3data:
