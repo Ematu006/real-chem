@@ -49,8 +49,10 @@ defmodule Oli.Dot.Profiles.QuestionBankTest do
     })
   end
 
-  defp aldol_questions, do: QuestionSearch.for_concept("bank_aldol", limit: 10)
-  defp nitrile_questions, do: QuestionSearch.for_concept("bank_nitriles", limit: 10)
+  # Each concept has five Canvas questions; they sort ahead of the authored
+  # learning-type variants (`qb:lt:...`), so a limit of five picks the Canvas ones.
+  defp aldol_questions, do: QuestionSearch.for_concept("bank_aldol", limit: 5)
+  defp nitrile_questions, do: QuestionSearch.for_concept("bank_nitriles", limit: 5)
 
   describe "a student with no Question Bank history" do
     test "gets an empty profile and nothing is written", %{user: user, section: section} do

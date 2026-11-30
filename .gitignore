@@ -1,8 +1,9 @@
 # Build output: regenerate it with the build scripts.
-# Every folder in question-banks/ is a bank's output except these two inputs.
+# Every folder in question-banks/ is a bank's output except these inputs.
 question-banks/*/
 !question-banks/fonts/
 !question-banks/final_exam_figures/
+!question-banks/lt_variants/
 question-banks/*.zip
 question-banks/PREVIEW_*.html
 

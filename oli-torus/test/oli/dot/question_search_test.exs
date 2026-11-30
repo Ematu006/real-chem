@@ -57,9 +57,12 @@ defmodule Oli.Dot.QuestionSearchTest do
 
   describe "for_concept/2" do
     test "returns the concept's questions, preferring the ones asked for" do
-      all = QuestionSearch.for_concept("bank_aldol", limit: 10)
+      all = QuestionSearch.for_concept("bank_aldol", limit: 100)
       assert Enum.all?(all, &(&1.concept == "bank_aldol"))
-      assert length(all) == 5
+
+      # The five Canvas questions, plus the authored learning-type variants.
+      assert all |> Enum.filter(&String.starts_with?(&1.id, "qb:bank_aldol:")) |> length() == 5
+      assert length(all) > 5
 
       last = List.last(all)
       assert [%{id: id}] = QuestionSearch.for_concept("bank_aldol", prefer: [last.id], limit: 1)

@@ -134,7 +134,14 @@ defmodule OliWeb.Delivery.Student.QuestionBankLiveTest do
 
   defp enable_question_bank(_) do
     previous = Application.get_env(:oli, Oli.QuestionBank, [])
-    Application.put_env(:oli, Oli.QuestionBank, Keyword.put(previous, :enabled, true))
+    # The authored learning-type variants are off here so the tests below can
+    # count the twelve seeded Canvas questions; one test turns them back on.
+    Application.put_env(
+      :oli,
+      Oli.QuestionBank,
+      previous |> Keyword.put(:enabled, true) |> Keyword.put(:variants, false)
+    )
+
     on_exit(fn -> Application.put_env(:oli, Oli.QuestionBank, previous) end)
     :ok
   end
@@ -252,6 +259,22 @@ defmodule OliWeb.Delivery.Student.QuestionBankLiveTest do
 
       assert has_element?(view, "#qb-unit-1", "Start")
       assert render(view) =~ "12 questions"
+    end
+
+    test "with the learning-type variants on, the unit also offers them", %{
+      conn: conn,
+      section: section
+    } do
+      previous = Application.get_env(:oli, Oli.QuestionBank, [])
+      Application.put_env(:oli, Oli.QuestionBank, Keyword.delete(previous, :variants))
+      on_exit(fn -> Application.put_env(:oli, Oli.QuestionBank, previous) end)
+
+      expected = 12 + length(Enum.filter(Question.variant_questions(), &(&1.unit == "1")))
+
+      {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/question_bank")
+
+      assert has_element?(view, "#qb-unit-1", "Start")
+      assert render(view) =~ "#{expected} questions"
     end
 
     test "picking a unit opens the diagnostic with math-aware keyed containers", %{

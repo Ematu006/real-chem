@@ -4,997 +4,3610 @@
   "qb:bank_aa_mechanism:the-mechanism-of-fmoc-deprotection": {
    "concept": "bank_aa_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_aa_mechanism:the-role-of-nadph": {
    "concept": "bank_aa_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "analogy_intuition",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_aa_mechanism:the-second-step-forming-the-imine": {
    "concept": "bank_aa_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_aa_mechanism:which-amino-group-reacts-in-lysine-degradation": {
    "concept": "bank_aa_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "rule_theory",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_aa_mechanism:why-no-aldehyde-or-ketone-side-chains": {
    "concept": "bank_aa_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "analogy_intuition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_aa_mechanism:why-the-fmoc-proton-is-acidic": {
    "concept": "bank_aa_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "rule_theory",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_aa_synthesis:amidomalonate-synthesis-of-an-aromatic-amino-acid": {
    "concept": "bank_aa_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_aa_synthesis:choosing-the-alkyl-halide-for-an-amidomalonate-synthesis": {
    "concept": "bank_aa_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_aa_synthesis:protecting-an-amino-group-with-boc": {
    "concept": "bank_aa_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_aa_synthesis:reductive-amination-choosing-the-keto-acid": {
    "concept": "bank_aa_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_aa_synthesis:reductive-amination-with-a-branched-side-chain": {
    "concept": "bank_aa_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "worked_example"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_aa_synthesis:the-final-step-of-an-amidomalonate-synthesis": {
    "concept": "bank_aa_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "scaffolded_steps",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_aldol:a-mixed-aldol-synthesis-of-cinnamaldehyde": {
    "concept": "bank_aldol",
    "kind": "concept",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_aldol:ring-size-in-an-intramolecular-aldol": {
    "concept": "bank_aldol",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "rule_theory"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_aldol:the-major-product-of-an-intramolecular-aldol-cyclization": {
    "concept": "bank_aldol",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_aldol:the-nucleophile-in-an-acid-catalyzed-aldol": {
    "concept": "bank_aldol",
    "kind": "concept",
+   "learning_types": [
+    "arrow_mechanism",
+    "rule_theory"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_aldol:which-carbonyl-compound-self-condenses": {
    "concept": "bank_aldol",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "error_spotter"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_amine_mechanism:building-a-ring-by-double-alkylation": {
    "concept": "bank_amine_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "scaffolded_steps",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_mechanism:hofmann-rearrangement-what-migrates": {
    "concept": "bank_amine_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism",
+    "rule_theory"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_mechanism:recognizing-rearrangements-by-carbon-count": {
    "concept": "bank_amine_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "pattern_recognition",
+    "error_spotter"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_mechanism:reductive-amination-with-a-secondary-amine": {
    "concept": "bank_amine_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_mechanism:regiochemistry-of-hofmann-elimination": {
    "concept": "bank_amine_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "rule_theory",
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_mechanism:tandem-conjugate-addition-and-cyclization": {
    "concept": "bank_amine_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_mechanism:the-curtius-rearrangement": {
    "concept": "bank_amine_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_mechanism:the-electrophile-in-diazotization": {
    "concept": "bank_amine_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism",
+    "rule_theory"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_mechanism:the-gabriel-synthesis": {
    "concept": "bank_amine_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_mechanism:why-the-gabriel-synthesis-avoids-over-alkylation": {
    "concept": "bank_amine_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "analogy_intuition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_synthesis:a-secondary-amine-without-over-alkylation": {
    "concept": "bank_amine_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_synthesis:carboxylic-acid-to-primary-amide": {
    "concept": "bank_amine_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "pattern_recognition",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_synthesis:hofmann-rearrangement-of-an-amide": {
    "concept": "bank_amine_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "pattern_recognition",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_synthesis:making-a-tertiary-amine-cleanly": {
    "concept": "bank_amine_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_synthesis:primary-amine-from-an-alcohol-same-carbon-count": {
    "concept": "bank_amine_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_synthesis:primary-amine-one-carbon-longer": {
    "concept": "bank_amine_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_synthesis:reduction-of-an-amide": {
    "concept": "bank_amine_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "pattern_recognition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_synthesis:reductive-amination-in-a-drug-synthesis": {
    "concept": "bank_amine_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "exam_application",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_synthesis:shortening-a-chain-by-one-carbon": {
    "concept": "bank_amine_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amine_synthesis:two-carbon-bookkeeping-acid-to-a-longer-amine": {
    "concept": "bank_amine_synthesis",
    "kind": "synthesis",
+   "learning_types": [
+    "scaffolded_steps",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_amino_acids:charge-state-at-the-isoelectric-point": {
    "concept": "bank_amino_acids",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_amino_acids:identifying-an-amino-acid-from-its-side-chain": {
    "concept": "bank_amino_acids",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_amino_acids:restricted-rotation-about-an-amide-bond": {
    "concept": "bank_amino_acids",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "rule_theory"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_amino_acids:the-zwitterionic-form-of-an-amino-acid": {
    "concept": "bank_amino_acids",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_amino_acids:which-carboxyl-of-aspartame-is-esterified": {
    "concept": "bank_amino_acids",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_amino_acids:why-cysteine-is-l-but-r": {
    "concept": "bank_amino_acids",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "rule_theory"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_carbohydrates:assigning-d-or-l-to-a-natural-product": {
    "concept": "bank_carbohydrates",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_carbohydrates:classifying-a-monosaccharide": {
    "concept": "bank_carbohydrates",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_carbohydrates:counting-stereoisomers-after-chain-extension": {
    "concept": "bank_carbohydrates",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "rule_theory"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_carbohydrates:deducing-the-structure-of-a-nonreducing-disaccharide": {
    "concept": "bank_carbohydrates",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "rule_theory"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_carbohydrates:how-many-d-2-ketohexoses": {
    "concept": "bank_carbohydrates",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_carbohydrates:locating-a-glycosidic-link-by-methylation": {
    "concept": "bank_carbohydrates",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_carbohydrates:mutarotation-and-anomer-percentages": {
    "concept": "bank_carbohydrates",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_carbohydrates:recognizing-a-ketopentose": {
    "concept": "bank_carbohydrates",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_carbohydrates:stereochemical-relationship-between-two-different-sugars": {
    "concept": "bank_carbohydrates",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "rule_theory"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_carbohydrates:why-a-protected-sugar-is-still-reducing": {
    "concept": "bank_carbohydrates",
    "kind": "concept",
+   "learning_types": [
+    "error_spotter",
+    "rule_theory"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_carboxylic_acids:carboxylic-acid-plus-a-grignard-reagent": {
    "concept": "bank_carboxylic_acids",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "error_spotter"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_carboxylic_acids:chain-extension-butanoic-acid-to-pentanoic-acid": {
    "concept": "bank_carboxylic_acids",
    "kind": "concept",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_carboxylic_acids:choosing-between-nitrile-hydrolysis-and-grignard-carboxylati": {
    "concept": "bank_carboxylic_acids",
    "kind": "concept",
+   "learning_types": [
+    "synthesis_strategist",
+    "error_spotter"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_carboxylic_acids:directing-effects-in-a-substituted-benzoic-acid-synthesis": {
    "concept": "bank_carboxylic_acids",
    "kind": "concept",
+   "learning_types": [
+    "synthesis_strategist",
+    "rule_theory"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_carboxylic_acids:grignard-carboxylation-of-a-secondary-alkyl-halide": {
    "concept": "bank_carboxylic_acids",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_claisen:a-clean-mixed-claisen-with-diethyl-carbonate": {
    "concept": "bank_claisen",
    "kind": "concept",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_claisen:an-ester-enolate-meeting-an-aldehyde": {
    "concept": "bank_claisen",
    "kind": "concept",
+   "learning_types": [
+    "error_spotter",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_claisen:retro-claisen-cleavage": {
    "concept": "bank_claisen",
    "kind": "concept",
+   "learning_types": [
+    "arrow_mechanism",
+    "rule_theory"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_claisen:why-some-mixed-claisen-reactions-are-useless": {
    "concept": "bank_claisen",
    "kind": "concept",
+   "learning_types": [
+    "error_spotter",
+    "rule_theory"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_claisen:why-the-order-of-addition-matters": {
    "concept": "bank_claisen",
    "kind": "concept",
+   "learning_types": [
+    "analogy_intuition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_condensation_mech:aldol-condensation-after-dehydration": {
    "concept": "bank_condensation_mech",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_condensation_mech:intramolecular-aldol-addition": {
    "concept": "bank_condensation_mech",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_condensation_mech:stork-enamine-alkylation": {
    "concept": "bank_condensation_mech",
    "kind": "concept",
+   "learning_types": [
+    "arrow_mechanism",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_condensation_mech:the-electrophile-in-a-mannich-reaction": {
    "concept": "bank_condensation_mech",
    "kind": "concept",
+   "learning_types": [
+    "arrow_mechanism",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_condensation_mech:the-knoevenagel-condensation": {
    "concept": "bank_condensation_mech",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_cope_claisen_practice:practice-aliphatic-claisen-rearrangement": {
    "concept": "bank_cope_claisen_practice",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_cope_claisen_practice:practice-allyl-inversion-in-a-claisen": {
    "concept": "bank_cope_claisen_practice",
    "kind": "concept",
+   "learning_types": [
+    "arrow_mechanism",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_cope_claisen_practice:practice-aryl-claisen-rearrangement": {
    "concept": "bank_cope_claisen_practice",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_cope_claisen_practice:practice-classifying-a-sigmatropic-shift": {
    "concept": "bank_cope_claisen_practice",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_cope_claisen_practice:practice-cope-versus-claisen": {
    "concept": "bank_cope_claisen_practice",
    "kind": "concept",
+   "learning_types": [
+    "error_spotter",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_cope_claisen_practice:practice-electron-count-and-transition-state": {
    "concept": "bank_cope_claisen_practice",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_cope_claisen_practice:practice-predicting-a-cope-product": {
    "concept": "bank_cope_claisen_practice",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_cope_claisen_practice:practice-propargyl-claisen-rearrangement": {
    "concept": "bank_cope_claisen_practice",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_cope_claisen_practice:practice-the-para-claisen-rearrangement": {
    "concept": "bank_cope_claisen_practice",
    "kind": "concept",
+   "learning_types": [
+    "arrow_mechanism",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_cope_claisen_practice:practice-why-the-aryl-claisen-product-tautomerizes": {
    "concept": "bank_cope_claisen_practice",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_derivative_reactions:acid-chloride-plus-a-diorganocopper-reagent": {
    "concept": "bank_derivative_reactions",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_derivative_reactions:excess-grignard-reagent-with-a-carbonate-diester": {
    "concept": "bank_derivative_reactions",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_derivative_reactions:grignard-addition-to-a-strained-lactone": {
    "concept": "bank_derivative_reactions",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_derivative_reactions:partial-reduction-of-an-ester-with-dibah": {
    "concept": "bank_derivative_reactions",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_derivative_reactions:reduction-of-an-amide": {
    "concept": "bank_derivative_reactions",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_electrocyclic_practice:practice-4-pi-thermal-closure-of-an-e-e-diene": {
    "concept": "bank_electrocyclic_practice",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "rule_theory"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_electrocyclic_practice:practice-4-pi-thermal-closure-of-an-e-z-diene": {
    "concept": "bank_electrocyclic_practice",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "rule_theory"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_electrocyclic_practice:practice-6-pi-thermal-ring-closure": {
    "concept": "bank_electrocyclic_practice",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "rule_theory"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_electrocyclic_practice:practice-8-pi-photochemical-closure": {
    "concept": "bank_electrocyclic_practice",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_electrocyclic_practice:practice-an-8-pi-thermal-closure": {
    "concept": "bank_electrocyclic_practice",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_electrocyclic_practice:practice-choosing-conditions-for-a-target-isomer": {
    "concept": "bank_electrocyclic_practice",
    "kind": "concept",
+   "learning_types": [
+    "synthesis_strategist",
+    "rule_theory"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_electrocyclic_practice:practice-electrocyclic-ring-opening": {
    "concept": "bank_electrocyclic_practice",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "rule_theory"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_electrocyclic_practice:practice-same-triene-photochemical-conditions": {
    "concept": "bank_electrocyclic_practice",
    "kind": "concept",
+   "learning_types": [
+    "error_spotter",
+    "rule_theory"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_electrocyclic_practice:practice-selection-rule-lookup": {
    "concept": "bank_electrocyclic_practice",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_electrocyclic_practice:practice-which-orbital-controls-the-outcome": {
    "concept": "bank_electrocyclic_practice",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_enols_tautomers:a-bulky-grignard-reagent-acting-as-a-base": {
    "concept": "bank_enols_tautomers",
    "kind": "concept",
+   "learning_types": [
+    "error_spotter",
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_enols_tautomers:a-carbonyl-compound-that-will-not-enolize": {
    "concept": "bank_enols_tautomers",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_enols_tautomers:base-catalyzed-isomerization-of-a-cyclopentenone": {
    "concept": "bank_enols_tautomers",
    "kind": "concept",
+   "learning_types": [
+    "arrow_mechanism",
+    "rule_theory"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_enols_tautomers:conjugation-drives-an-alkene-into-conjugation": {
    "concept": "bank_enols_tautomers",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_enols_tautomers:counting-acidic-hydrogens-by-deuterium-exchange": {
    "concept": "bank_enols_tautomers",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_enols_tautomers:enol-to-keto-tautomerization": {
    "concept": "bank_enols_tautomers",
    "kind": "concept",
+   "learning_types": [
+    "arrow_mechanism",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_enols_tautomers:the-most-acidic-hydrogens-in-a-1-3-diketone": {
    "concept": "bank_enols_tautomers",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_enols_tautomers:which-enol-can-form": {
    "concept": "bank_enols_tautomers",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_enols_tautomers:which-ketone-racemizes-in-base": {
    "concept": "bank_enols_tautomers",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "rule_theory"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_enols_tautomers:why-gamma-hydrogens-are-acidic": {
    "concept": "bank_enols_tautomers",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_exam1_general:converting-a-carboxylic-acid-to-an-acid-chloride": {
    "concept": "bank_exam1_general",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_exam1_general:frontier-molecular-orbital-analysis-of-a-polar-reaction": {
    "concept": "bank_exam1_general",
    "kind": "exam",
+   "learning_types": [
+    "rule_theory",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 7
   },
   "qb:bank_exam1_general:ranking-relative-acidity": {
    "concept": "bank_exam1_general",
    "kind": "exam",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_exam1_general:transesterification": {
    "concept": "bank_exam1_general",
    "kind": "exam",
+   "learning_types": [
+    "arrow_mechanism",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_exam_2:exam-2-curtius-rearrangement-to-a-primary-amine": {
    "concept": "bank_exam_2",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "exam_application"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_exam_2:exam-2-diazonium-salt-plus-a-thiol": {
    "concept": "bank_exam_2",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "exam_application"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_exam_2:exam-2-hofmann-elimination-of-2-aminobutane": {
    "concept": "bank_exam_2",
    "kind": "exam",
+   "learning_types": [
+    "rule_theory",
+    "exam_application"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_exam_2:exam-2-isoelectric-point-of-a-tetrapeptide": {
    "concept": "bank_exam_2",
    "kind": "exam",
+   "learning_types": [
+    "rule_theory",
+    "exam_application"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_exam_2:exam-2-levels-of-protein-structure-in-hemoglobin": {
    "concept": "bank_exam_2",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_exam_2:exam-2-reading-a-glycine-titration-curve": {
    "concept": "bank_exam_2",
    "kind": "exam",
+   "learning_types": [
+    "rule_theory",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 4
   },
   "qb:bank_exam_2:exam-2-sandmeyer-reaction-with-cucn": {
    "concept": "bank_exam_2",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "exam_application"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_fatty_acids_soap:fatty-acids-identify-the-omega-3": {
    "concept": "bank_fatty_acids_soap",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 6
   },
   "qb:bank_fatty_acids_soap:melting-point-cis-versus-trans-geometry": {
    "concept": "bank_fatty_acids_soap",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 6
   },
   "qb:bank_fatty_acids_soap:melting-point-effect-of-the-number-of-double-bonds-highest": {
    "concept": "bank_fatty_acids_soap",
    "kind": "concept",
+   "learning_types": [
+    "analogy_intuition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "canvas",
    "unit": 6
   },
   "qb:bank_fatty_acids_soap:melting-point-effect-of-the-number-of-double-bonds-lowest": {
    "concept": "bank_fatty_acids_soap",
    "kind": "concept",
+   "learning_types": [
+    "analogy_intuition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "canvas",
    "unit": 6
   },
   "qb:bank_fatty_acids_soap:melting-point-ranking-saturated-trans-and-cis": {
    "concept": "bank_fatty_acids_soap",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "rule_theory"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 6
   },
   "qb:bank_fatty_acids_soap:soap-how-micelles-dissolve-grease": {
    "concept": "bank_fatty_acids_soap",
    "kind": "concept",
+   "learning_types": [
+    "analogy_intuition",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "canvas",
    "unit": 6
   },
   "qb:bank_final_exam:final-exam-q01": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "exam_application"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q02": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "exam_application"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q03": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "scaffolded_steps",
+    "exam_application"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q04": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "scaffolded_steps",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q05": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "synthesis_strategist",
+    "exam_application"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q06": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "rule_theory",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q07": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "rule_theory",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q08": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "rule_theory",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q09": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "exam_application"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q10": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q11": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q12": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q13": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q14": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "error_spotter",
+    "rule_theory"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q15": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "scaffolded_steps",
+    "exam_application"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q16": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "exam_application"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q17": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "synthesis_strategist",
+    "exam_application"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q18": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q19": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "visual_spatial",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q20": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "arrow_mechanism",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_final_exam:final-exam-q21": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "rule_theory",
+    "error_spotter"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_final_exam:final-exam-q22": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "exam_application"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_final_exam:final-exam-q23": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_final_exam:final-exam-q24": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "arrow_mechanism",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_final_exam:final-exam-q25": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "rule_theory",
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_final_exam:final-exam-q26": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_final_exam:final-exam-q27": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_final_exam:final-exam-q28": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_final_exam:final-exam-q29": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_final_exam:final-exam-q30": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "analogy_intuition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "canvas",
    "unit": 3
   },
   "qb:bank_final_exam:final-exam-q31": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q32": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q33": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "visual_spatial",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q34": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q35": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q36": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q37": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q38": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "scaffolded_steps",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q39": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "scaffolded_steps",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q40": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "scaffolded_steps",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q41": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "visual_spatial",
+    "rule_theory"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q42": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "visual_spatial",
+    "rule_theory"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q43": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "analogy_intuition",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q44": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q45": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q46": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q47": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "rule_theory",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q48": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "arrow_mechanism",
+    "rule_theory"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 5
   },
   "qb:bank_final_exam:final-exam-q49": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "scaffolded_steps",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 6
   },
   "qb:bank_final_exam:final-exam-q50": {
    "concept": "bank_final_exam",
    "kind": "exam",
+   "learning_types": [
+    "analogy_intuition",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "canvas",
    "unit": 6
   },
   "qb:bank_halogenation_alkylation:a-malonic-ester-synthesis-that-cannot-work": {
    "concept": "bank_halogenation_alkylation",
    "kind": "concept",
+   "learning_types": [
+    "error_spotter",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_halogenation_alkylation:acid-catalyzed-alpha-bromination": {
    "concept": "bank_halogenation_alkylation",
    "kind": "concept",
+   "learning_types": [
+    "arrow_mechanism",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_halogenation_alkylation:alkylation-of-a-1-3-diketone": {
    "concept": "bank_halogenation_alkylation",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_halogenation_alkylation:lda-mediated-ester-alkylation": {
    "concept": "bank_halogenation_alkylation",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_halogenation_alkylation:limits-of-the-malonic-ester-synthesis": {
    "concept": "bank_halogenation_alkylation",
    "kind": "concept",
+   "learning_types": [
+    "error_spotter",
+    "rule_theory"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_halogenation_alkylation:making-the-second-alkylation-go-where-you-want": {
    "concept": "bank_halogenation_alkylation",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_halogenation_alkylation:planning-an-acetoacetic-ester-synthesis": {
    "concept": "bank_halogenation_alkylation",
    "kind": "concept",
+   "learning_types": [
+    "synthesis_strategist",
+    "worked_example"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_halogenation_alkylation:stereochemistry-of-beta-keto-acid-decarboxylation": {
    "concept": "bank_halogenation_alkylation",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_halogenation_alkylation:which-compound-gives-a-positive-haloform-test": {
    "concept": "bank_halogenation_alkylation",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_halogenation_alkylation:why-monohalogenation-needs-acid-not-base": {
    "concept": "bank_halogenation_alkylation",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "error_spotter"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_lipid_classes:lipid-classes-identify-the-phosphatide": {
    "concept": "bank_lipid_classes",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 6
   },
   "qb:bank_lipid_classes:lipid-classes-identify-the-steroid": {
    "concept": "bank_lipid_classes",
    "kind": "concept",
+   "learning_types": [
+    "visual_spatial",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "canvas",
    "unit": 6
   },
   "qb:bank_lipid_classes:lipid-classes-identify-the-terpenoid": {
    "concept": "bank_lipid_classes",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 6
   },
   "qb:bank_lipid_classes:lipid-classes-identify-the-triacylglycerol": {
    "concept": "bank_lipid_classes",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 6
   },
   "qb:bank_michael:choosing-the-acceptor-for-a-substituted-annulation": {
    "concept": "bank_michael",
    "kind": "concept",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_michael:conjugate-versus-direct-addition": {
    "concept": "bank_michael",
    "kind": "concept",
+   "learning_types": [
+    "error_spotter",
+    "rule_theory"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_michael:identifying-the-michael-donor-and-acceptor": {
    "concept": "bank_michael",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_michael:the-robinson-annulation": {
    "concept": "bank_michael",
    "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_michael:why-use-an-enamine-instead-of-an-enolate": {
    "concept": "bank_michael",
    "kind": "concept",
+   "learning_types": [
+    "rule_theory",
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "canvas",
    "unit": 2
   },
   "qb:bank_nas_mechanism:acid-catalyzed-transesterification": {
    "concept": "bank_nas_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_nas_mechanism:an-unusual-leaving-group-in-the-iodoform-reaction": {
    "concept": "bank_nas_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism",
+    "rule_theory"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_nas_mechanism:anhydride-plus-ammonia-cyclic-imide-formation": {
    "concept": "bank_nas_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_nas_mechanism:steric-effects-on-saponification-rate": {
    "concept": "bank_nas_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "analogy_intuition",
+    "rule_theory"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_nas_mechanism:why-fischer-esterification-fails-on-a-hindered-acid": {
    "concept": "bank_nas_mechanism",
    "kind": "mechanism",
+   "learning_types": [
+    "analogy_intuition",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_nitriles:converting-butanenitrile-into-a-ketone": {
    "concept": "bank_nitriles",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_nitriles:dehydration-of-a-primary-amide": {
    "concept": "bank_nitriles",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_nitriles:first-step-of-acid-catalyzed-nitrile-hydrolysis": {
    "concept": "bank_nitriles",
    "kind": "concept",
+   "learning_types": [
+    "arrow_mechanism",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_nitriles:nitrile-plus-grignard-reagent": {
    "concept": "bank_nitriles",
    "kind": "concept",
+   "learning_types": [
+    "pattern_recognition",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "canvas",
    "unit": 1
   },
   "qb:bank_nitriles:the-ritter-reaction": {
    "concept": "bank_nitriles",
    "kind": "concept",
+   "learning_types": [
+    "arrow_mechanism",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "canvas",
    "unit": 1
+  },
+  "qb:lt:u1:bank_carboxylic_acids:analogy_intuition:carboxylate-shared-charge": {
+   "concept": "bank_carboxylic_acids",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_carboxylic_acids:rule_theory:acidity-and-inductive-effect": {
+   "concept": "bank_carboxylic_acids",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_carboxylic_acids:synthesis_strategist:cyclohexanecarboxylic-acid-retro": {
+   "concept": "bank_carboxylic_acids",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_carboxylic_acids:visual_spatial:acetic-acid-dimer": {
+   "concept": "bank_carboxylic_acids",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_derivative_reactions:arrow_mechanism:lah-ester-collapse": {
+   "concept": "bank_derivative_reactions",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_derivative_reactions:error_spotter:gilman-vs-grignard": {
+   "concept": "bank_derivative_reactions",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_derivative_reactions:pattern_recognition:ester-to-aldehyde-reagent": {
+   "concept": "bank_derivative_reactions",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_derivative_reactions:synthesis_strategist:triethylcarbinol-retro": {
+   "concept": "bank_derivative_reactions",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_derivative_reactions:worked_example:ester-two-grignards-analog": {
+   "concept": "bank_derivative_reactions",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_exam1_general:exam_application:acid-chloride-amide-reduction": {
+   "concept": "bank_exam1_general",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_nas_mechanism:analogy_intuition:saponification-trapdoor": {
+   "concept": "bank_nas_mechanism",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_nas_mechanism:arrow_mechanism:fischer-first-arrow": {
+   "concept": "bank_nas_mechanism",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_nas_mechanism:error_spotter:sn2-at-carbonyl-error": {
+   "concept": "bank_nas_mechanism",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_nas_mechanism:rule_theory:acyl-derivative-reactivity-order": {
+   "concept": "bank_nas_mechanism",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_nas_mechanism:scaffolded_steps:anhydride-aniline-steps": {
+   "concept": "bank_nas_mechanism",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_nas_mechanism:visual_spatial:burgi-dunitz-approach": {
+   "concept": "bank_nas_mechanism",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_nitriles:exam_application:nitrile-grignard-reduction": {
+   "concept": "bank_nitriles",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_nitriles:pattern_recognition:amide-to-nitrile-reagent": {
+   "concept": "bank_nitriles",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_nitriles:scaffolded_steps:nitrile-acid-hydrolysis-steps": {
+   "concept": "bank_nitriles",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u1:bank_nitriles:worked_example:nitrile-grignard-analog": {
+   "concept": "bank_nitriles",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 1
+  },
+  "qb:lt:u2:bank_aldol:analogy_intuition:ketone-aldol-crowding": {
+   "concept": "bank_aldol",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_aldol:arrow_mechanism:base-aldol-cc-bond": {
+   "concept": "bank_aldol",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_aldol:error_spotter:benzaldehyde-enolate-error": {
+   "concept": "bank_aldol",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_aldol:exam_application:chalcone-three-step": {
+   "concept": "bank_aldol",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_aldol:visual_spatial:heptanedione-ring-size": {
+   "concept": "bank_aldol",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_claisen:analogy_intuition:claisen-full-equivalent": {
+   "concept": "bank_claisen",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_claisen:synthesis_strategist:dieckmann-retro": {
+   "concept": "bank_claisen",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_condensation_mech:arrow_mechanism:e1cb-dehydration": {
+   "concept": "bank_condensation_mech",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_condensation_mech:pattern_recognition:knoevenagel-signature": {
+   "concept": "bank_condensation_mech",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_condensation_mech:scaffolded_steps:hexanedione-steps": {
+   "concept": "bank_condensation_mech",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_enols_tautomers:rule_theory:dicarbonyl-acidity-rule": {
+   "concept": "bank_enols_tautomers",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_enols_tautomers:visual_spatial:which-ketone-racemizes": {
+   "concept": "bank_enols_tautomers",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_exam1_general:exam_application:enamine-michael-sequence": {
+   "concept": "bank_exam1_general",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_halogenation_alkylation:error_spotter:aryl-halide-malonate-error": {
+   "concept": "bank_halogenation_alkylation",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_halogenation_alkylation:pattern_recognition:malonic-ester-pattern": {
+   "concept": "bank_halogenation_alkylation",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_halogenation_alkylation:rule_theory:kinetic-vs-thermodynamic-enolate": {
+   "concept": "bank_halogenation_alkylation",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_halogenation_alkylation:worked_example:acetoacetic-ester-benzyl": {
+   "concept": "bank_halogenation_alkylation",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_michael:scaffolded_steps:robinson-ring-closing-step": {
+   "concept": "bank_michael",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_michael:synthesis_strategist:michael-retro-dione": {
+   "concept": "bank_michael",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u2:bank_michael:worked_example:michael-malonate-analog": {
+   "concept": "bank_michael",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 2
+  },
+  "qb:lt:u3:bank_amine_mechanism:analogy_intuition:aniline-lone-pair-shared": {
+   "concept": "bank_amine_mechanism",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_mechanism:arrow_mechanism:carbamic-acid-decarboxylation": {
+   "concept": "bank_amine_mechanism",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_mechanism:arrow_mechanism:reductive-amination-hydride-target": {
+   "concept": "bank_amine_mechanism",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_mechanism:error_spotter:hofmann-vs-reduction-carbon-count": {
+   "concept": "bank_amine_mechanism",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_mechanism:rule_theory:amide-nitrogen-not-basic": {
+   "concept": "bank_amine_mechanism",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_mechanism:scaffolded_steps:gabriel-steps": {
+   "concept": "bank_amine_mechanism",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_mechanism:visual_spatial:hofmann-anti-periplanar": {
+   "concept": "bank_amine_mechanism",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_mechanism:visual_spatial:pyramidal-inversion": {
+   "concept": "bank_amine_mechanism",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_mechanism:worked_example:curtius-hexanoyl": {
+   "concept": "bank_amine_mechanism",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_synthesis:analogy_intuition:ammonia-alkylation-snowball": {
+   "concept": "bank_amine_synthesis",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_synthesis:error_spotter:alkyl-diazonium-sandmeyer-error": {
+   "concept": "bank_amine_synthesis",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_synthesis:pattern_recognition:hofmann-reagent-pattern": {
+   "concept": "bank_amine_synthesis",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_synthesis:rule_theory:isomer-boiling-points": {
+   "concept": "bank_amine_synthesis",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_synthesis:scaffolded_steps:sandmeyer-cyanide-hydrolysis-steps": {
+   "concept": "bank_amine_synthesis",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_synthesis:synthesis_strategist:chain-extension-amine": {
+   "concept": "bank_amine_synthesis",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_synthesis:synthesis_strategist:secondary-amine-reductive-retro": {
+   "concept": "bank_amine_synthesis",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_amine_synthesis:worked_example:reductive-amination-dimethylamine": {
+   "concept": "bank_amine_synthesis",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_exam_2:exam_application:nitrobenzene-to-benzylamine": {
+   "concept": "bank_exam_2",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_exam_2:exam_application:pentanoic-acid-hofmann-sequence": {
+   "concept": "bank_exam_2",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u3:bank_exam_2:pattern_recognition:aniline-to-bromobenzene": {
+   "concept": "bank_exam_2",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 3
+  },
+  "qb:lt:u4:bank_aa_mechanism:arrow_mechanism:dcc-coupling-intermediate": {
+   "concept": "bank_aa_mechanism",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_aa_mechanism:arrow_mechanism:strecker-cyanide-attack": {
+   "concept": "bank_aa_mechanism",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_aa_mechanism:scaffolded_steps:fmoc-spps-cycle": {
+   "concept": "bank_aa_mechanism",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_aa_synthesis:error_spotter:unprotected-coupling": {
+   "concept": "bank_aa_synthesis",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_aa_synthesis:exam_application:strecker-then-esterify": {
+   "concept": "bank_aa_synthesis",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_aa_synthesis:pattern_recognition:boc-removal-signature": {
+   "concept": "bank_aa_synthesis",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_aa_synthesis:scaffolded_steps:amidomalonate-leucine": {
+   "concept": "bank_aa_synthesis",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_aa_synthesis:synthesis_strategist:dipeptide-protection-plan": {
+   "concept": "bank_aa_synthesis",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_aa_synthesis:synthesis_strategist:strecker-isoleucine-retro": {
+   "concept": "bank_aa_synthesis",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_aa_synthesis:worked_example:amidomalonate-benzyl": {
+   "concept": "bank_aa_synthesis",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_aa_synthesis:worked_example:strecker-valine": {
+   "concept": "bank_aa_synthesis",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_amino_acids:analogy_intuition:glycine-internal-salt": {
+   "concept": "bank_amino_acids",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_amino_acids:analogy_intuition:proline-helix-breaker": {
+   "concept": "bank_amino_acids",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_amino_acids:error_spotter:neutral-alanine-at-ph7": {
+   "concept": "bank_amino_acids",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_amino_acids:pattern_recognition:ninhydrin-test": {
+   "concept": "bank_amino_acids",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_amino_acids:rule_theory:henderson-hasselbalch-alanine": {
+   "concept": "bank_amino_acids",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_amino_acids:rule_theory:lysine-pi-rule": {
+   "concept": "bank_amino_acids",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_amino_acids:visual_spatial:alpha-helix-hydrogen-bonds": {
+   "concept": "bank_amino_acids",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_amino_acids:visual_spatial:l-alanine-fischer": {
+   "concept": "bank_amino_acids",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u4:bank_exam_2:exam_application:tripeptide-pi-estimate": {
+   "concept": "bank_exam_2",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 4
+  },
+  "qb:lt:u5:bank_carbohydrates:analogy_intuition:cellulose-planks-vs-amylose-spring": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:analogy_intuition:sucrose-locked-anomerics": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:arrow_mechanism:glycoside-oxocarbenium": {
+   "concept": "bank_carbohydrates",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:arrow_mechanism:mutarotation-open-chain": {
+   "concept": "bank_carbohydrates",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:error_spotter:fructose-reducing-error": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:error_spotter:glycoside-mutarotation-error": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:exam_application:glucitol-periodate": {
+   "concept": "bank_carbohydrates",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:exam_application:methylate-then-hydrolyze": {
+   "concept": "bank_carbohydrates",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:pattern_recognition:aldose-selective-oxidant": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:pattern_recognition:lactose-identification": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:rule_theory:anomeric-effect": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:rule_theory:sucrose-inversion": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:scaffolded_steps:galactose-aldaric-acid": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:scaffolded_steps:osazone-steps": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "rule_theory"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:synthesis_strategist:lyxose-kiliani-retro": {
+   "concept": "bank_carbohydrates",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:synthesis_strategist:maltose-to-glucaric-acid": {
+   "concept": "bank_carbohydrates",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:visual_spatial:beta-glucose-chair": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:visual_spatial:haworth-beta-d": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:worked_example:kiliani-fischer-erythrose": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u5:bank_carbohydrates:worked_example:ruff-ribose": {
+   "concept": "bank_carbohydrates",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 5
+  },
+  "qb:lt:u6:bank_fatty_acids_soap:analogy_intuition:hard-water-scum": {
+   "concept": "bank_fatty_acids_soap",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_fatty_acids_soap:arrow_mechanism:biodiesel-transesterification": {
+   "concept": "bank_fatty_acids_soap",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_fatty_acids_soap:arrow_mechanism:saponification-leaving-group": {
+   "concept": "bank_fatty_acids_soap",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_fatty_acids_soap:error_spotter:cis-trans-melting-point-error": {
+   "concept": "bank_fatty_acids_soap",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_fatty_acids_soap:exam_application:triolein-three-step": {
+   "concept": "bank_fatty_acids_soap",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_fatty_acids_soap:pattern_recognition:bromine-test-unsaturation": {
+   "concept": "bank_fatty_acids_soap",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_fatty_acids_soap:rule_theory:iodine-number-rule": {
+   "concept": "bank_fatty_acids_soap",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_fatty_acids_soap:scaffolded_steps:saponification-stoichiometry": {
+   "concept": "bank_fatty_acids_soap",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_fatty_acids_soap:synthesis_strategist:methyl-oleate-from-triolein": {
+   "concept": "bank_fatty_acids_soap",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_fatty_acids_soap:worked_example:saponify-triolein": {
+   "concept": "bank_fatty_acids_soap",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_lipid_classes:analogy_intuition:cholesterol-fluidity-buffer": {
+   "concept": "bank_lipid_classes",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_lipid_classes:error_spotter:cholesterol-saponify-error": {
+   "concept": "bank_lipid_classes",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_lipid_classes:exam_application:mixed-triglyceride-hydrogenation": {
+   "concept": "bank_lipid_classes",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_lipid_classes:pattern_recognition:wax-hydrolysis-signature": {
+   "concept": "bank_lipid_classes",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_lipid_classes:rule_theory:hydrophobic-effect-assembly": {
+   "concept": "bank_lipid_classes",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_lipid_classes:scaffolded_steps:terpene-class-by-carbons": {
+   "concept": "bank_lipid_classes",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_lipid_classes:synthesis_strategist:tristearin-to-stearyl-alcohol": {
+   "concept": "bank_lipid_classes",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_lipid_classes:visual_spatial:phospholipid-bilayer": {
+   "concept": "bank_lipid_classes",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_lipid_classes:visual_spatial:steroid-ring-skeleton": {
+   "concept": "bank_lipid_classes",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u6:bank_lipid_classes:worked_example:hydrogenate-trilinolein": {
+   "concept": "bank_lipid_classes",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 6
+  },
+  "qb:lt:u7:bank_cope_claisen_practice:analogy_intuition:claisen-carbonyl-driving-force": {
+   "concept": "bank_cope_claisen_practice",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_cope_claisen_practice:arrow_mechanism:claisen-allyl-vinyl-ether-arrows": {
+   "concept": "bank_cope_claisen_practice",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_cope_claisen_practice:arrow_mechanism:cope-bond-count": {
+   "concept": "bank_cope_claisen_practice",
+   "kind": "mechanism",
+   "learning_types": [
+    "arrow_mechanism"
+   ],
+   "primary_learning_type": "arrow_mechanism",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_cope_claisen_practice:error_spotter:ionic-claisen-error": {
+   "concept": "bank_cope_claisen_practice",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_cope_claisen_practice:exam_application:cope-then-hydrogenate-trick": {
+   "concept": "bank_cope_claisen_practice",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_cope_claisen_practice:pattern_recognition:sigmatropic-label-3-3": {
+   "concept": "bank_cope_claisen_practice",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_cope_claisen_practice:rule_theory:thermal-sigmatropic-allowed": {
+   "concept": "bank_cope_claisen_practice",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_cope_claisen_practice:scaffolded_steps:methylhexadiene-cope-steps": {
+   "concept": "bank_cope_claisen_practice",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "visual_spatial"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_cope_claisen_practice:synthesis_strategist:o-allylphenol-route": {
+   "concept": "bank_cope_claisen_practice",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "scaffolded_steps"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_cope_claisen_practice:visual_spatial:meso-cope-chair": {
+   "concept": "bank_cope_claisen_practice",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_cope_claisen_practice:worked_example:crotyl-vinyl-ether-analog": {
+   "concept": "bank_cope_claisen_practice",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_electrocyclic_practice:analogy_intuition:matching-phases-conrotatory": {
+   "concept": "bank_electrocyclic_practice",
+   "kind": "concept",
+   "learning_types": [
+    "analogy_intuition"
+   ],
+   "primary_learning_type": "analogy_intuition",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_electrocyclic_practice:error_spotter:triene-conrotatory-error": {
+   "concept": "bank_electrocyclic_practice",
+   "kind": "concept",
+   "learning_types": [
+    "error_spotter"
+   ],
+   "primary_learning_type": "error_spotter",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_electrocyclic_practice:scaffolded_steps:photochemical-ezz-triene": {
+   "concept": "bank_electrocyclic_practice",
+   "kind": "concept",
+   "learning_types": [
+    "scaffolded_steps",
+    "rule_theory"
+   ],
+   "primary_learning_type": "scaffolded_steps",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_electrocyclic_practice:synthesis_strategist:trans-dimethylcyclohexadiene-retro": {
+   "concept": "bank_electrocyclic_practice",
+   "kind": "synthesis",
+   "learning_types": [
+    "synthesis_strategist",
+    "rule_theory"
+   ],
+   "primary_learning_type": "synthesis_strategist",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_electrocyclic_practice:visual_spatial:trans-cyclobutene-opening": {
+   "concept": "bank_electrocyclic_practice",
+   "kind": "concept",
+   "learning_types": [
+    "visual_spatial"
+   ],
+   "primary_learning_type": "visual_spatial",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_electrocyclic_practice:worked_example:triene-ezz-analog": {
+   "concept": "bank_electrocyclic_practice",
+   "kind": "concept",
+   "learning_types": [
+    "worked_example"
+   ],
+   "primary_learning_type": "worked_example",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_exam1_general:exam_application:claisen-then-hydrogenate": {
+   "concept": "bank_exam1_general",
+   "kind": "exam",
+   "learning_types": [
+    "exam_application",
+    "synthesis_strategist"
+   ],
+   "primary_learning_type": "exam_application",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_exam1_general:pattern_recognition:diels-alder-signature": {
+   "concept": "bank_exam1_general",
+   "kind": "concept",
+   "learning_types": [
+    "pattern_recognition"
+   ],
+   "primary_learning_type": "pattern_recognition",
+   "source": "learning_type_variant",
+   "unit": 7
+  },
+  "qb:lt:u7:bank_exam1_general:rule_theory:diels-alder-fmo-gap": {
+   "concept": "bank_exam1_general",
+   "kind": "concept",
+   "learning_types": [
+    "rule_theory"
+   ],
+   "primary_learning_type": "rule_theory",
+   "source": "learning_type_variant",
+   "unit": 7
   }
  },
  "units": {

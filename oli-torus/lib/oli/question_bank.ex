@@ -61,6 +61,7 @@ defmodule Oli.QuestionBank do
     |> Enum.map(&Question.from_revision(&1, map))
     |> Enum.reject(&is_nil/1)
     |> Enum.uniq_by(& &1.id)
+    |> Question.merge_with_variants()
     |> Enum.group_by(& &1.unit)
   end
 
