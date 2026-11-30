@@ -9,7 +9,7 @@ defmodule OliWeb.Delivery.Student.DotLive do
   use OliWeb, :live_view
 
   alias Oli.Dot
-  alias Oli.Dot.{Markdown, Profiles, StudentProfile}
+  alias Oli.Dot.{Markdown, Message, Profiles, StudentProfile}
 
   @chunk_interval_ms 30
   @thinking_delay_ms 450
@@ -30,10 +30,13 @@ defmodule OliWeb.Delivery.Student.DotLive do
      socket
      |> assign(
        active_tab: :dot,
-       conversations: Dot.list_conversations(user.id, section.id),
+       # Admins previewing a section have no user: they can chat, but nothing is saved.
+       persist: not is_nil(user),
+       conversations: list_conversations(user, section),
        conversation: nil,
        messages: [],
        streaming: nil,
+       show_threads: false,
        starter_prompts: @starter_prompts
      )
      |> allow_upload(:attachment,
@@ -42,6 +45,9 @@ defmodule OliWeb.Delivery.Student.DotLive do
        max_file_size: 8_000_000
      )}
   end
+
+  # The sidebar toggler patches the current route; nothing to do on patch.
+  def handle_params(_params, _uri, socket), do: {:noreply, socket}
 
   # ---- events ------------------------------------------------------------
 
@@ -55,11 +61,15 @@ defmodule OliWeb.Delivery.Student.DotLive do
   def handle_event("cancel_upload", %{"ref" => ref}, socket),
     do: {:noreply, cancel_upload(socket, :attachment, ref)}
 
+  def handle_event("toggle_threads", _params, socket),
+    do: {:noreply, assign(socket, show_threads: not socket.assigns.show_threads)}
+
   def handle_event("new_chat", _params, socket) do
-    {:noreply, socket |> stop_stream() |> assign(conversation: nil, messages: [])}
+    {:noreply,
+     socket |> stop_stream() |> assign(conversation: nil, messages: [], show_threads: false)}
   end
 
-  def handle_event("open_thread", %{"id" => id}, socket) do
+  def handle_event("open_thread", %{"id" => id}, %{assigns: %{persist: true}} = socket) do
     user = socket.assigns.ctx.user
     section = socket.assigns.section
 
@@ -68,13 +78,17 @@ defmodule OliWeb.Delivery.Student.DotLive do
       {:noreply,
        socket
        |> stop_stream()
-       |> assign(conversation: conversation, messages: Dot.list_messages(conversation))}
+       |> assign(
+         conversation: conversation,
+         messages: Dot.list_messages(conversation),
+         show_threads: false
+       )}
     else
       _ -> {:noreply, socket}
     end
   end
 
-  def handle_event("delete_thread", %{"id" => id}, socket) do
+  def handle_event("delete_thread", %{"id" => id}, %{assigns: %{persist: true}} = socket) do
     user = socket.assigns.ctx.user
     section = socket.assigns.section
 
@@ -93,6 +107,10 @@ defmodule OliWeb.Delivery.Student.DotLive do
       _ -> {:noreply, socket}
     end
   end
+
+  # Admin preview has no saved threads.
+  def handle_event(event, _params, socket) when event in ["open_thread", "delete_thread"],
+    do: {:noreply, socket}
 
   # ---- streaming ---------------------------------------------------------
 
@@ -138,7 +156,7 @@ defmodule OliWeb.Delivery.Student.DotLive do
 
     with {:ok, conversation} <- ensure_conversation(socket, message),
          {:ok, user_message} <-
-           Dot.add_message(conversation, %{
+           record_message(socket, conversation, %{
              role: :user,
              content: message,
              blocks: Enum.map(attachments, &%{"type" => "attachment", "name" => &1})
@@ -175,18 +193,35 @@ defmodule OliWeb.Delivery.Student.DotLive do
   end
 
   defp finish_stream(socket, %{response: response, conversation: conversation, profile: profile}) do
-    {:ok, assistant_message} =
-      Dot.add_message(conversation, %{
-        role: :assistant,
-        content: response.text,
-        blocks: response.blocks,
-        meta: %{"topic" => response.topic, "hint_level" => response.hint_level},
-        profile_snapshot: StudentProfile.snapshot(profile)
-      })
+    attrs = %{
+      role: :assistant,
+      content: response.text,
+      blocks: response.blocks,
+      meta: %{"topic" => response.topic, "hint_level" => response.hint_level},
+      profile_snapshot: StudentProfile.snapshot(profile)
+    }
 
-    socket
-    |> assign(messages: socket.assigns.messages ++ [assistant_message], streaming: nil)
-    |> refresh_conversations()
+    case record_message(socket, conversation, attrs) do
+      {:ok, assistant_message} ->
+        socket
+        |> assign(messages: socket.assigns.messages ++ [assistant_message], streaming: nil)
+        |> refresh_conversations()
+
+      {:error, _reason} ->
+        # e.g. the thread was deleted in another tab while the reply was streaming
+        socket
+        |> assign(streaming: nil)
+        |> refresh_conversations()
+        |> put_flash(:error, "That chat is no longer available, so DOT's reply wasn't saved.")
+    end
+  end
+
+  # Signed-in students get messages saved; admin preview keeps them in memory only.
+  defp record_message(%{assigns: %{persist: true}}, conversation, attrs),
+    do: Dot.add_message(conversation, attrs)
+
+  defp record_message(_socket, _conversation, attrs) do
+    {:ok, struct(Message, Map.put(attrs, :id, System.unique_integer([:positive])))}
   end
 
   defp stop_stream(socket), do: assign(socket, streaming: nil)
@@ -208,6 +243,8 @@ defmodule OliWeb.Delivery.Student.DotLive do
     end)
   end
 
+  defp ensure_conversation(%{assigns: %{persist: false}}, _message), do: {:ok, nil}
+
   defp ensure_conversation(%{assigns: %{conversation: %{} = conversation}}, _message),
     do: {:ok, conversation}
 
@@ -219,13 +256,18 @@ defmodule OliWeb.Delivery.Student.DotLive do
     )
   end
 
+  defp refresh_conversations(%{assigns: %{persist: false}} = socket), do: socket
+
   defp refresh_conversations(socket) do
     assign(
       socket,
       :conversations,
-      Dot.list_conversations(socket.assigns.ctx.user.id, socket.assigns.section.id)
+      list_conversations(socket.assigns.ctx.user, socket.assigns.section)
     )
   end
+
+  defp list_conversations(nil, _section), do: []
+  defp list_conversations(user, section), do: Dot.list_conversations(user.id, section.id)
 
   defp last_turn(messages) do
     messages
@@ -243,6 +285,7 @@ defmodule OliWeb.Delivery.Student.DotLive do
     ~H"""
     <div class="flex h-[calc(100dvh-5rem)] min-h-[560px] w-full text-Text-text-high dark:text-white">
       <aside
+        :if={@persist}
         id="dot-threads"
         class="hidden w-64 shrink-0 flex-col gap-2 border-r border-Border-border-subtle p-3 md:flex"
         aria-label="Your DOT chats"
@@ -255,49 +298,48 @@ defmodule OliWeb.Delivery.Student.DotLive do
           <span aria-hidden="true">+</span> New chat
         </button>
 
-        <p :if={@conversations == []} class="px-1 pt-2 text-xs text-Text-text-low">
-          Your chats with DOT will show up here.
-        </p>
-
-        <ul class="flex-1 space-y-1 overflow-y-auto">
-          <li :for={conversation <- @conversations} class="group flex items-center gap-1">
-            <button
-              type="button"
-              phx-click="open_thread"
-              phx-value-id={conversation.id}
-              class={[
-                "min-w-0 flex-1 truncate rounded-lg px-3 py-2 text-left text-sm hover:bg-black/5 dark:hover:bg-white/10",
-                @conversation && @conversation.id == conversation.id &&
-                  "bg-black/5 font-semibold dark:bg-white/10"
-              ]}
-            >
-              {conversation.title}
-            </button>
-            <button
-              type="button"
-              phx-click="delete_thread"
-              phx-value-id={conversation.id}
-              data-confirm="Delete this chat?"
-              aria-label={"Delete chat #{conversation.title}"}
-              class="shrink-0 rounded px-2 py-1 text-xs text-Text-text-low opacity-0 hover:text-Text-text-high focus:opacity-100 group-hover:opacity-100"
-            >
-              Delete
-            </button>
-          </li>
-        </ul>
+        <.thread_list conversations={@conversations} conversation={@conversation} />
       </aside>
 
       <section class="flex min-w-0 flex-1 flex-col" aria-label="Chat with DOT">
         <header class="flex items-center justify-between border-b border-Border-border-subtle px-4 py-3 md:hidden">
           <h1 class="text-base font-semibold">DOT</h1>
-          <button
-            type="button"
-            phx-click="new_chat"
-            class="rounded-lg border border-Border-border-default px-3 py-1.5 text-sm font-semibold"
-          >
-            New chat
-          </button>
+          <div class="flex items-center gap-2">
+            <button
+              :if={@persist}
+              type="button"
+              phx-click="toggle_threads"
+              aria-expanded={to_string(@show_threads)}
+              aria-controls="dot-threads-mobile"
+              class="rounded-lg border border-Border-border-default px-3 py-1.5 text-sm font-semibold"
+            >
+              Chats
+            </button>
+            <button
+              type="button"
+              phx-click="new_chat"
+              class="rounded-lg border border-Border-border-default px-3 py-1.5 text-sm font-semibold"
+            >
+              New chat
+            </button>
+          </div>
         </header>
+
+        <div
+          :if={@persist and @show_threads}
+          id="dot-threads-mobile"
+          class="max-h-64 overflow-y-auto border-b border-Border-border-subtle p-3 md:hidden"
+        >
+          <.thread_list conversations={@conversations} conversation={@conversation} />
+        </div>
+
+        <p
+          :if={not @persist}
+          id="dot-preview-notice"
+          class="border-b border-Border-border-subtle bg-black/5 px-4 py-2 text-center text-xs dark:bg-white/10"
+        >
+          Preview mode: you're not signed in as a student, so chats here aren't saved.
+        </p>
 
         <div
           id="dot-messages"
@@ -379,6 +421,7 @@ defmodule OliWeb.Delivery.Student.DotLive do
                 name="dot[message]"
                 rows="1"
                 phx-hook="DotComposer"
+                data-streaming={to_string(@streaming != nil)}
                 phx-debounce="blur"
                 placeholder="Ask DOT about chemistry"
                 aria-label="Message DOT"
@@ -413,6 +456,44 @@ defmodule OliWeb.Delivery.Student.DotLive do
         </div>
       </section>
     </div>
+    """
+  end
+
+  attr :conversations, :list, required: true
+  attr :conversation, :any, default: nil
+
+  defp thread_list(assigns) do
+    ~H"""
+    <p :if={@conversations == []} class="px-1 pt-2 text-xs text-Text-text-low">
+      Your chats with DOT will show up here.
+    </p>
+
+    <ul class="flex-1 space-y-1 overflow-y-auto">
+      <li :for={conversation <- @conversations} class="group flex items-center gap-1">
+        <button
+          type="button"
+          phx-click="open_thread"
+          phx-value-id={conversation.id}
+          class={[
+            "min-w-0 flex-1 truncate rounded-lg px-3 py-2 text-left text-sm hover:bg-black/5 dark:hover:bg-white/10",
+            @conversation && @conversation.id == conversation.id &&
+              "bg-black/5 font-semibold dark:bg-white/10"
+          ]}
+        >
+          {conversation.title}
+        </button>
+        <button
+          type="button"
+          phx-click="delete_thread"
+          phx-value-id={conversation.id}
+          data-confirm="Delete this chat?"
+          aria-label={"Delete chat #{conversation.title}"}
+          class="shrink-0 rounded px-2 py-1 text-xs text-Text-text-low focus:opacity-100 md:opacity-0 md:group-hover:opacity-100"
+        >
+          Delete
+        </button>
+      </li>
+    </ul>
     """
   end
 
@@ -503,9 +584,7 @@ defmodule OliWeb.Delivery.Student.DotLive do
       </h3>
       <ul class="space-y-1">
         <li :for={item <- @block["items"]}>
-          <.link navigate={item["href"]} class="text-sm font-semibold text-Text-text-button hover:underline">
-            {item["title"]}
-          </.link>
+          <.problem_link item={item} />
           <span class="text-xs text-Text-text-low">{item["unit"]}</span>
         </li>
       </ul>
@@ -529,6 +608,35 @@ defmodule OliWeb.Delivery.Student.DotLive do
   end
 
   defp block(assigns), do: ~H""
+
+  attr :item, :map, required: true
+
+  # External URLs open in a new tab; app routes (leading "/") navigate in place.
+  # Anything else is shown as plain text rather than rendered as a link.
+  defp problem_link(%{item: %{"href" => "https://" <> _}} = assigns), do: external_link(assigns)
+  defp problem_link(%{item: %{"href" => "http://" <> _}} = assigns), do: external_link(assigns)
+
+  defp problem_link(%{item: %{"href" => "/" <> _}} = assigns) do
+    ~H"""
+    <.link navigate={@item["href"]} class={link_class()}>{@item["title"]}</.link>
+    """
+  end
+
+  defp problem_link(assigns) do
+    ~H"""
+    <span class="text-sm font-semibold">{@item["title"]}</span>
+    """
+  end
+
+  defp external_link(assigns) do
+    ~H"""
+    <.link href={@item["href"]} target="_blank" rel="noopener noreferrer" class={link_class()}>
+      {@item["title"]}
+    </.link>
+    """
+  end
+
+  defp link_class, do: "text-sm font-semibold text-Text-text-button hover:underline"
 
   defp upload_error_message(:too_large), do: "That image is too large (8 MB max)."
   defp upload_error_message(:not_accepted), do: "Attach a PNG, JPG or WEBP image."

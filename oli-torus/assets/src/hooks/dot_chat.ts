@@ -29,12 +29,15 @@ type ComposerHook = {
   el: HTMLTextAreaElement;
   resize: () => void;
   onSubmit: () => void;
+  isStreaming: () => boolean;
 };
 
 // Message box: Enter sends, Shift+Enter inserts a newline, the box grows with its
 // text and is cleared right after the form is submitted.
 export const DotComposer = {
   mounted(this: ComposerHook) {
+    this.isStreaming = () => this.el.dataset.streaming === 'true';
+
     this.resize = () => {
       this.el.style.height = 'auto';
       this.el.style.height = `${this.el.scrollHeight}px`;
@@ -45,12 +48,16 @@ export const DotComposer = {
     this.el.addEventListener('keydown', (event: KeyboardEvent) => {
       if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
         event.preventDefault();
-        this.el.form?.requestSubmit();
+        // While DOT is still replying the server ignores new messages, so keep the draft.
+        if (!this.isStreaming()) {
+          this.el.form?.requestSubmit();
+        }
       }
     });
 
     // Clear after LiveView has read the form values for this submit.
     this.onSubmit = () => {
+      if (this.isStreaming()) return;
       setTimeout(() => {
         this.el.value = '';
         this.resize();

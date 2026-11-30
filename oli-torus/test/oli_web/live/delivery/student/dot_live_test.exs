@@ -177,6 +177,49 @@ defmodule OliWeb.Delivery.Student.DotLiveTest do
       assert html =~ "mechanism.png"
     end
 
+    test "patching the route (sidebar toggle) does not crash the page", %{
+      conn: conn,
+      section: section
+    } do
+      {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/dot")
+
+      render_patch(view, ~p"/sections/#{section.slug}/dot?sidebar_expanded=false")
+
+      assert has_element?(view, "#dot-form")
+    end
+
+    test "the mobile chats panel toggles", %{conn: conn, section: section} do
+      {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/dot")
+
+      refute has_element?(view, "#dot-threads-mobile")
+
+      view |> element("button[phx-click='toggle_threads']") |> render_click()
+      assert has_element?(view, "#dot-threads-mobile")
+
+      view |> element("button[phx-click='toggle_threads']") |> render_click()
+      refute has_element?(view, "#dot-threads-mobile")
+    end
+
+    test "the composer knows when DOT is replying", %{conn: conn, section: section} do
+      {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/dot")
+      assert has_element?(view, ~s|#dot-input[data-streaming="false"]|)
+
+      view |> form("#dot-form", dot: %{message: "explain periodic trends"}) |> render_submit()
+      assert has_element?(view, ~s|#dot-input[data-streaming="true"]|)
+
+      await_html(view, "Revisit these RealChem problems")
+      assert has_element?(view, ~s|#dot-input[data-streaming="false"]|)
+    end
+
+    test "internal problem links navigate, so no new tab", %{conn: conn, section: section} do
+      {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/dot")
+      view |> form("#dot-form", dot: %{message: "explain periodic trends"}) |> render_submit()
+      await_html(view, "Revisit these RealChem problems")
+
+      assert has_element?(view, ~s|a[href="/sections/#{section.slug}/learn"]|, "Ranking first")
+      refute has_element?(view, ~s|a[target="_blank"]|, "Ranking first")
+    end
+
     test "empty submissions are ignored", %{conn: conn, section: section} do
       {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/dot")
 
@@ -210,6 +253,22 @@ defmodule OliWeb.Delivery.Student.DotLiveTest do
       assert render(reloaded) =~ "What are you working on?"
     end
 
+    test "a reply for a thread deleted mid-stream is dropped without crashing", %{
+      conn: conn,
+      section: section
+    } do
+      {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/dot")
+      view |> form("#dot-form", dot: %{message: "explain periodic trends"}) |> render_submit()
+
+      # simulate deleting the thread from another tab while the reply streams
+      [conversation] = Oli.Repo.all(Oli.Dot.Conversation)
+      Oli.Repo.delete!(conversation)
+
+      html = await_html(view, "no longer available")
+      assert html =~ "no longer available"
+      assert has_element?(view, ~s|#dot-input[data-streaming="false"]|)
+    end
+
     test "a thread can be deleted", %{conn: conn, section: section} do
       {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/dot")
       view |> form("#dot-form", dot: %{message: "How do I balance an equation?"}) |> render_submit()
@@ -219,6 +278,23 @@ defmodule OliWeb.Delivery.Student.DotLiveTest do
 
       refute has_element?(view, "#dot-threads", "How do I balance an equation?")
       assert render(view) =~ "What are you working on?"
+    end
+  end
+
+  describe "admin previewing a section (no student user)" do
+    setup [:admin_conn, :create_section]
+
+    test "can chat but nothing is saved", %{conn: conn, section: section} do
+      {:ok, view, _html} = live(conn, ~p"/sections/#{section.slug}/dot")
+
+      assert has_element?(view, "#dot-preview-notice")
+      refute has_element?(view, "#dot-threads")
+
+      view |> form("#dot-form", dot: %{message: "explain periodic trends"}) |> render_submit()
+      await_html(view, "Revisit these RealChem problems")
+
+      assert Oli.Repo.aggregate(Oli.Dot.Conversation, :count) == 0
+      assert Oli.Repo.aggregate(Oli.Dot.Message, :count) == 0
     end
   end
 end
