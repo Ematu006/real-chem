@@ -5,8 +5,12 @@ defmodule Oli.QuestionBank do
   Each unit has three phases for a student:
 
     1. **Diagnostic** - 10 questions covering every concept in the unit.
-    2. **Practice** - repeated sets of 5, chosen from the student's profile:
-       weak concepts first, with a share of re-checks on concepts that are due.
+    2. **Practice** - repeated sets of 10 (`:n` to change), chosen from the student's
+       profile: weak concepts first, with a share of re-checks on concepts that are
+       due. The set size is fixed, but after every answer the *remaining* questions
+       are re-picked (`Oli.QuestionBank.Selector.rebalance_plan/4`): a concept just
+       missed gets more of the open slots, a mastered one drops to a retention check,
+       and questions matching the student's learning types are preferred.
     3. **Re-check** - 10 questions covering every concept again. The score
        change from the diagnostic is the unit's *gain*, which tunes the
        strategy used for the next unit (see `Oli.QuestionBank.Strategy`).
@@ -28,6 +32,8 @@ defmodule Oli.QuestionBank do
 
   alias Oli.QuestionBank.{
     Advisor,
+    Classifier,
+    LearningProfile,
     Profile,
     ProfileRecord,
     Question,
@@ -36,13 +42,16 @@ defmodule Oli.QuestionBank do
     Sessions
   }
 
+  alias Oli.QuestionBank.Advisor.Heuristic
+
   alias Oli.Repo
   alias Oli.Resources.ResourceType
 
   @diagnostic_size 10
-  @set_size 5
+  @practice_set_size 10
   @recheck_size 10
   @recent_limit 30
+  @refine_every 5
 
   @doc "Whether the Question Bank is switched on (`QUESTION_BANK_ENABLED=true`)."
   @spec enabled?() :: boolean
@@ -122,7 +131,7 @@ defmodule Oli.QuestionBank do
       if diagnostic_done?(profile, unit) and not in_progress?(session) do
         queue =
           questions
-          |> Enum.map(&Question.candidate/1)
+          |> Enum.map(&candidate/1)
           |> Selector.diagnostic(
             [n: @recheck_size, concepts: profile.concepts] ++ Keyword.take(opts, [:rand])
           )
@@ -139,7 +148,10 @@ defmodule Oli.QuestionBank do
   Score one answer for the question currently at the front of the session and
   fold it into the profile.
 
-  Options: `:seconds` (time taken), `:now`. Returns
+  Options: `:seconds` (time taken), `:now`, `:questions` (the unit's questions, needed
+  for live rebalancing of the rest of a practice set) and `:rebalance_live` (default on
+  for practice sets, off for the diagnostic and re-check; `true` also re-picks the rest of
+  a diagnostic, `false` turns it off). Returns
   `{:ok, %{correct, question, profile, session, note}}`, or `{:error, reason}`
   when the question is not the current one.
   """
@@ -160,6 +172,7 @@ defmodule Oli.QuestionBank do
             concept: question.concept,
             correct: correct,
             kind: question.kind,
+            learning_types: LearningProfile.question_types(question),
             attempts: 1,
             hints_used: 0,
             seconds: seconds,
@@ -167,7 +180,8 @@ defmodule Oli.QuestionBank do
           }
 
           profile = Profile.record_response(profile, event, now)
-          session = advance(session, question.id, correct)
+          session = advance(session, question, correct)
+          session = rebalance(session, profile, question, correct, opts)
           profile = finish_phase(profile, session, unit)
 
           insert_response!(
@@ -190,6 +204,7 @@ defmodule Oli.QuestionBank do
 
     case result do
       {:ok, {:ok, profile, session}} ->
+        refine_async(user_id, section_id)
         note = Advisor.explain(profile, question, %{correct: correct, chosen: choice})
 
         {:ok,
@@ -213,6 +228,104 @@ defmodule Oli.QuestionBank do
     update_state(user_id, section_id, unit, fn profile, session ->
       {Profile.finish_unit(profile, unit, score), session}
     end)
+  end
+
+  @doc """
+  The student's profile without creating a row (a new profile when there is none).
+  """
+  @spec get_profile(integer, integer) :: Profile.t()
+  def get_profile(user_id, section_id) do
+    case Repo.get_by(ProfileRecord, user_id: user_id, section_id: section_id) do
+      nil -> Profile.new()
+      record -> Profile.from_map(record.data)
+    end
+  end
+
+  @doc """
+  Change the student's profile under the row lock and save it, leaving every
+  session alone. `fun` receives and returns a `Profile`. Returns the saved profile.
+  """
+  @spec update_profile(integer, integer, (Profile.t() -> Profile.t())) :: Profile.t()
+  def update_profile(user_id, section_id, fun) when is_function(fun, 1) do
+    {:ok, profile} =
+      transact(user_id, section_id, fn record ->
+        profile = record.data |> Profile.from_map() |> fun.()
+        save!(record, profile, record.session)
+        profile
+      end)
+
+    profile
+  end
+
+  @doc """
+  Use the student's own learning types instead of the AI's: one `primary` and up to
+  two `secondary` ids from `Oli.QuestionBank.LearningProfile.type_ids/0`. Evidence
+  keeps being collected in the background. Returns `{:ok, profile}` or
+  `{:error, :invalid_type}`.
+  """
+  @spec set_learning_type_override(integer, integer, String.t(), [String.t()]) ::
+          {:ok, Profile.t()} | {:error, :invalid_type}
+  def set_learning_type_override(user_id, section_id, primary, secondary \\ []) do
+    secondary = List.wrap(secondary)
+
+    case LearningProfile.set_override(LearningProfile.new(), primary, secondary) do
+      {:error, :invalid_type} ->
+        {:error, :invalid_type}
+
+      {:ok, _checked} ->
+        {:ok,
+         update_profile(user_id, section_id, fn profile ->
+           {:ok, lp} = LearningProfile.set_override(Profile.learning(profile), primary, secondary)
+           %{profile | learning_profile: lp}
+         end)}
+    end
+  end
+
+  @doc "Go back to AI auto-detect for the student's learning types. Returns the profile."
+  @spec clear_learning_type_override(integer, integer) :: Profile.t()
+  def clear_learning_type_override(user_id, section_id) do
+    update_profile(user_id, section_id, fn profile ->
+      lp = profile |> Profile.learning() |> LearningProfile.clear_override()
+      %{profile | learning_profile: lp}
+    end)
+  end
+
+  @doc """
+  Ask Claude to refine the learning-type read when one is configured and the read is
+  stale (5 more evidence items since the last one, or `force: true`). Safe to call
+  anywhere: with no model or on any error the profile is left as it was. Options go
+  to `Oli.QuestionBank.Classifier.classify/3` (for example `:client`). Returns
+  `:refined` or `:unchanged`.
+  """
+  @spec refine_learning_profile(integer, integer, keyword) :: :refined | :unchanged
+  def refine_learning_profile(user_id, section_id, opts \\ []) do
+    profile = get_profile(user_id, section_id)
+    lp = Profile.learning(profile)
+
+    with true <- Keyword.get(opts, :force, false) or Classifier.stale?(lp, @refine_every),
+         %LearningProfile{ai_source: "claude"} = refined <-
+           Classifier.classify(lp, profile.style, opts) do
+      update_profile(user_id, section_id, fn fresh ->
+        %{fresh | learning_profile: LearningProfile.adopt_ai(Profile.learning(fresh), refined)}
+      end)
+
+      :refined
+    else
+      _ -> :unchanged
+    end
+  rescue
+    _ -> :unchanged
+  end
+
+  # Claude is slow and optional: refine in the background, never inside the answer.
+  defp refine_async(user_id, section_id) do
+    with true <- Classifier.claude_configured?() do
+      Task.Supervisor.start_child(Oli.TaskSupervisor, fn ->
+        refine_learning_profile(user_id, section_id)
+      end)
+    end
+
+    :ok
   end
 
   @doc "Study recommendation text for the unit."
@@ -243,12 +356,16 @@ defmodule Oli.QuestionBank do
   defp diagnostic_done?(profile, unit),
     do: Map.has_key?(Map.get(profile.unit_history, unit, %{}), "diagnostic")
 
+  # `total_slots` is the fixed size of the set; `asked_ids` the questions answered so far.
   defp new_session(unit, phase, queue, previous) do
     %{
       "unit" => unit,
       "phase" => phase,
       "queue" => queue,
       "pos" => 0,
+      "total_slots" => length(queue),
+      "asked_ids" => [],
+      "rebalanced_reason" => nil,
       "right" => 0,
       "set_no" => Map.get(previous, "set_no", 0) + 1,
       "recent" => Map.get(previous, "recent", []),
@@ -258,7 +375,7 @@ defmodule Oli.QuestionBank do
 
   defp diagnostic_queue(profile, questions, opts) do
     questions
-    |> Enum.map(&Question.candidate/1)
+    |> Enum.map(&candidate/1)
     |> Selector.diagnostic(
       [n: @diagnostic_size, concepts: profile.concepts] ++ Keyword.take(opts, [:rand])
     )
@@ -270,10 +387,10 @@ defmodule Oli.QuestionBank do
 
     queue =
       questions
-      |> Enum.map(&Question.candidate/1)
+      |> Enum.map(&candidate/1)
       |> Selector.next_set(
         [
-          n: @set_size,
+          n: Keyword.get(opts, :n, @practice_set_size),
           concepts: profile.concepts,
           knobs: Oli.QuestionBank.Strategy.knobs(profile.strategy),
           recent_ids: recent
@@ -284,12 +401,107 @@ defmodule Oli.QuestionBank do
     new_session(unit, "practice", queue, previous)
   end
 
-  defp advance(session, key, correct) do
+  defp advance(session, %Question{id: key, concept: concept}, correct) do
     session
+    |> Map.put("asked_ids", Enum.take(session["queue"], session["pos"] + 1))
     |> Map.update!("pos", &(&1 + 1))
     |> Map.update!("right", &(&1 + if(correct, do: 1, else: 0)))
-    |> Map.update!("log", &(&1 ++ [%{"key" => key, "correct" => correct}]))
+    |> Map.update!(
+      "log",
+      &(&1 ++ [%{"key" => key, "correct" => correct, "concept" => concept}])
+    )
     |> Map.update("recent", [key], fn recent -> Enum.take([key | recent], @recent_limit) end)
+  end
+
+  # Re-pick the open slots of the set after an answer. The total never changes: the
+  # new picks go first and any slot the pool cannot fill keeps its old question.
+  defp rebalance(session, profile, question, correct, opts) do
+    questions = Keyword.get(opts, :questions, [])
+
+    with true <- questions != [] and rebalance_live?(session, opts),
+         true <- in_progress?(session) do
+      do_rebalance(session, profile, question, correct, questions, opts)
+    else
+      _ -> session
+    end
+  end
+
+  defp rebalance_live?(%{"phase" => "practice"}, opts),
+    do: Keyword.get(opts, :rebalance_live, true)
+
+  defp rebalance_live?(%{"phase" => "diagnostic"}, opts),
+    do: Keyword.get(opts, :rebalance_live) == true
+
+  defp rebalance_live?(_session, _opts), do: false
+
+  defp do_rebalance(session, profile, question, correct, questions, opts) do
+    %{"queue" => queue, "pos" => pos} = session
+    remaining = length(queue) - pos
+    lp = Profile.learning(profile)
+    types = LearningProfile.effective(lp)
+
+    missed = for %{"correct" => false, "concept" => concept} <- session["log"], do: concept
+
+    plan =
+      questions
+      |> Enum.map(&candidate/1)
+      |> Selector.rebalance_plan(
+        Enum.take(queue, pos),
+        remaining,
+        [
+          concepts: profile.concepts,
+          knobs: Oli.QuestionBank.Strategy.knobs(profile.strategy),
+          primary_type: types.primary,
+          secondary_types: types.secondary,
+          last: %{
+            concept: question.concept,
+            correct: correct,
+            types: LearningProfile.question_types(question)
+          },
+          missed_concepts: missed,
+          chat_struggles: lp.chat_struggles
+        ] ++ Keyword.take(opts, [:rand, :now])
+      )
+
+    picked = Enum.map(plan.picked, & &1.id)
+    rest = Enum.take(picked ++ (Enum.drop(queue, pos) -- picked), remaining)
+
+    session
+    |> Map.put("queue", Enum.take(queue, pos) ++ rest)
+    |> Map.put("rebalanced_reason", reason(plan))
+    |> Map.put("rebalanced_focus", plan.focus)
+    |> Map.put("rebalanced_type", plan.type)
+    |> Map.update("rebalanced_count", 1, &(&1 + 1))
+  end
+
+  # A short line the UI can show with the next question, or `nil` when nothing notable changed.
+  defp reason(%{focus: focus, type: type, retired: retired}) do
+    cond do
+      focus && type ->
+        "Tailored next questions toward #{label(focus)} (#{LearningProfile.name(type)})"
+
+      focus ->
+        "Tailored next questions toward #{label(focus)}"
+
+      retired != [] ->
+        "You have #{label(hd(retired))} down, so it gets fewer questions now"
+
+      type ->
+        "Tailored next questions to your #{LearningProfile.name(type)} style"
+
+      true ->
+        nil
+    end
+  end
+
+  defp label(concept), do: concept |> Heuristic.label() |> String.capitalize()
+
+  # Selector candidates carry the question's learning types when the question has them.
+  defp candidate(%Question{} = question) do
+    question
+    |> Question.candidate()
+    |> Map.put(:learning_types, Map.get(question, :learning_types))
+    |> Map.put(:primary_learning_type, Map.get(question, :primary_learning_type))
   end
 
   # A finished diagnostic fixes the baseline score; a finished re-check closes

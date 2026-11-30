@@ -28,6 +28,10 @@ defmodule Oli.Dot.Profiles.QuestionBank do
       `independent`; gap: `<kind>-gap` for the weakest question kind, else
       `balanced`). Under 4 answers it is `new-learner`.
 
+  The learning-type fields come from `Oli.QuestionBank.LearningProfile`:
+  `:learning_types` (the student's custom choice when they set one, else the AI's),
+  `:ai_summary`, `:tutoring_guidance`, `:chat_struggles` and `:source_counts`.
+
   A student with no history, an admin previewing the section (no user) or a
   failed read all give an empty profile (`answered: 0`), never an error.
   """
@@ -39,7 +43,18 @@ defmodule Oli.Dot.Profiles.QuestionBank do
   require Logger
 
   alias Oli.Dot.{QuestionSearch, StudentProfile}
-  alias Oli.QuestionBank.{Mastery, Profile, ProfileRecord, Question, Response, Style}
+
+  alias Oli.QuestionBank.{
+    Classifier,
+    LearningProfile,
+    Mastery,
+    Profile,
+    ProfileRecord,
+    Question,
+    Response,
+    Style
+  }
+
   alias Oli.Repo
 
   @weak_below 0.6
@@ -94,6 +109,48 @@ defmodule Oli.Dot.Profiles.QuestionBank do
       strengths: strengths(profile),
       units: units(profile, unit_stats(user_id, section_id), titles)
     }
+    |> put_learning(Profile.learning(profile))
+  end
+
+  defp put_learning(%StudentProfile{} = student, %LearningProfile{} = lp) do
+    effective = LearningProfile.effective(lp)
+    text = Classifier.effective_text(lp)
+
+    %{
+      student
+      | learning_types: learning_types(effective, lp),
+        ai_summary: text.summary,
+        tutoring_guidance: text.guidance,
+        chat_struggles: chat_struggles(lp),
+        source_counts: lp.source_counts
+    }
+  end
+
+  defp learning_types(%{primary: nil}, _lp), do: nil
+
+  defp learning_types(effective, lp) do
+    %{
+      mode: effective.mode,
+      confidence: if(effective.mode == :custom, do: 1.0, else: lp.confidence),
+      primary: type_entry(effective.primary),
+      secondary: effective.secondary |> Enum.map(&type_entry/1) |> Enum.reject(&is_nil/1)
+    }
+  end
+
+  defp type_entry(id) do
+    case LearningProfile.type(id) do
+      nil -> nil
+      type -> %{id: type.id, name: type.name, description: type.short}
+    end
+  end
+
+  defp chat_struggles(lp) do
+    lp.chat_struggles
+    |> Enum.sort_by(fn {concept, count} -> {-count, concept} end)
+    |> Enum.take(@max_struggling)
+    |> Enum.map(fn {concept, count} ->
+      %{topic: concept, label: QuestionSearch.concept_label(concept), count: count}
+    end)
   end
 
   defp load_profile(user_id, section_id) do

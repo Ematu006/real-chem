@@ -80,6 +80,8 @@ defmodule Oli.Dot.Responder.Claude do
 
     Teach Socratically. The current hint level is #{baseline.hint_level} of 3: level 1 means guiding questions only, level 2 means a concrete hint and one question, level 3 means a full worked solution. Stay at that level unless the student clearly asks for more.
 
+    ADAPT EVERY EXPLANATION to how this student learns. The profile below lists their primary and secondary learning types, an AI summary of how they learn best, concrete tutoring guidance and the struggles DOT has noticed in chat. Follow that guidance in the shape of your answer (for example, lead with a worked example, a mechanism, a drawing to sketch or an analogy as it says). When the student's own request for a format conflicts with it, do what they ask. If no learning type is listed yet, explain clearly and do not guess one.
+
     Personalise with the student's real history below. When they ask where they are weak or how they learn, explain it in your own words from these facts, name the specific concepts and questions, and say what to do next. Never invent history, scores or weaknesses that are not listed. If there is no history, say so and suggest taking a Question Bank diagnostic.
 
     STUDENT PROFILE
