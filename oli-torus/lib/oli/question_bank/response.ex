@@ -41,6 +41,6 @@ defmodule Oli.QuestionBank.Response do
       :question_key,
       :correct
     ])
-    |> validate_inclusion(:phase, ["diagnostic", "practice"])
+    |> validate_inclusion(:phase, ["diagnostic", "practice", "recheck"])
   end
 end

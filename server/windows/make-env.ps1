@@ -89,6 +89,10 @@ EMAIL_FROM_ADDRESS=no-reply@$HostName
 RECAPTCHA_SITE_KEY=6LeIxAcTAAAAAJcZVRqyHh4V5_1Q6n7nIqQOUM7x
 RECAPTCHA_PRIVATE_KEY=6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe
 
+## Adaptive Question Bank: shows the Question Bank tab. The AI advisor stays off
+## until QUESTION_BANK_MODEL_ID names a model registered in Torus admin (GenAI).
+QUESTION_BANK_ENABLED=true
+
 ## Local seed accounts (read by seed-local.ps1 only; Torus ignores these).
 STUDENT_EMAIL=student@chem8c.test
 STUDENT_PASSWORD=$(Pw)

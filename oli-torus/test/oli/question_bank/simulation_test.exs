@@ -82,7 +82,10 @@ defmodule Oli.QuestionBank.SimulationTest do
     {_profile, _skill, practice} =
       run_unit(Profile.new(), skill, "1", ~w(mech synth naming), @now)
 
-    by_concept = Enum.frequencies_by(practice, & &1.concept)
+    # A concept that was never picked simply has a count of 0.
+    by_concept =
+      Map.merge(%{"synth" => 0, "naming" => 0}, Enum.frequencies_by(practice, & &1.concept))
+
     assert by_concept["mech"] > by_concept["synth"]
     assert by_concept["mech"] > by_concept["naming"]
   end

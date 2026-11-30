@@ -321,23 +321,23 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
           Pick a unit. A short diagnostic finds what you already know, then practice adapts to you
           and gets more personal the longer you use it.
         </p>
-        
+
         <div :if={@questions_by_unit == %{}} role="alert" class="text-center">
           <h6>There are no Question Bank questions in this course yet</h6>
         </div>
-        
+
         <div
           :for={unit <- sorted_units(@questions_by_unit)}
           class="flex flex-row items-center justify-between rounded-lg bg-black/5 dark:bg-white/5 mb-4 p-6"
         >
           <div>
             <h5 class="text-xl font-bold">Unit {unit}: {unit_title(@titles, unit)}</h5>
-            
+
             <p class="text-sm">
               {length(@questions_by_unit[unit])} questions · {unit_status(@profile, unit)}
             </p>
           </div>
-          
+
           <button
             id={"qb-unit-#{unit}"}
             phx-click="pick_unit"
@@ -348,7 +348,7 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
           </button>
         </div>
       </div>
-       <%!-- A question --%>
+      <%!-- A question --%>
       <div
         :if={@unit && @question}
         id={"qb-question-#{dom_key(@question.id)}"}
@@ -357,13 +357,13 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
       >
         <div class="flex flex-row justify-between text-sm mb-4">
           <span>Unit {@unit} · {phase_title(@session)}</span>
-          <span>Question {@session["pos"] + if(@feedback, do: 0, else: 1)} of {length(
-            @session["queue"]
-          )}</span>
+          <span>
+            Question {@session["pos"] + if(@feedback, do: 0, else: 1)} of {length(@session["queue"])}
+          </span>
         </div>
-        
+
         <div class="mb-4">{render_nodes(@question.stem)}</div>
-        
+
         <div class="flex flex-col gap-2">
           <button
             :for={choice <- @question.choices}
@@ -379,7 +379,7 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
             {render_nodes(choice.content)}
           </button>
         </div>
-        
+
         <div
           :if={@feedback}
           id={"qb-feedback-#{dom_key(@question.id)}"}
@@ -389,15 +389,15 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
           <p :if={explain_now?(@profile)}>
             <strong>{if @feedback.correct, do: "Correct.", else: "Not quite."}</strong>
           </p>
-          
+
           <div :if={explain_now?(@profile)} class="my-2">{render_nodes(@question.feedback)}</div>
-          
+
           <p :if={not explain_now?(@profile)} class="text-sm">
             Answer recorded. Explanations come at the end of the set.
           </p>
-          
+
           <p :if={explain_now?(@profile)} class="text-sm italic">{@feedback.note}</p>
-          
+
           <button
             id="qb-next"
             phx-click="next"
@@ -407,7 +407,7 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
           </button>
         </div>
       </div>
-       <%!-- A finished set --%>
+      <%!-- A finished set --%>
       <div
         :if={@unit && is_nil(@question)}
         id={"qb-summary-#{@session["phase"]}-#{@session["set_no"]}"}
@@ -415,34 +415,34 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
         class="rounded-lg bg-black/5 dark:bg-white/5 p-6"
       >
         <h5 class="text-2xl font-bold mb-2">{phase_title(@session)} complete</h5>
-        
+
         <p class="mb-4">
           You answered {@session["right"]} of {length(@session["queue"])} correctly ({pct(
             set_score(@session)
           )}%).
         </p>
-        
+
         <p :if={@session["phase"] == "diagnostic"} class="mb-4">
           That sets your starting point for this unit. Practice sets now focus on what the
           diagnostic found.
         </p>
-        
+
         <p :if={@session["phase"] == "recheck" && @profile.unit_history[@unit]["gain"]} class="mb-4">
           Compared with your diagnostic ({pct(@profile.unit_history[@unit]["diagnostic"])}%), that is
           a change of {pct(@profile.unit_history[@unit]["gain"])} points. The course uses this to
           tune how it adapts to you in the next unit.
         </p>
-        
+
         <div :if={not explain_now?(@profile) and @set_results != []} class="mb-4">
           <div
             :for={r <- @set_results}
             class="mb-3 border-t border-black/10 dark:border-white/10 pt-3"
           >
             <p class="font-semibold">{if r.correct, do: "Correct", else: "Missed"}</p>
-             {render_nodes(r.question.feedback)}
+            {render_nodes(r.question.feedback)}
           </div>
         </div>
-        
+
         <div class="flex flex-row gap-3 flex-wrap">
           <button
             id="qb-next-set"
@@ -451,7 +451,7 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
           >
             {if @session["phase"] == "diagnostic", do: "Start practice", else: "Next practice set"}
           </button>
-          
+
           <button
             :if={@session["phase"] != "diagnostic"}
             id="qb-recheck"
@@ -460,18 +460,18 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
           >
             Take the unit re-check
           </button>
-          
+
           <button id="qb-back" phx-click="back" class="rounded px-4 py-2 border border-current">
             Back to units
           </button>
         </div>
       </div>
-       <%!-- The student's profile for this unit --%>
+      <%!-- The student's profile for this unit --%>
       <div :if={@unit} id="qb-profile" class="rounded-lg bg-black/5 dark:bg-white/5 p-6">
         <h5 class="text-xl font-bold mb-3">Your learning profile</h5>
-        
+
         <p class="mb-4 text-sm">{@recommendation}</p>
-        
+
         <div
           :for={row <- concept_rows(@profile, unit_questions_for(@questions_by_unit, @unit))}
           class="mb-2"
@@ -480,7 +480,7 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
             <span>{row.label}</span>
             <span>{if row.seen == 0, do: "not seen yet", else: "#{pct(row.mean)}%"}</span>
           </div>
-          
+
           <div class="h-2 rounded bg-black/10 dark:bg-white/10">
             <div
               class="h-2 rounded bg-Fill-Buttons-fill-primary"
@@ -489,7 +489,7 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
             </div>
           </div>
         </div>
-        
+
         <ul :if={style_lines(@profile) != []} class="mt-4 text-sm list-disc pl-5">
           <li :for={line <- style_lines(@profile)}>{line}</li>
         </ul>
