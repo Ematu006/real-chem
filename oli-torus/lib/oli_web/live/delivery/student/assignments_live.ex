@@ -3,12 +3,13 @@ defmodule OliWeb.Delivery.Student.AssignmentsLive do
 
   alias Oli.Accounts.User
   alias Oli.Delivery.Sections.Section
-  alias Oli.Delivery.Sections.SectionResourceDepot
-  alias Oli.Delivery.{Certificates, Metrics, Settings}
+  alias Oli.Delivery.Certificates
   alias OliWeb.Common.SessionContext
+  alias OliWeb.Components.Delivery.StudentWorkspace
   alias OliWeb.Components.Delivery.Utils, as: DeliveryUtils
   alias OliWeb.Delivery.ScheduleDisplay
   alias OliWeb.Delivery.Student.Utils
+  alias OliWeb.Delivery.Student.WorkspaceData
   alias OliWeb.Icons
   alias OliWeb.Components.Utils, as: ComponentsUtils
 
@@ -89,7 +90,7 @@ defmodule OliWeb.Delivery.Student.AssignmentsLive do
   def render(assigns) do
     ~H"""
     <.top_hero_banner />
-    <div class="flex flex-col justify-center py-9 px-20 w-full gap-12">
+    <div class="mx-auto flex w-full max-w-7xl flex-col gap-8 px-4 py-8 md:px-8">
       <.certificate_requirements certificate={@certificate} />
       <.filter_dropdown :if={@certificate} filter={@filter} filter_expanded={@filter_expanded} />
 
@@ -110,17 +111,11 @@ defmodule OliWeb.Delivery.Student.AssignmentsLive do
 
   def top_hero_banner(assigns) do
     ~H"""
-    <div
-      role="hero banner"
-      class="w-full bg-cover bg-center bg-no-repeat h-[160px] md:h-[247px]"
-      style="background-image: url('/images/gradients/assignments-bg.png');"
-    >
-      <div class="h-[160px] md:h-[247px] bg-gradient-to-r from-[#e4e4ea] dark:from-[#0a0b11] to-transparent">
-        <h1 class="py-12 md:py-20 pl-[76px] text-4xl md:text-6xl font-normal tracking-tight dark:text-white">
-          Assignments
-        </h1>
-      </div>
-    </div>
+    <StudentWorkspace.page_header
+      title="Assignments"
+      eyebrow="Course work"
+      subtitle="Every graded assignment in one place, with what is due and how you scored."
+    />
     """
   end
 
@@ -135,43 +130,41 @@ defmodule OliWeb.Delivery.Student.AssignmentsLive do
     ~H"""
     <div
       id="certificate_requirements"
-      class="w-full h-[81px] justify-center items-center inline-flex mb-20 sm:mb-0"
+      class="w-full rounded-2xl border border-Border-border-subtle bg-Surface-surface-secondary p-5 shadow-sm"
     >
-      <div class="grow shrink basis-0 self-stretch flex-col justify-start items-start gap-[5px] inline-flex">
-        <div class="flex-col justify-center items-start gap-[8px] flex">
-          <div class="w-full h-fit dark:text-[#e6e9f2]">
-            <span class="font-bold">
-              This is a Certificate Course.
+      <div class="flex flex-col gap-3 text-Text-text-high">
+        <div>
+          <span class="font-bold">
+            This is a Certificate Course.
+          </span>
+          <span class="font-normal">
+            Complete all required assignments (
+          </span>
+          <span class="text-xl font-normal text-Text-text-danger">*</span>
+          <span class="font-normal">
+            ) and follow these scoring guidelines:
+          </span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <div>
+            <span class="text-sm font-bold">
+              Certificate of Completion:
             </span>
-            <span class="dark:text-[#e6e9f2] font-normal">
-              Complete all required assignments (
+            <span class="text-sm font-normal"> Earn </span>
+            <span class="text-sm font-bold text-Text-text-accent-green">
+              {format_percentage(@certificate.min_percentage_for_completion)}
             </span>
-            <span class="text-[#ff8787] text-xl font-normal">*</span>
-            <span class="dark:text-[#e6e9f2] font-normal">
-              ) and follow these scoring guidelines:
-            </span>
+            <span class="text-sm font-normal">or above on all required assignments</span>
           </div>
-          <div class="w-full grow shrink basis-0">
-            <div class="w-full h-fit">
-              <span class="text-sm font-bold">
-                Certificate of Completion:
-              </span>
-              <span class="text-sm font-normal"> Earn </span>
-              <span class="text-[#2db767] dark:text-[#39e581] text-sm font-bold">
-                {format_percentage(@certificate.min_percentage_for_completion)}
-              </span>
-              <span class="text-sm font-normal">or above on all required assignments</span>
-            </div>
-            <div class="w-full h-fit">
-              <span class="text-sm font-bold">
-                Certificate with Distinction:
-              </span>
-              <span class="text-sm font-bold"></span><span class="text-sm font-normal">Earn</span>
-              <span class="text-[#2db767] dark:text-[#39e581] text-sm font-bold">
-                {format_percentage(@certificate.min_percentage_for_distinction)}
-              </span>
-              <span class="text-sm font-normal"></span><span class="text-sm font-normal">or above on all required assignments</span>
-            </div>
+          <div>
+            <span class="text-sm font-bold">
+              Certificate with Distinction:
+            </span>
+            <span class="text-sm font-bold"></span><span class="text-sm font-normal">Earn</span>
+            <span class="text-sm font-bold text-Text-text-accent-green">
+              {format_percentage(@certificate.min_percentage_for_distinction)}
+            </span>
+            <span class="text-sm font-normal"></span><span class="text-sm font-normal">or above on all required assignments</span>
           </div>
         </div>
       </div>
@@ -191,10 +184,10 @@ defmodule OliWeb.Delivery.Student.AssignmentsLive do
 
   def assignments_agenda(assigns) do
     ~H"""
-    <div class="w-full px-2 bg-white dark:bg-[#1b191f]/50 rounded-xl border border-[#ced1d9] dark:border-[#2a282d] flex-col justify-start items-start inline-flex">
+    <div class="flex w-full flex-col items-start rounded-2xl border border-Border-border-subtle bg-Surface-surface-secondary px-2 shadow-sm">
       <div
         role="assignments header"
-        class="w-full flex-col pt-2 border-b border-[#ced1d9] dark:border-[#3a3740] justify-between items-center text-Text-text-low text-sm font-medium leading-none"
+        class="w-full flex-col justify-between items-center border-b border-Border-border-subtle px-3 pt-3 text-sm font-medium leading-none text-Text-text-low"
       >
         <ComponentsUtils.timezone_info timezone={
           OliWeb.Common.FormatDateTime.tz_preference_or_default(
@@ -220,7 +213,7 @@ defmodule OliWeb.Delivery.Student.AssignmentsLive do
           />
         </div>
       </div>
-      <div role="assignments details" class="mt-12 px-5 pb-5 flex flex-col gap-12 w-full">
+      <div role="assignments details" class="flex w-full flex-col gap-2 px-3 py-4">
         <.assignment
           :for={assignment <- @assignments}
           :if={@assignments != []}
@@ -278,13 +271,20 @@ defmodule OliWeb.Delivery.Student.AssignmentsLive do
   attr :has_scheduled_resources?, :boolean, required: true
 
   def assignment(assigns) do
+    assigns =
+      assign(
+        assigns,
+        :tracker_group,
+        WorkspaceData.tracker_group(assigns.assignment, Oli.DateTime.utc_now())
+      )
+
     ~H"""
     <div
       :if={@filter == :all or (@filter == :required and @required)}
       role="assignment detail"
       id={"assignment_#{@assignment.id}"}
       data-completed={"#{!is_nil(@assignment.raw_avg_score)}"}
-      class="h-12 flex"
+      class="flex min-h-14 items-center rounded-xl px-3 py-2 hover:bg-Surface-surface-secondary-hover"
     >
       <div role="page icon" class="w-6 h-6 flex justify-center items-center">
         <.page_icon
@@ -293,19 +293,19 @@ defmodule OliWeb.Delivery.Student.AssignmentsLive do
           required={@required}
         />
       </div>
-      <div class="ml-6 mt-0.5 h-6 w-10 flex items-center text-left text-Text-text-low dark:text-[#eeebf5]/75 text-sm font-semibold leading-none">
+      <div class="ml-4 flex h-6 w-10 items-center text-left text-sm font-semibold leading-none text-Text-text-low">
         {@assignment.numbering_index}
       </div>
-      <div class="h-12 flex flex-col justify-between mr-6 flex-1 min-w-0">
+      <div class="mr-6 flex min-w-0 flex-1 flex-col justify-between gap-1">
         <.link
           navigate={@target}
-          class="h-6 mt-0.5 text-[#353740] dark:text-[#eeebf5] text-base font-semibold leading-normal whitespace-nowrap truncate"
+          class="h-6 truncate whitespace-nowrap text-base font-semibold leading-normal text-Text-text-high hover:text-Text-text-button hover:no-underline"
         >
           {@assignment.title}
         </.link>
         <span
           role="assignment schedule details"
-          class="text-Text-text-low dark:text-[#eeebf5]/75 text-xs font-semibold leading-3 whitespace-nowrap truncate"
+          class="truncate whitespace-nowrap text-xs font-semibold leading-3 text-Text-text-low"
         >
           <span>
             Available: {ScheduleDisplay.available_date(@assignment.start_date, @ctx)}
@@ -315,6 +315,9 @@ defmodule OliWeb.Delivery.Student.AssignmentsLive do
             {format_date(@assignment.end_date, @ctx, "{WDshort} {Mshort} {D}, {YYYY}")}
           </span>
         </span>
+      </div>
+      <div class="mx-4 hidden items-center sm:flex">
+        <StudentWorkspace.status_chip group={@tracker_group} />
       </div>
       <div :if={@assignment.raw_avg_score} class="ml-auto h-12 flex flex-col justify-between">
         <%= if @assignment.score_as_you_go do %>
@@ -349,7 +352,7 @@ defmodule OliWeb.Delivery.Student.AssignmentsLive do
         </div>
       </div>
       <div :if={is_nil(@assignment.raw_avg_score)} class="ml-auto h-12 flex flex-col justify-between">
-        <span class="h-6 ml-auto text-[#eeebf5]/75 text-xs font-semibold leading-3 whitespace-nowrap">
+        <span class="h-6 ml-auto text-xs font-semibold leading-3 whitespace-nowrap text-Text-text-low">
           --
         </span>
       </div>
@@ -364,54 +367,8 @@ defmodule OliWeb.Delivery.Student.AssignmentsLive do
   Only required fields needed for render/1 are returned (to reduce memory usage).
   """
 
-  defp get_assignments(section, current_user_id) do
-    raw_assignments = SectionResourceDepot.graded_pages(section.id, hidden: false)
-    resource_ids = Enum.map(raw_assignments, & &1.resource_id)
-
-    combined_settings =
-      Settings.get_combined_settings_for_all_resources(section.id, current_user_id, resource_ids)
-
-    progress_per_page_id =
-      Metrics.progress_across_for_pages(section.id, resource_ids, [current_user_id])
-
-    raw_avg_score_per_page_id =
-      Metrics.raw_avg_score_across_for_pages(section, resource_ids, [current_user_id])
-
-    user_resource_attempt_counts =
-      Metrics.get_all_user_resource_attempt_counts(section, current_user_id)
-
-    Enum.map(raw_assignments, fn assignment ->
-      effective_settings = Map.get(combined_settings, assignment.resource_id, %{})
-
-      %{
-        id: assignment.resource_id,
-        title: assignment.title,
-        numbering_index: assignment.numbering_index,
-        scheduling_type: effective_settings.scheduling_type,
-        score_as_you_go: !effective_settings.batch_scoring,
-        can_start:
-          case {assignment.scheduling_type, effective_settings.end_date,
-                effective_settings.late_start} do
-            {_, nil, _} ->
-              true
-
-            {:due_by, end_date, :disallow} ->
-              !(DateTime.compare(DateTime.utc_now(), end_date) == :gt)
-
-            _ ->
-              true
-          end,
-        start_date: effective_settings.start_date,
-        end_date: effective_settings.end_date,
-        purpose: assignment.purpose,
-        progress: progress_per_page_id[assignment.resource_id],
-        raw_avg_score: raw_avg_score_per_page_id[assignment.resource_id],
-        max_attempts: effective_settings.max_attempts,
-        attempts: user_resource_attempt_counts[assignment.resource_id] || 0,
-        slug: assignment.revision_slug
-      }
-    end)
-  end
+  defp get_assignments(section, current_user_id),
+    do: WorkspaceData.load_assignments(section, current_user_id)
 
   defp max_attempts(0), do: "∞"
   defp max_attempts(max_attempts), do: max_attempts

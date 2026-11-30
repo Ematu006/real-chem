@@ -759,8 +759,18 @@ defmodule OliWeb.Components.Delivery.Layouts do
   attr(:instructor_preview_return, :map, default: nil)
 
   def sidebar_links(assigns) do
+    assigns =
+      assigns
+      |> assign(:show_notes?, assigns.notes_enabled || assigns.discussions_enabled)
+      |> assign(:show_question_bank?, Oli.QuestionBank.enabled?())
+      |> assign(
+        :show_more?,
+        assigns.notes_enabled || assigns.discussions_enabled ||
+          assigns.section.contains_explorations || assigns.section.contains_deliberate_practice
+      )
+
     ~H"""
-    <div class="w-full p-2 flex-col justify-center items-center gap-4 inline-flex">
+    <div class="flex w-full flex-col gap-1 p-2">
       <.nav_link
         id={"#{@platform}_home_nav_link"}
         href={
@@ -769,6 +779,7 @@ defmodule OliWeb.Components.Delivery.Layouts do
         is_active={@active_tab == :index}
         sidebar_expanded={@sidebar_expanded}
         aria_label="Home"
+        accent
       >
         <:icon><Icons.home is_active={@active_tab == :index} /></:icon>
         <:text>Home</:text>
@@ -782,20 +793,10 @@ defmodule OliWeb.Components.Delivery.Layouts do
         is_active={@active_tab == :learn}
         sidebar_expanded={@sidebar_expanded}
         aria_label="Learn"
+        accent
       >
         <:icon><Icons.learn is_active={@active_tab == :learn} /></:icon>
         <:text>Learn</:text>
-      </.nav_link>
-
-      <.nav_link
-        id={"#{@platform}_dot_nav_link"}
-        href={path_for(:dot, @section, @preview_mode, @sidebar_expanded, @instructor_preview_return)}
-        is_active={@active_tab == :dot}
-        sidebar_expanded={@sidebar_expanded}
-        aria_label="DOT"
-      >
-        <:icon><Icons.dot is_active={@active_tab == :dot} /></:icon>
-        <:text>DOT</:text>
       </.nav_link>
 
       <.nav_link
@@ -807,30 +808,10 @@ defmodule OliWeb.Components.Delivery.Layouts do
         is_active={@active_tab == :schedule}
         sidebar_expanded={@sidebar_expanded}
         aria_label="Schedule"
+        accent
       >
         <:icon><Icons.schedule is_active={@active_tab == :schedule} /></:icon>
         <:text>Schedule</:text>
-      </.nav_link>
-
-      <.nav_link
-        :if={@notes_enabled || @discussions_enabled}
-        id={"#{@platform}_discussions_nav_link"}
-        href={
-          path_for(
-            :discussions,
-            @section,
-            @preview_mode,
-            @sidebar_expanded,
-            @instructor_preview_return
-          )
-        }
-        is_active={@active_tab == :discussions}
-        sidebar_expanded={@sidebar_expanded}
-        badge={Map.get(@notification_badges, :discussions)}
-        aria_label="Notes"
-      >
-        <:icon><Icons.discussions is_active={@active_tab == :discussions} /></:icon>
-        <:text>Notes</:text>
       </.nav_link>
 
       <.nav_link
@@ -848,45 +829,14 @@ defmodule OliWeb.Components.Delivery.Layouts do
         is_active={@active_tab == :assignments}
         sidebar_expanded={@sidebar_expanded}
         aria_label="Assignments"
+        accent
       >
         <:icon><Icons.assignments is_active={@active_tab == :assignments} /></:icon>
         <:text>Assignments</:text>
       </.nav_link>
 
       <.nav_link
-        :if={@section.contains_explorations}
-        id={"#{@platform}_explorations_nav_link"}
-        href={
-          path_for(
-            :explorations,
-            @section,
-            @preview_mode,
-            @sidebar_expanded,
-            @instructor_preview_return
-          )
-        }
-        is_active={@active_tab == :explorations}
-        sidebar_expanded={@sidebar_expanded}
-      >
-        <:icon><Icons.explorations is_active={@active_tab == :explorations} /></:icon>
-        <:text>Explorations</:text>
-      </.nav_link>
-
-      <.nav_link
-        :if={@section.contains_deliberate_practice}
-        id={"#{@platform}_practice_nav_link"}
-        href={
-          path_for(:practice, @section, @preview_mode, @sidebar_expanded, @instructor_preview_return)
-        }
-        is_active={@active_tab == :practice}
-        sidebar_expanded={@sidebar_expanded}
-      >
-        <:icon><Icons.practice is_active={@active_tab == :practice} /></:icon>
-        <:text>Practice</:text>
-      </.nav_link>
-
-      <.nav_link
-        :if={Oli.QuestionBank.enabled?()}
+        :if={@show_question_bank?}
         id={"#{@platform}_question_bank_nav_link"}
         href={
           path_for(
@@ -899,10 +849,98 @@ defmodule OliWeb.Components.Delivery.Layouts do
         }
         is_active={@active_tab == :question_bank}
         sidebar_expanded={@sidebar_expanded}
+        aria_label="Question Bank"
+        accent
       >
         <:icon><Icons.practice is_active={@active_tab == :question_bank} /></:icon>
         <:text>Question Bank</:text>
       </.nav_link>
+
+      <.nav_link
+        id={"#{@platform}_dot_nav_link"}
+        href={path_for(:dot, @section, @preview_mode, @sidebar_expanded, @instructor_preview_return)}
+        is_active={@active_tab == :dot}
+        sidebar_expanded={@sidebar_expanded}
+        aria_label="DOT Tutor"
+        accent
+      >
+        <:icon><Icons.dot is_active={@active_tab == :dot} /></:icon>
+        <:text>DOT Tutor</:text>
+      </.nav_link>
+
+      <div
+        :if={@show_more?}
+        class="my-2 flex w-full flex-col gap-1 border-t border-Border-border-subtle pt-3"
+      >
+        <span
+          :if={@sidebar_expanded}
+          class="px-3 pb-1 text-[11px] font-semibold uppercase tracking-wider text-Text-text-low"
+        >
+          More
+        </span>
+
+        <.nav_link
+          :if={@show_notes?}
+          id={"#{@platform}_discussions_nav_link"}
+          href={
+            path_for(
+              :discussions,
+              @section,
+              @preview_mode,
+              @sidebar_expanded,
+              @instructor_preview_return
+            )
+          }
+          is_active={@active_tab == :discussions}
+          sidebar_expanded={@sidebar_expanded}
+          badge={Map.get(@notification_badges, :discussions)}
+          aria_label="Notes"
+          accent
+        >
+          <:icon><Icons.discussions is_active={@active_tab == :discussions} /></:icon>
+          <:text>Notes</:text>
+        </.nav_link>
+
+        <.nav_link
+          :if={@section.contains_explorations}
+          id={"#{@platform}_explorations_nav_link"}
+          href={
+            path_for(
+              :explorations,
+              @section,
+              @preview_mode,
+              @sidebar_expanded,
+              @instructor_preview_return
+            )
+          }
+          is_active={@active_tab == :explorations}
+          sidebar_expanded={@sidebar_expanded}
+          accent
+        >
+          <:icon><Icons.explorations is_active={@active_tab == :explorations} /></:icon>
+          <:text>Explorations</:text>
+        </.nav_link>
+
+        <.nav_link
+          :if={@section.contains_deliberate_practice}
+          id={"#{@platform}_practice_nav_link"}
+          href={
+            path_for(
+              :practice,
+              @section,
+              @preview_mode,
+              @sidebar_expanded,
+              @instructor_preview_return
+            )
+          }
+          is_active={@active_tab == :practice}
+          sidebar_expanded={@sidebar_expanded}
+          accent
+        >
+          <:icon><Icons.practice is_active={@active_tab == :practice} /></:icon>
+          <:text>Practice</:text>
+        </.nav_link>
+      </div>
     </div>
     """
   end
@@ -1107,6 +1145,7 @@ defmodule OliWeb.Components.Delivery.Layouts do
   attr :on_active_bg, :string, default: "bg-zinc-400 bg-opacity-20"
   attr :navigation_type, :string, default: "navigate"
   attr :aria_label, :string, default: nil
+  attr :accent, :boolean, default: false, doc: "shows a primary accent bar on the active link"
 
   def nav_link(%{navigation_type: "navigate"} = assigns) do
     ~H"""
@@ -1142,6 +1181,12 @@ defmodule OliWeb.Components.Delivery.Layouts do
         do: @on_active_bg
       )
     ]}>
+      <span
+        :if={@accent and @is_active}
+        class="absolute -left-2 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-Fill-Buttons-fill-primary"
+        aria-hidden="true"
+      >
+      </span>
       <div class="w-5 h-5 flex items-center justify-center" aria-hidden="true">
         {render_slot(@icon)}
       </div>
@@ -1637,6 +1682,16 @@ defmodule OliWeb.Components.Delivery.Layouts do
   defp preview_shell_params(sidebar_expanded, _preview_return) do
     %{sidebar_expanded: sidebar_expanded}
   end
+
+  @doc """
+  Whether the floating dialogue (DOT) widget should be rendered by the student delivery layout.
+
+  The widget needs a section, and it is hidden on the dedicated DOT page (`active_tab: :dot`)
+  so the two chat surfaces never overlap.
+  """
+  def dialogue_window_visible?(nil, _active_tab), do: false
+  def dialogue_window_visible?(_section, :dot), do: false
+  def dialogue_window_visible?(_section, _active_tab), do: true
 
   def show_collab_space?(nil), do: false
   def show_collab_space?(%CollabSpaceConfig{status: :disabled}), do: false

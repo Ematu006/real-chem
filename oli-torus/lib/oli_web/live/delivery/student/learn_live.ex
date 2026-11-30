@@ -1504,7 +1504,7 @@ defmodule OliWeb.Delivery.Student.LearnLive do
     <div
       id="student_learn"
       data-show-matches-with-search-term={reset_toggle_buttons_and_expand_containers()}
-      class="lg:container lg:mx-auto sm:p-3 py-4 md:p-[25px]"
+      class="mx-auto w-full max-w-7xl py-4 sm:p-3 md:p-6"
       phx-hook="Scroller"
     >
       <.video_player />
@@ -1514,7 +1514,7 @@ defmodule OliWeb.Delivery.Student.LearnLive do
         } />
       </div>
       <div class={[
-        "flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center sm:h-16 py-1 px-4 sm:py-3 md:p-[25px] sticky z-40 bg-delivery-body dark:bg-delivery-body-dark",
+        "flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center sm:h-16 py-1 px-4 sm:py-3 md:px-6 md:py-3 sticky z-40 bg-delivery-body dark:bg-delivery-body-dark border-b border-Border-border-subtle",
         if(assigns[:preview_mode] == true,
           do: "top-[136px]",
           else: "top-14"
@@ -1588,7 +1588,7 @@ defmodule OliWeb.Delivery.Student.LearnLive do
     ~H"""
     <div
       id="student_learn"
-      class="lg:container lg:mx-auto sm:p-3 py-4 md:p-[25px]"
+      class="mx-auto w-full max-w-7xl py-4 sm:p-3 md:p-6"
       phx-hook="Scroller"
     >
       <.video_player />
@@ -1598,7 +1598,7 @@ defmodule OliWeb.Delivery.Student.LearnLive do
         } />
       </div>
       <div class={[
-        "flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center sm:h-16 py-1 px-4 sm:py-3 md:p-[25px] sticky z-40 bg-delivery-body dark:bg-delivery-body-dark",
+        "flex flex-col gap-2 sm:flex-row sm:justify-between sm:items-center sm:h-16 py-1 px-4 sm:py-3 md:px-6 md:py-3 sticky z-40 bg-delivery-body dark:bg-delivery-body-dark border-b border-Border-border-subtle",
         if(assigns[:preview_mode] == true,
           do: "top-[136px]",
           else: "top-14"

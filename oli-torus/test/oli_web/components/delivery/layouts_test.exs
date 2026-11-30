@@ -296,6 +296,75 @@ defmodule OliWeb.Components.Delivery.LayoutsTest do
     end
   end
 
+  defp sidebar_assigns(active_tab) do
+    %{
+      section: %Section{
+        id: 1,
+        title: "Test Section",
+        slug: "test-section",
+        brand: nil,
+        lti_1p3_deployment: nil,
+        contains_explorations: false,
+        contains_deliberate_practice: false
+      },
+      active_tab: active_tab,
+      preview_mode: false,
+      sidebar_expanded: true,
+      notes_enabled: false,
+      discussions_enabled: false,
+      has_scheduled_resources?: true,
+      notification_badges: %{},
+      platform: "desktop"
+    }
+  end
+
+  describe "sidebar_links/1" do
+    test "renders the primary student tabs in order with the active one marked" do
+      html = render_component(&Layouts.sidebar_links/1, sidebar_assigns(:learn))
+
+      home = :binary.match(html, ~s(id="desktop_home_nav_link")) |> elem(0)
+      learn = :binary.match(html, ~s(id="desktop_learn_nav_link")) |> elem(0)
+      schedule = :binary.match(html, ~s(id="desktop_schedule_nav_link")) |> elem(0)
+
+      assert home < learn
+      assert learn < schedule
+
+      # only the active tab gets the accent bar
+      assert length(String.split(html, "bg-Fill-Buttons-fill-primary")) == 2
+    end
+
+    test "groups secondary tabs under More only when one of them exists" do
+      refute render_component(&Layouts.sidebar_links/1, sidebar_assigns(:index)) =~ "More"
+
+      html =
+        render_component(
+          &Layouts.sidebar_links/1,
+          Map.put(sidebar_assigns(:index), :notes_enabled, true)
+        )
+
+      assert html =~ "More"
+      assert html =~ ~s(id="desktop_discussions_nav_link")
+    end
+  end
+
+  describe "dialogue_window_visible?/2" do
+    test "shows the floating dialogue widget on regular student pages" do
+      section = %Section{id: 1, slug: "test-section"}
+
+      for tab <- [:index, :learn, :schedule, :assignments, :question_bank, nil] do
+        assert Layouts.dialogue_window_visible?(section, tab)
+      end
+    end
+
+    test "hides the floating dialogue widget on the dedicated DOT page" do
+      refute Layouts.dialogue_window_visible?(%Section{id: 1, slug: "test-section"}, :dot)
+    end
+
+    test "never renders without a section" do
+      refute Layouts.dialogue_window_visible?(nil, :index)
+    end
+  end
+
   describe "workspace_sidebar_nav/1" do
     test "renders mobile menu as a full-screen overlay with settings" do
       assigns = %{

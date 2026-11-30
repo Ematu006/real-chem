@@ -11,8 +11,10 @@ defmodule OliWeb.Delivery.Student.IndexLive do
   alias OliWeb.Common.FormatDateTime
   alias OliWeb.Components.Common
   alias OliWeb.Components.Delivery.Student
+  alias OliWeb.Components.Delivery.StudentWorkspace
   alias OliWeb.Components.Modal
   alias OliWeb.Delivery.Student.Utils
+  alias OliWeb.Delivery.Student.WorkspaceData
   alias OliWeb.Delivery.Student.Home.Components.ScheduleComponent
   alias OliWeb.Icons
   alias Phoenix.LiveView.JS
@@ -54,6 +56,18 @@ defmodule OliWeb.Delivery.Student.IndexLive do
 
       page_ids = Enum.map(upcoming_assignments ++ latest_assignments, & &1.resource_id)
       containers_per_page = build_containers_per_page(section, page_ids)
+
+      assignment_groups =
+        Appsignal.instrument("IndexLive: assignment_tracker", fn ->
+          section
+          |> WorkspaceData.load_assignments(current_user_id)
+          |> WorkspaceData.group_assignments(Oli.DateTime.utc_now())
+        end)
+
+      unit_summaries =
+        Appsignal.instrument("IndexLive: unit_summaries", fn ->
+          WorkspaceData.load_unit_summaries(section, current_user_id)
+        end)
 
       [last_open_and_unfinished_page, nearest_upcoming_lesson] =
         Appsignal.instrument("IndexLive: last_open_and_unfinished_page", fn ->
@@ -106,6 +120,9 @@ defmodule OliWeb.Delivery.Student.IndexLive do
           upcoming_assignments: combine_settings(upcoming_assignments, combined_settings),
           latest_assignments: combine_settings(latest_assignments, combined_settings),
           containers_per_page: containers_per_page,
+          assignment_groups: assignment_groups,
+          unit_summaries: unit_summaries,
+          question_bank_enabled?: WorkspaceData.question_bank_enabled?(),
           assignments_tab: :upcoming,
           completed_pages: get_completed_pages(section.id, current_user_id),
           certificate_enabled: certificate_enabled
@@ -189,59 +206,129 @@ defmodule OliWeb.Delivery.Student.IndexLive do
       preview_mode={@preview_mode}
     />
     <div id="home-view" phx-hook="Countdown">
-      <div class="flex flex-col md:flex-row p-3 md:p-8 justify-start items-start gap-6">
-        <div class={[
-          if(@section.agenda,
-            do: "flex flex-col-reverse md:flex-col w-full md:w-2/5 justify-start items-start gap-6",
-            else: "flex w-full gap-6"
-          )
-        ]}>
-          <.assignments
-            upcoming_assignments={@upcoming_assignments}
-            latest_assignments={@latest_assignments}
-            section_slug={@section_slug}
-            assignments_tab={@assignments_tab}
-            containers_per_page={@containers_per_page}
-            ctx={@ctx}
-            display_curriculum_item_numbering={@section.display_curriculum_item_numbering}
-            preview_mode={@preview_mode}
-            instructor_preview_return={assigns[:instructor_preview_return]}
-            sidebar_expanded={@sidebar_expanded}
-          />
-          <.course_progress
-            :if={@completed_pages.total_pages > 0}
-            has_visited_section={@has_visited_section}
-            page_completed_target_path={
+      <div class="mx-auto flex w-full max-w-7xl flex-col gap-10 p-4 md:p-8">
+        <StudentWorkspace.assignment_tracker
+          :if={has_tracker_assignments?(@assignment_groups)}
+          grouped={@assignment_groups}
+          ctx={@ctx}
+          lesson_href={
+            fn slug ->
+              lesson_path(
+                @section_slug,
+                slug,
+                @preview_mode,
+                home_path(
+                  @section_slug,
+                  @preview_mode,
+                  assigns[:instructor_preview_return],
+                  @sidebar_expanded
+                ),
+                assigns[:instructor_preview_return],
+                @sidebar_expanded
+              )
+            end
+          }
+          assignments_href={
+            assignments_path(
+              @section_slug,
+              @preview_mode,
+              assigns[:instructor_preview_return],
+              %{
+                request_path:
+                  home_path(
+                    @section_slug,
+                    @preview_mode,
+                    assigns[:instructor_preview_return],
+                    @sidebar_expanded
+                  )
+              },
+              @sidebar_expanded
+            )
+          }
+        />
+
+        <StudentWorkspace.unit_progress_cards
+          units={@unit_summaries}
+          learn_href={
+            fn unit_resource_id ->
               learn_path(
                 @section_slug,
                 @preview_mode,
                 assigns[:instructor_preview_return],
-                %{sidebar_expanded: @sidebar_expanded},
+                %{target_resource_id: unit_resource_id},
                 @sidebar_expanded
               )
-            }
-            completed_pages={@completed_pages}
-            certificate_enabled={@certificate_enabled}
-            certificate_progress={@certificate_progress}
-            section_slug={@section_slug}
-          />
-        </div>
+            end
+          }
+          learn_all_href={
+            learn_path(
+              @section_slug,
+              @preview_mode,
+              assigns[:instructor_preview_return],
+              %{},
+              @sidebar_expanded
+            )
+          }
+          question_bank_href={
+            if @question_bank_enabled?,
+              do: question_bank_path(@section_slug, @preview_mode, @sidebar_expanded)
+          }
+        />
 
-        <div
-          :if={@section.agenda && not is_nil(@grouped_agenda_resources)}
-          class="flex flex-col w-full md:w-3/5 justify-start items-start gap-6"
-        >
-          <.agenda
-            section_slug={@section_slug}
-            grouped_agenda_resources={@grouped_agenda_resources}
-            has_scheduled_resources?={@has_scheduled_resources?}
-            display_curriculum_item_numbering={@section.display_curriculum_item_numbering}
-            section_start_date={@section_start_date}
-            ctx={@ctx}
-            preview_mode={@preview_mode}
-            instructor_preview_return={assigns[:instructor_preview_return]}
-            sidebar_expanded={@sidebar_expanded}
-          />
+        <div class="flex flex-col gap-6 md:flex-row md:items-start">
+          <div class={[
+            if(@section.agenda,
+              do: "flex w-full flex-col-reverse gap-6 md:w-2/5 md:flex-col",
+              else: "flex w-full flex-col gap-6"
+            )
+          ]}>
+            <.assignments
+              upcoming_assignments={@upcoming_assignments}
+              latest_assignments={@latest_assignments}
+              section_slug={@section_slug}
+              assignments_tab={@assignments_tab}
+              containers_per_page={@containers_per_page}
+              ctx={@ctx}
+              display_curriculum_item_numbering={@section.display_curriculum_item_numbering}
+              preview_mode={@preview_mode}
+              instructor_preview_return={assigns[:instructor_preview_return]}
+              sidebar_expanded={@sidebar_expanded}
+            />
+            <.course_progress
+              :if={@completed_pages.total_pages > 0}
+              has_visited_section={@has_visited_section}
+              page_completed_target_path={
+                learn_path(
+                  @section_slug,
+                  @preview_mode,
+                  assigns[:instructor_preview_return],
+                  %{sidebar_expanded: @sidebar_expanded},
+                  @sidebar_expanded
+                )
+              }
+              completed_pages={@completed_pages}
+              certificate_enabled={@certificate_enabled}
+              certificate_progress={@certificate_progress}
+              section_slug={@section_slug}
+            />
+          </div>
+
+          <div
+            :if={@section.agenda && not is_nil(@grouped_agenda_resources)}
+            class="flex w-full flex-col items-start justify-start gap-6 md:w-3/5"
+          >
+            <.agenda
+              section_slug={@section_slug}
+              grouped_agenda_resources={@grouped_agenda_resources}
+              has_scheduled_resources?={@has_scheduled_resources?}
+              display_curriculum_item_numbering={@section.display_curriculum_item_numbering}
+              section_start_date={@section_start_date}
+              ctx={@ctx}
+              preview_mode={@preview_mode}
+              instructor_preview_return={assigns[:instructor_preview_return]}
+              sidebar_expanded={@sidebar_expanded}
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -425,7 +512,7 @@ defmodule OliWeb.Delivery.Student.IndexLive do
       id="home-continue-learning"
       data-home-section="continue-learning"
       tabindex="-1"
-      class="w-full min-h-[20rem] md:min-h-72 relative flex items-center scroll-mt-28"
+      class="w-full min-h-[14rem] md:min-h-56 relative flex items-center scroll-mt-28"
     >
       <div class="inset-0 absolute">
         <div class="inset-0 absolute bg-purple-700 bg-opacity-50"></div>
@@ -571,7 +658,7 @@ defmodule OliWeb.Delivery.Student.IndexLive do
       id="home-continue-learning"
       data-home-section="continue-learning"
       tabindex="-1"
-      class="w-full min-h-[20rem] md:min-h-72 relative flex items-center scroll-mt-28"
+      class="w-full min-h-[14rem] md:min-h-56 relative flex items-center scroll-mt-28"
     >
       <div class="inset-0 absolute">
         <div class="inset-0 absolute bg-purple-700 bg-opacity-50"></div>
@@ -811,7 +898,7 @@ defmodule OliWeb.Delivery.Student.IndexLive do
       id="home-course-progress"
       data-home-section="course-progress"
       tabindex="-1"
-      class="w-full h-fit p-6 bg-white shadow dark:bg-[#1C1A20] dark:bg-opacity-100 rounded-2xl justify-start items-start inline-flex scroll-mt-28"
+      class="inline-flex h-fit w-full scroll-mt-28 items-start justify-start rounded-2xl border border-Border-border-subtle bg-Surface-surface-secondary p-6 shadow-sm"
     >
       <div class="flex-col justify-start items-start gap-3 md:gap-5 inline-flex grow">
         <div class="flex items-baseline gap-2.5 relative">
@@ -1036,7 +1123,7 @@ defmodule OliWeb.Delivery.Student.IndexLive do
       data-home-section="assignments"
       aria-label="My Assignments"
       tabindex="-1"
-      class="w-full p-6 bg-white shadow dark:bg-[#1C1A20] dark:bg-opacity-100 rounded-2xl justify-start items-start gap-32 inline-flex scroll-mt-28"
+      class="inline-flex w-full scroll-mt-28 items-start justify-start gap-32 rounded-2xl border border-Border-border-subtle bg-Surface-surface-secondary p-6 shadow-sm"
     >
       <div class="w-full flex-col justify-start items-start gap-5 flex grow">
         <div class="w-full xl:w-48 overflow-hidden justify-start items-start gap-2.5 flex">
@@ -1421,7 +1508,7 @@ defmodule OliWeb.Delivery.Student.IndexLive do
       id="home-agenda"
       data-home-section="agenda"
       tabindex="-1"
-      class="w-full h-fit overflow-y-auto p-6 bg-white shadow dark:bg-[#1C1A20] dark:bg-opacity-100 rounded-2xl justify-start items-start gap-32 inline-flex scroll-mt-28"
+      class="inline-flex h-fit w-full scroll-mt-28 items-start justify-start gap-32 overflow-y-auto rounded-2xl border border-Border-border-subtle bg-Surface-surface-secondary p-6 shadow-sm"
     >
       <div class="flex-col justify-start items-start gap-7 inline-flex grow">
         <div class="self-stretch justify-between items-baseline inline-flex gap-2.5">
@@ -1523,6 +1610,20 @@ defmodule OliWeb.Delivery.Student.IndexLive do
       |> maybe_put_return_to(preview_mode, preview_return)
 
     Utils.learn_live_path(section_slug, Enum.into(params, []))
+  end
+
+  defp has_tracker_assignments?(grouped) do
+    grouped |> Map.values() |> Enum.any?(&(&1 != []))
+  end
+
+  defp question_bank_path(section_slug, preview_mode, sidebar_expanded) do
+    case preview_mode do
+      true ->
+        "/sections/#{section_slug}/preview/question_bank?sidebar_expanded=#{sidebar_expanded}"
+
+      _ ->
+        "/sections/#{section_slug}/question_bank?sidebar_expanded=#{sidebar_expanded}"
+    end
   end
 
   defp assignments_path(section_slug, preview_mode, preview_return, params, sidebar_expanded) do

@@ -5,7 +5,7 @@ defmodule OliWeb.Delivery.Student.ScheduleLive do
   alias Oli.Delivery.Sections
   alias Oli.Delivery.Sections.Scheduling
   alias Oli.Delivery.Attempts.Core
-  alias OliWeb.Components.Delivery.{Schedule, Utils}
+  alias OliWeb.Components.Delivery.{Schedule, StudentWorkspace, Utils}
   alias OliWeb.Delivery.Student.Utils, as: StudentUtils
   alias Oli.Delivery.{Attempts, Settings}
   alias Oli.Delivery.Attempts.{HistoricalGradedAttemptSummary}
@@ -72,11 +72,13 @@ defmodule OliWeb.Delivery.Student.ScheduleLive do
 
   def render(%{has_scheduled_resources?: true} = assigns) do
     ~H"""
-    <.hero_banner class="bg-schedule">
-      <h1 class="text-4xl md:text-6xl mb-8">Course Schedule</h1>
-    </.hero_banner>
+    <StudentWorkspace.page_header
+      title="Course Schedule"
+      eyebrow="Timeline"
+      subtitle="Every due date and activity in order, so you always know what comes next."
+    />
 
-    <div id="schedule-view" class="container mx-auto h-full" phx-hook="Scroller">
+    <div id="schedule-view" class="mx-auto h-full w-full max-w-7xl" phx-hook="Scroller">
       <.schedule
         ctx={@ctx}
         schedule={@schedule}
@@ -103,12 +105,14 @@ defmodule OliWeb.Delivery.Student.ScheduleLive do
 
   def render(%{has_scheduled_resources?: false} = assigns) do
     ~H"""
-    <.hero_banner class="bg-schedule">
-      <h1 class="text-4xl md:text-6xl mb-8">Course Schedule</h1>
-    </.hero_banner>
+    <StudentWorkspace.page_header
+      title="Course Schedule"
+      eyebrow="Timeline"
+      subtitle="Every due date and activity in order, so you always know what comes next."
+    />
 
-    <div id="schedule-view" class="container mx-auto h-full">
-      <div class="my-8 px-3 md:px-16">
+    <div id="schedule-view" class="mx-auto h-full w-full max-w-7xl">
+      <div class="my-8 px-4 md:px-8">
         <.schedule_header />
         <div class="flex flex-col">
           <Schedule.non_scheduled_container_groups
@@ -148,7 +152,7 @@ defmodule OliWeb.Delivery.Student.ScheduleLive do
 
   def schedule(assigns) do
     ~H"""
-    <div class="my-8 px-3 md:px-16" id="schedule_live" phx-hook="Countdown">
+    <div class="my-8 px-4 md:px-8" id="schedule_live" phx-hook="Countdown">
       <div class="flex flex-col">
         <div class="text-sm font-medium leading-none mb-6">
           <ComponentsUtils.timezone_info timezone={
@@ -201,7 +205,7 @@ defmodule OliWeb.Delivery.Student.ScheduleLive do
 
   def schedule_header(assigns) do
     ~H"""
-    <div class="mb-8">
+    <div class="mb-8 max-w-3xl text-base text-Text-text-low">
       Scroll though your course schedule to find all critical due dates and when assignments are due.
       Use this schedule view to see which activities you've completed throughout your time in the course.
     </div>
