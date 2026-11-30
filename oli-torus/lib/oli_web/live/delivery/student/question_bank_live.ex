@@ -203,6 +203,11 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
   defp pct(nil), do: nil
   defp pct(score), do: round(score * 100)
 
+  @doc false
+  # Question ids look like `qb:bank_aldol:some-slug`. Colons are legal in an
+  # HTML id but awkward in CSS selectors, so DOM ids use a normalized form.
+  def dom_key(id), do: String.replace(id, ~r/[^A-Za-z0-9_-]/, "-")
+
   defp unit_title(titles, unit), do: Map.get(titles, unit, "Unit #{unit}")
 
   defp unit_status(profile, unit) do
@@ -346,7 +351,7 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
        <%!-- A question --%>
       <div
         :if={@unit && @question}
-        id={"qb-question-#{@question.id}"}
+        id={"qb-question-#{dom_key(@question.id)}"}
         phx-hook="EvaluateMathJaxExpressions"
         class="rounded-lg bg-black/5 dark:bg-white/5 p-6"
       >
@@ -377,7 +382,7 @@ defmodule OliWeb.Delivery.Student.QuestionBankLive do
         
         <div
           :if={@feedback}
-          id={"qb-feedback-#{@question.id}"}
+          id={"qb-feedback-#{dom_key(@question.id)}"}
           phx-hook="EvaluateMathJaxExpressions"
           class="mt-6"
         >

@@ -51,4 +51,17 @@ defmodule OliWeb.Delivery.Student.QuestionBankLiveHelpersTest do
       assert QuestionBankLive.choice_class(@feedback, "other", false) =~ "opacity-60"
     end
   end
+
+  describe "dom_key/1" do
+    test "turns a question key into a selector-safe id fragment" do
+      key = QuestionBankLive.dom_key("qb:bank_aldol:a-mixed-aldol.synthesis")
+
+      assert key == "qb-bank_aldol-a-mixed-aldol-synthesis"
+      assert key =~ ~r/^[A-Za-z0-9_-]+$/
+    end
+
+    test "keeps different questions apart" do
+      refute QuestionBankLive.dom_key("qb:bank_a:q1") == QuestionBankLive.dom_key("qb:bank_a:q2")
+    end
+  end
 end

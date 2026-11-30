@@ -44,13 +44,18 @@ defmodule Oli.QuestionBank.Advisor.Claude do
     ask(prompt)
   end
 
+  @impl true
+  def recommend(%Profile{} = profile, unit), do: recommend(profile, unit, nil)
+
   @doc """
   Recommendation for `unit`, built only from concepts that belong to that
-  unit. With none seen yet there is nothing to ask the model about, so it
-  returns an error and `Oli.QuestionBank.Advisor` uses the heuristic text.
+  unit (`unit_concepts`, or the question map's concepts when `nil`). With none
+  seen yet there is nothing to ask the model about, so it returns an error and
+  `Oli.QuestionBank.Advisor` uses the heuristic text.
   """
-  @impl true
-  def recommend(%Profile{} = profile, unit, unit_concepts \\ nil) do
+  @spec recommend(Profile.t(), String.t(), MapSet.t(String.t()) | nil) ::
+          {:ok, String.t()} | {:error, term}
+  def recommend(%Profile{} = profile, unit, unit_concepts) do
     in_unit = unit_concepts || Question.concepts_for_unit(unit)
 
     weak =

@@ -31,13 +31,17 @@ defmodule Oli.QuestionBank.Advisor.Heuristic do
     {:ok, text}
   end
 
+  @impl true
+  def recommend(%Profile{} = profile, unit), do: recommend(profile, unit, nil)
+
   @doc """
   Recommendation for `unit`. Only concepts that belong to that unit are
-  named; `unit_concepts` (a set of concept keys) defaults to the question
-  map's concepts for the unit and exists so it can be passed in directly.
+  named. `unit_concepts` is a set of concept keys; `nil` means the question
+  map's concepts for the unit. Passing it directly keeps this testable
+  without the map.
   """
-  @impl true
-  def recommend(%Profile{} = profile, unit, unit_concepts \\ nil) do
+  @spec recommend(Profile.t(), String.t(), MapSet.t(String.t()) | nil) :: {:ok, String.t()}
+  def recommend(%Profile{} = profile, unit, unit_concepts) do
     in_unit = unit_concepts || Question.concepts_for_unit(unit)
 
     seen_in_unit =
