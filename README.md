@@ -16,6 +16,7 @@ the Torus platform itself plus Josh Hartman's course code.
 | [`question-banks/`](question-banks/README.md) | joshthechemist/chem8c-torus @ `f5516b8` | Python builders for practice, homework and exam questions (RDKit structures), QTI export, `torus_push.py`. |
 | [`textbook/`](textbook/README.md) | same | OpenStax *Organic Chemistry* CNXML → Torus project importer. |
 | [`server/`](server/README.md) | same | Docker Compose deployment. `server/Dockerfile.v0.34` is upstream's Dockerfile moved to Debian 12 (the stock one no longer builds). `server/mojave/` is the public copy. |
+| [`docs/PROJECT-OVERVIEW.md`](docs/PROJECT-OVERVIEW.md) | ours | **Start here:** the whole project explained (pipeline, our Torus additions, config, deployment). |
 | [`COURSE-README.md`](COURSE-README.md) | same | Josh's original README: how the course is put together. |
 
 ## Changes made while combining
