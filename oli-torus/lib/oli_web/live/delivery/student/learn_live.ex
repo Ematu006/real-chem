@@ -10,15 +10,18 @@ defmodule OliWeb.Delivery.Student.LearnLive do
   alias Oli.Delivery.Sections.SectionResourceDepot
   alias OliWeb.Components.Delivery.Student
   alias OliWeb.Delivery.ScheduleDisplay
+  alias OliWeb.Delivery.Student.LearnUnitData
   alias OliWeb.Delivery.Student.Utils
   alias OliWeb.Common.Utils, as: CommonUtils
+  alias OliWeb.Components.Delivery.LearnUnits
+  alias Oli.QuestionBank
   alias OliWeb.Components.Common
   alias OliWeb.Components.Delivery.Utils, as: DeliveryUtils
   alias OliWeb.Components.Utils, as: ComponentsUtils
   alias OliWeb.Icons
   alias Phoenix.LiveView.JS
 
-  @default_selected_view :gallery
+  @gallery_view :gallery
 
   @default_module_page_metrics %{
     total_pages_count: 0,
@@ -92,11 +95,18 @@ defmodule OliWeb.Delivery.Student.LearnLive do
               socket.assigns.current_user.id
             ),
           assistant_enabled: Sections.assistant_enabled?(section),
-          selected_view: @default_selected_view,
+          selected_view: default_selected_view(),
           show_completed?: true,
           socket_connected?: true,
           # this is used to track the current selected unit resource id in the mobile outline view
-          selected_unit_resource_id: nil
+          selected_unit_resource_id: nil,
+          # Units view: the selected unit, the expanded modules, the appendices toggle, the
+          # Question Bank concepts per unit (loaded once) and the assembled view data
+          units_selected_id: nil,
+          units_expanded: MapSet.new(),
+          appendices_open?: false,
+          qb_questions_by_unit: nil,
+          units_view: nil
         )
         |> stream_configure(:units, dom_id: &"node-#{&1["uuid"]}")
         |> stream_configure(:unit_resource_ids, dom_id: &"unit_resource_ids-#{&1["uuid"]}")
@@ -135,8 +145,14 @@ defmodule OliWeb.Delivery.Student.LearnLive do
       ) do
     send(self(), :gc)
 
-    with selected_view <- get_selected_view(params),
-         resource_id <- params["target_resource_id"],
+    case get_selected_view(params) do
+      :units -> handle_units_params(params, socket)
+      selected_view -> handle_collection_params(params, selected_view, socket)
+    end
+  end
+
+  defp handle_collection_params(params, selected_view, socket) do
+    with resource_id <- params["target_resource_id"],
          search_term <- params["search_term"] do
       full_hierarchy = get_full_hierarchy(socket.assigns.section, selected_view, search_term)
 
@@ -163,6 +179,189 @@ defmodule OliWeb.Delivery.Student.LearnLive do
        |> assign(outline_view_id: UUID.uuid4())}
     end
   end
+
+  ## Units view start ##
+
+  defp handle_units_params(params, socket) do
+    full_hierarchy = get_full_hierarchy(socket.assigns.section, :units, nil)
+    selection = full_hierarchy |> LearnUnitData.top_level() |> LearnUnitData.locate(params)
+
+    {:noreply,
+     socket
+     |> maybe_load_question_bank_questions()
+     |> assign(
+       selected_view: :units,
+       params: params,
+       units_selected_id: selection.unit_id,
+       units_expanded: MapSet.new(selection.expanded),
+       appendices_open?: selection.appendices_open? or socket.assigns.appendices_open?
+     )
+     |> assign_units_view(full_hierarchy)
+     |> maybe_scroll_to_units_target(params["target_resource_id"], selection)}
+  end
+
+  # Marks visited/completed pages with the student's metrics and assembles what the Units
+  # view renders. Called again when the async metrics arrive.
+  defp assign_units_view(socket, full_hierarchy) do
+    assigns = socket.assigns
+
+    top =
+      full_hierarchy
+      |> LearnUnitData.top_level()
+      |> mark_top_level(assigns)
+
+    view =
+      LearnUnitData.build_view(top, assigns.units_selected_id,
+        customizations: assigns.section.customizations,
+        progress: assigns.student_progress_per_resource_id,
+        qb: question_bank_state(assigns, top)
+      )
+
+    assign(socket, units_view: view)
+  end
+
+  defp mark_top_level(%{course_intro: course_intro, units: units, appendices: appendices}, a) do
+    mark = fn node ->
+      mark_visited_and_completed_pages(
+        node,
+        a.student_visited_pages,
+        a.student_raw_avg_score_per_page_id,
+        a.student_progress_per_resource_id
+      )
+    end
+
+    %{
+      course_intro: course_intro && mark.(course_intro),
+      units: Enum.map(units, mark),
+      appendices: Enum.map(appendices, mark)
+    }
+  end
+
+  # Question Bank questions are only needed as per-unit concept lists, so keep them light.
+  defp maybe_load_question_bank_questions(%{assigns: %{qb_questions_by_unit: nil}} = socket) do
+    questions =
+      case QuestionBank.enabled?() do
+        true ->
+          socket.assigns.section
+          |> QuestionBank.questions_by_unit()
+          |> Map.new(fn {unit, questions} ->
+            {unit, Enum.map(questions, &%{concept: &1.concept})}
+          end)
+
+        false ->
+          %{}
+      end
+
+    assign(socket, qb_questions_by_unit: questions)
+  end
+
+  defp maybe_load_question_bank_questions(socket), do: socket
+
+  defp question_bank_state(%{qb_questions_by_unit: by_unit} = assigns, top)
+       when is_map(by_unit) and by_unit != %{} do
+    case QuestionBank.enabled?() do
+      true ->
+        unit = Enum.find(top.units, &(&1["resource_id"] == assigns.units_selected_id))
+        key = unit && unit |> LearnUnitData.numbering_index() |> to_string()
+
+        {profile, session} =
+          QuestionBank.peek_state(assigns.current_user.id, assigns.section.id, key || "none")
+
+        %{enabled?: true, questions_by_unit: by_unit, profile: profile, session: session}
+
+      false ->
+        %{enabled?: false}
+    end
+  end
+
+  defp question_bank_state(_assigns, _top), do: %{enabled?: false}
+
+  # Brings the target into view: the unit breakdown, or the module / lesson row inside it.
+  defp maybe_scroll_to_units_target(socket, nil, _selection), do: socket
+  defp maybe_scroll_to_units_target(socket, "", _selection), do: socket
+
+  defp maybe_scroll_to_units_target(socket, target, %{expanded: expanded}) do
+    case Integer.parse(target) do
+      {target_id, ""} ->
+        dom_id =
+          case {expanded, target_id in expanded} do
+            {[], _} -> "learn-unit-breakdown"
+            {_, true} -> "learn-module-#{target_id}"
+            {_, false} -> "learn-lesson-#{target_id}"
+          end
+
+        push_event(socket, "scroll-y-to-target", %{
+          id: dom_id,
+          offset: gallery_scroll_offset(socket),
+          pulse: true,
+          pulse_delay: 500,
+          scroll_delay: 200
+        })
+
+      _ ->
+        socket
+    end
+  end
+
+  defp units_learn_path(socket, extra_params) do
+    params =
+      socket.assigns.params
+      |> Map.take(["selected_view", "sidebar_expanded"])
+      |> Map.merge(extra_params)
+
+    case socket.assigns[:preview_mode] do
+      true ->
+        PreviewRoutes.learn_path(
+          socket.assigns.section.slug,
+          maybe_put_return_to(socket.assigns[:instructor_preview_return], params)
+        )
+
+      _ ->
+        ~p"/sections/#{socket.assigns.section.slug}/learn?#{params}"
+    end
+  end
+
+  defp units_lesson_href(assigns) do
+    fn page ->
+      resource_url(
+        page["slug"],
+        assigns.section.slug,
+        page["resource_id"],
+        :units,
+        assigns[:preview_mode] || false,
+        assigns.params,
+        assigns[:instructor_preview_return]
+      )
+    end
+  end
+
+  defp units_due_date_for(assigns) do
+    fn page ->
+      due_date =
+        get_due_date_for_student(
+          page["section_resource"].end_date,
+          page["resource_id"],
+          assigns.student_end_date_exceptions_per_resource_id
+        )
+
+      case due_date do
+        date when date in [nil, "", "Not yet scheduled"] ->
+          nil
+
+        date ->
+          format_date(date, assigns.ctx, "{WDshort}, {Mshort} {D}, {YYYY} ({h12}:{m}{am})")
+      end
+    end
+  end
+
+  defp units_dot_href(assigns) do
+    case assigns[:preview_mode] do
+      true -> ~p"/sections/#{assigns.section.slug}/preview/dot"
+      _ -> ~p"/sections/#{assigns.section.slug}/dot"
+    end
+  end
+
+  ## Units view end ##
 
   _docp = """
   When searching for a resource, this function is responsible for expanding the containers
@@ -575,6 +774,34 @@ defmodule OliWeb.Delivery.Student.LearnLive do
       # Page is direct child of unit (numbering_level == 2), just scroll
       push_scroll_event_for_outline(socket, target_role)
     end
+  end
+
+  # Units view: switching units patches the URL (`?unit=<resource_id>`) so the browser Back
+  # button from a lesson returns to the same unit.
+  def handle_event("select_unit", %{"unit_id" => unit_id}, socket) do
+    {:noreply, push_patch(socket, to: units_learn_path(socket, %{"unit" => unit_id}))}
+  end
+
+  def handle_event("toggle_units_module", %{"module_id" => module_id}, socket) do
+    case Integer.parse(module_id) do
+      {id, ""} ->
+        expanded = socket.assigns.units_expanded
+
+        expanded =
+          case MapSet.member?(expanded, id) do
+            true -> MapSet.delete(expanded, id)
+            false -> MapSet.put(expanded, id)
+          end
+
+        {:noreply, assign(socket, units_expanded: expanded)}
+
+      _ ->
+        {:noreply, socket}
+    end
+  end
+
+  def handle_event("toggle_appendices", _params, socket) do
+    {:noreply, assign(socket, appendices_open?: !socket.assigns.appendices_open?)}
   end
 
   def handle_event("show_unit_layer", %{"id" => unit_resource_id}, socket) do
@@ -1134,6 +1361,32 @@ defmodule OliWeb.Delivery.Student.LearnLive do
     {:noreply, socket}
   end
 
+  # The Units view has no gallery slider or outline stream to refresh, so once the metrics
+  # arrive it only needs its own data rebuilt.
+  def handle_info(
+        {:student_metrics_and_enable_slider_buttons,
+         {student_visited_pages, student_progress_per_resource_id,
+          student_raw_avg_score_per_page_id, student_raw_avg_score_per_container_id,
+          student_end_date_exceptions_per_resource_id,
+          student_available_date_exceptions_per_resource_id}},
+        %{assigns: %{selected_view: :units}} = socket
+      ) do
+    send(self(), :gc)
+
+    socket =
+      assign(socket,
+        student_end_date_exceptions_per_resource_id: student_end_date_exceptions_per_resource_id,
+        student_available_date_exceptions_per_resource_id:
+          student_available_date_exceptions_per_resource_id,
+        student_visited_pages: student_visited_pages,
+        student_progress_per_resource_id: student_progress_per_resource_id,
+        student_raw_avg_score_per_page_id: student_raw_avg_score_per_page_id,
+        student_raw_avg_score_per_container_id: student_raw_avg_score_per_container_id
+      )
+
+    {:noreply, assign_units_view(socket, get_full_hierarchy(socket.assigns.section, :units, nil))}
+  end
+
   def handle_info(
         {:student_metrics_and_enable_slider_buttons,
          {student_visited_pages, student_progress_per_resource_id,
@@ -1493,6 +1746,57 @@ defmodule OliWeb.Delivery.Student.LearnLive do
           />
         </div>
       </div>
+    </div>
+    """
+  end
+
+  def render(%{selected_view: :units, units_view: nil} = assigns) do
+    ~H"""
+    <Common.loading_spinner />
+    """
+  end
+
+  def render(%{selected_view: :units} = assigns) do
+    assigns =
+      assigns
+      |> assign(:lesson_href, units_lesson_href(assigns))
+      |> assign(:due_date_for, units_due_date_for(assigns))
+      |> assign(:dot_href, units_dot_href(assigns))
+
+    ~H"""
+    <div id="student_learn" class="w-full pb-8" phx-hook="Scroller">
+      <.video_player />
+      <LearnUnits.learn_header course_intro_href={
+        @units_view.course_intro && @lesson_href.(@units_view.course_intro)
+      }>
+        <:actions>
+          <.live_component
+            id="view_selector"
+            module={OliWeb.Delivery.Student.Learn.Components.ViewSelector}
+            selected_view={@selected_view}
+          />
+        </:actions>
+      </LearnUnits.learn_header>
+
+      <LearnUnits.unit_banner tiles={@units_view.tiles} selected_id={@units_selected_id} />
+
+      <LearnUnits.unit_breakdown
+        view={@units_view}
+        section_slug={@section.slug}
+        section_id={@section.id}
+        lesson_href={@lesson_href}
+        due_date_for={@due_date_for}
+        scores={@student_raw_avg_score_per_page_id}
+        expanded={@units_expanded}
+        dot_href={@dot_href}
+      />
+
+      <LearnUnits.appendices_section
+        appendices={@units_view.appendices}
+        open?={@appendices_open?}
+        expanded={@units_expanded}
+        lesson_href={@lesson_href}
+      />
     </div>
     """
   end
@@ -3083,7 +3387,7 @@ defmodule OliWeb.Delivery.Student.LearnLive do
   attr :module_resource_id, :integer
   attr :intro_video_viewed, :boolean
   attr :video_url, :string, default: nil
-  attr :view, :atom, default: @default_selected_view
+  attr :view, :atom, default: @gallery_view
 
   def intro_video_item(assigns) do
     ~H"""
@@ -4469,10 +4773,18 @@ defmodule OliWeb.Delivery.Student.LearnLive do
 
   defp display_numbering_or_numbering(%{"numbering" => numbering}), do: numbering
 
+  # `:units` unless configured otherwise (the test env keeps `:gallery`).
+  defp default_selected_view do
+    case Application.get_env(:oli, :learn_default_view, :units) do
+      view when view in [:units, :outline, :gallery] -> view
+      _ -> :units
+    end
+  end
+
   defp get_selected_view(params) do
     case params["selected_view"] do
-      nil -> @default_selected_view
-      view when view not in ~w(gallery outline) -> @default_selected_view
+      nil -> default_selected_view()
+      view when view not in ~w(units gallery outline) -> default_selected_view()
       view -> String.to_existing_atom(view)
     end
   end
@@ -4483,7 +4795,7 @@ defmodule OliWeb.Delivery.Student.LearnLive do
   defp maybe_scroll_to_target_resource(socket, nil, _full_hierarchy, _selected_view), do: socket
 
   defp maybe_scroll_to_target_resource(socket, resource_id, full_hierarchy, nil),
-    do: scroll_to_target_resource(socket, resource_id, full_hierarchy, @default_selected_view)
+    do: scroll_to_target_resource(socket, resource_id, full_hierarchy, default_selected_view())
 
   defp maybe_scroll_to_target_resource(socket, resource_id, full_hierarchy, selected_view),
     do: scroll_to_target_resource(socket, resource_id, full_hierarchy, selected_view)
