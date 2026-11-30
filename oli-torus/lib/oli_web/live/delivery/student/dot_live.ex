@@ -9,7 +9,7 @@ defmodule OliWeb.Delivery.Student.DotLive do
   use OliWeb, :live_view
 
   alias Oli.Dot
-  alias Oli.Dot.{Markdown, Message, Profiles, StudentProfile}
+  alias Oli.Dot.{Links, Markdown, Message, Profiles, StudentProfile}
 
   @chunk_interval_ms 30
   @thinking_delay_ms 450
@@ -165,6 +165,8 @@ defmodule OliWeb.Delivery.Student.DotLive do
            Dot.responder().respond(message, %{
              profile: profile,
              section_slug: section.slug,
+             suggestion: Links.suggest(section, profile, message),
+             history: history(socket.assigns.messages),
              has_image: attachments != [],
              last_topic: last_topic,
              last_level: last_level
@@ -269,6 +271,13 @@ defmodule OliWeb.Delivery.Student.DotLive do
 
   defp list_conversations(nil, _section), do: []
   defp list_conversations(user, section), do: Dot.list_conversations(user.id, section.id)
+
+  # The last few turns, oldest first, for responders that keep the conversation in view.
+  defp history(messages) do
+    messages
+    |> Enum.take(-6)
+    |> Enum.map(&%{role: &1.role, content: &1.content})
+  end
 
   defp last_turn(messages) do
     messages
@@ -551,7 +560,7 @@ defmodule OliWeb.Delivery.Student.DotLive do
     <div id={"dot-msg-#{@message.id}"} class="flex gap-3" phx-hook="EvaluateMathJaxExpressions">
       <img src="/images/assistant/footer_dot_ai.png" alt="DOT" class="mt-1 h-8 w-8 rounded-full" />
       <div class="min-w-0 flex-1 space-y-3">
-        <div class="chat-message text-sm leading-relaxed [&_p]:mb-3 [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mb-3 [&_ol]:list-decimal [&_ol]:pl-5">
+        <div class="chat-message text-sm leading-relaxed [&_a]:font-semibold [&_a]:text-Text-text-button [&_a]:underline [&_p]:mb-3 [&_ul]:mb-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:mb-3 [&_ol]:list-decimal [&_ol]:pl-5">
           {raw(Markdown.to_html(@message.content))}
         </div>
         <.block :for={block <- @message.blocks} block={block} />

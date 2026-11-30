@@ -2,8 +2,10 @@ defmodule Oli.Dot.Profiles do
   @moduledoc """
   Source of student profiles for DOT.
 
-  Defaults to `Oli.Dot.Profiles.Stub` (a fixture) until the real per-student
-  profile exists. Configure with `config :oli, :dot_profiles, MyProfileSource`.
+  The provider is chosen with `config :oli, :dot_profiles, MyProfileSource`. When that is
+  not set it follows the Question Bank switch: `Oli.Dot.Profiles.QuestionBank` (built from
+  the student's real adaptive history) when `QUESTION_BANK_ENABLED=true`, otherwise
+  `Oli.Dot.Profiles.Stub`, a fixture.
   """
 
   alias Oli.Dot.StudentProfile
@@ -12,7 +14,16 @@ defmodule Oli.Dot.Profiles do
 
   def get(user, section), do: impl().get(user, section)
 
-  defp impl, do: Application.get_env(:oli, :dot_profiles, Oli.Dot.Profiles.Stub)
+  @doc "The provider module in use."
+  @spec impl() :: module
+  def impl, do: Application.get_env(:oli, :dot_profiles) || default_impl()
+
+  @doc "The provider used when none is configured: Question Bank when it is enabled, else the stub."
+  @spec default_impl(boolean) :: module
+  def default_impl(question_bank_enabled? \\ Oli.Dot.question_bank_enabled?())
+
+  def default_impl(true), do: Oli.Dot.Profiles.QuestionBank
+  def default_impl(_), do: Oli.Dot.Profiles.Stub
 end
 
 defmodule Oli.Dot.Profiles.Stub do

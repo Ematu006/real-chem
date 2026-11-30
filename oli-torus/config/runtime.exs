@@ -23,6 +23,14 @@ get_env_as_integer = fn key, default ->
   |> String.to_integer()
 end
 
+# DOT AI tutor: scripted replies unless DOT_RESPONDER=claude, which selects the Claude
+# responder. It reads ANTHROPIC_API_KEY from the environment at call time and falls back
+# to the script when there is no key. The student profile source follows
+# QUESTION_BANK_ENABLED (see Oli.Dot.Profiles) unless :dot_profiles is set explicitly.
+if get_env_as_string.("DOT_RESPONDER", "scripted") == "claude" do
+  config :oli, :dot_responder, Oli.Dot.Responder.Claude
+end
+
 runtime_env =
   case System.get_env("MIX_ENV") do
     nil ->

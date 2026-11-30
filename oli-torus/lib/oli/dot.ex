@@ -15,8 +15,18 @@ defmodule Oli.Dot do
 
   @title_max 48
 
-  @doc "The module that produces DOT replies (see `Oli.Dot.Responder`)."
+  @doc """
+  The module that produces DOT replies (see `Oli.Dot.Responder`). Scripted unless
+  `DOT_RESPONDER=claude` is set, which selects `Oli.Dot.Responder.Claude`.
+  """
   def responder, do: Application.get_env(:oli, :dot_responder, Oli.Dot.Responder.Scripted)
+
+  @doc """
+  Whether the adaptive Question Bank is switched on (`QUESTION_BANK_ENABLED=true`).
+  Read from config so DOT does not depend on the Question Bank module being compiled in.
+  """
+  @spec question_bank_enabled?() :: boolean
+  def question_bank_enabled?, do: Application.get_env(:oli, Oli.QuestionBank, [])[:enabled] == true
 
   @doc "Most recently active threads for a student in a section."
   def list_conversations(user_id, section_id, limit \\ 50) do

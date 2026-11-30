@@ -196,3 +196,7 @@ config :oli, Oli.Vault,
       {Cloak.Ciphers.AES.GCM,
        tag: "AES.GCM.V1", key: Base.decode64!("HXCdm5z61eNgUpnXObJRv94k3JnKSrnfwppyb60nz6w=")}
   ]
+
+# DOT tests use the fixture profile unless a test opts into the Question Bank provider,
+# whatever QUESTION_BANK_ENABLED is set to in the environment.
+config :oli, :dot_profiles, Oli.Dot.Profiles.Stub

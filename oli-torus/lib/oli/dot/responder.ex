@@ -13,6 +13,14 @@ defmodule Oli.Dot.Responder do
     * `:has_image` - true when the message carries an attached image
     * `:last_topic` / `:last_level` - topic id and hint level of DOT's previous reply
       in this thread (nil when it is the first turn)
+    * `:suggestion` - real CHEM 8C pages and Question Bank problems for this message
+      (`Oli.Dot.Links.suggest/4`): `%{intent: _, pages: [item], practice: [item]}` with
+      string-keyed `"title"`, `"unit"` and relative `"href"` items. May be missing.
+    * `:history` - the last few turns, oldest first, as `%{role: :user | :assistant, content: _}`.
+      May be missing.
+
+  `Oli.Dot.Responder.Claude` calls a live model and falls back to the scripted
+  responder when no `ANTHROPIC_API_KEY` is set or the call fails.
 
   ## Response
 

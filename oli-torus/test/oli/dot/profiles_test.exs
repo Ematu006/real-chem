@@ -21,4 +21,15 @@ defmodule Oli.Dot.ProfilesTest do
     assert snapshot["cluster_key"] == "visual-worked-examples"
     assert [%{"topic" => "periodic_table"} | _] = snapshot["struggling"]
   end
+
+  describe "provider selection" do
+    test "follows the Question Bank switch unless a provider is configured" do
+      assert Profiles.default_impl(true) == Oli.Dot.Profiles.QuestionBank
+      assert Profiles.default_impl(false) == Oli.Dot.Profiles.Stub
+    end
+
+    test "config/test.exs pins the stub so tests do not depend on QUESTION_BANK_ENABLED" do
+      assert Profiles.impl() == Oli.Dot.Profiles.Stub
+    end
+  end
 end

@@ -12,9 +12,32 @@ defmodule Oli.Dot.StudentProfile do
     * `:struggling` - one entry per weak topic:
       `%{topic: "periodic_table", label: "Periodic Trends", missed: [%{title: _, unit: _, href: _}]}`.
       `:topic` matches the topic ids used by the responder.
+
+  The fields below are filled by `Oli.Dot.Profiles.QuestionBank` (the stub leaves
+  them at their defaults):
+
+    * `:source` - `:stub` or `:question_bank`.
+    * `:answered` - how many Question Bank answers the profile is built from
+      (0 means no history yet).
+    * `:style_notes` - plain sentences describing how the student learns.
+    * `:strengths` - `%{topic: concept, label: _, mastery: 0.0..1.0}` for concepts they handle well.
+    * `:units` - per-unit summary:
+      `%{unit: "2", title: _, answered: _, correct: _, accuracy: 0.0..1.0 | nil,
+      diagnostic: _, checkpoint: _, gain: _, state: "not_started" | "diagnostic_done" | "rechecked"}`.
+
+  In QB-built profiles each `:struggling` entry also carries `:unit`, `:unit_title`,
+  `:mastery` and `:seen`, and each `:missed` item a `:concept`.
   """
 
-  defstruct user_id: nil, cluster_key: nil, learning_style: [], struggling: []
+  defstruct user_id: nil,
+            cluster_key: nil,
+            learning_style: [],
+            struggling: [],
+            source: :stub,
+            answered: 0,
+            style_notes: [],
+            strengths: [],
+            units: []
 
   @type t :: %__MODULE__{}
 
@@ -28,4 +51,8 @@ defmodule Oli.Dot.StudentProfile do
   end
 
   def learns?(%__MODULE__{learning_style: style}, tag), do: tag in style
+
+  @doc "True when the profile is built from real Question Bank answers."
+  def has_history?(%__MODULE__{source: :question_bank, answered: n}) when n > 0, do: true
+  def has_history?(_), do: false
 end

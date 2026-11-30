@@ -14,10 +14,15 @@ defmodule Oli.Dot.Responder.Scripted do
       the missed RealChem problems, links back to them, and (on the full-steps rung)
       adds a fresh practice problem. Visual learners also get a sketching tip.
     * Asking for practice ("give me a new problem") returns a generated problem.
+    * Asking about their own weaknesses or learning style ("where am I weak?") describes
+      the profile (`Oli.Dot.ProfileNarrative`), with inline links.
+    * Course links. When the context carries a `:suggestion` (see `Oli.Dot.Links.suggest/4`)
+      its real CHEM 8C pages and Question Bank problems are added as link blocks. Without
+      one (as in unit tests) no links are added.
   """
   @behaviour Oli.Dot.Responder
 
-  alias Oli.Dot.StudentProfile
+  alias Oli.Dot.{Links, ProfileNarrative, StudentProfile}
 
   @max_level 3
 
@@ -28,11 +33,33 @@ defmodule Oli.Dot.Responder.Scripted do
     topic = pick_topic(text, context, wants_practice?)
     level = hint_level(topic, text, context, wants_practice?)
     profile = Map.fetch!(context, :profile)
+    suggestion = suggestion(context)
 
-    reply_text =
-      if wants_practice? and topic.practice do
+    reply_text = reply_text(topic, profile, level, wants_practice?, suggestion, context)
+
+    {:ok,
+     %{
+       text: reply_text,
+       blocks:
+         blocks(topic, profile, context, level, wants_practice?) ++
+           link_blocks(topic, suggestion),
+       topic: topic.id,
+       hint_level: level
+     }}
+  end
+
+  defp reply_text(topic, profile, level, wants_practice?, suggestion, context) do
+    cond do
+      topic.id == "progress" ->
+        ProfileNarrative.progress_reply(profile, context[:section_slug], suggestion)
+
+      topic.id == "general" and links?(suggestion) ->
+        found_material_text()
+
+      wants_practice? and topic.practice ->
         practice_intro(topic, profile)
-      else
+
+      true ->
         [
           profile_intro(topic, profile, level),
           Enum.at(topic.hints, level - 1),
@@ -40,16 +67,22 @@ defmodule Oli.Dot.Responder.Scripted do
         ]
         |> Enum.reject(&is_nil/1)
         |> Enum.join("\n\n")
-      end
-
-    {:ok,
-     %{
-       text: reply_text,
-       blocks: blocks(topic, profile, context, level, wants_practice?),
-       topic: topic.id,
-       hint_level: level
-     }}
+    end
   end
+
+  defp found_material_text,
+    do:
+      "I found CHEM 8C material on that. Open a page below to read it, or try the practice problems, then tell me which step trips you up and we'll work through it together."
+
+  defp suggestion(context),
+    do: Map.get(context, :suggestion) || %{intent: :topic, pages: [], practice: []}
+
+  defp links?(%{pages: pages, practice: practice}), do: pages != [] or practice != []
+
+  # Real course pages and practice problems. Greetings get none, and the profile
+  # summary already links inline.
+  defp link_blocks(%{id: id}, _suggestion) when id in ["greeting", "progress"], do: []
+  defp link_blocks(_topic, suggestion), do: Links.blocks(suggestion)
 
   # ---- topic + level selection -------------------------------------------
 
@@ -59,6 +92,7 @@ defmodule Oli.Dot.Responder.Scripted do
 
     cond do
       Map.get(context, :has_image, false) and not wants_practice? -> find_topic("image")
+      Links.intent(text) == :progress -> find_topic("progress")
       by_keyword -> by_keyword
       last && last.ladder? && (wants_practice? or follow_up?(text)) -> last
       Regex.match?(greeting_regex(), text) -> find_topic("greeting")
@@ -177,6 +211,14 @@ defmodule Oli.Dot.Responder.Scripted do
 
   defp topics do
     [
+      %{
+        id: "progress",
+        match: nil,
+        ladder?: false,
+        visual_tip: nil,
+        hints: [""],
+        practice: nil
+      },
       %{
         id: "mechanism",
         match:
